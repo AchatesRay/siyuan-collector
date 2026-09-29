@@ -1,0 +1,2251 @@
+{
+   "actionTitle": {
+      "message": "Open SiYuan Collector"
+   },
+   "activeTabNotHttpExtract": {
+      "message": "The active tab is not a normal http/https page, so DOM extraction is unavailable."
+   },
+   "activeTabNotHttpPick": {
+      "message": "The active tab is not a normal http/https page, so block picking is unavailable."
+   },
+   "activityAdjustPickFailed": {
+      "message": "Adjust picked block failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityAiBaseUrlRequired": {
+      "message": "Enter a valid AI Base URL first"
+   },
+   "activityAiConfigRequired": {
+      "message": "Enter AI Base URL, Model, and API Key first"
+   },
+   "activityAiOrganizeFailed": {
+      "message": "AI summary failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityAiOrganized": {
+      "message": "AI summary completed"
+   },
+   "activityAiOriginAuthorized": {
+      "message": "Authorized AI origin: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityAiOriginCancelled": {
+      "message": "AI origin authorization cancelled by user"
+   },
+   "activityAiTestFailed": {
+      "message": "AI endpoint test failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityAiTestSuccess": {
+      "message": "AI endpoint test succeeded"
+   },
+   "activityAllSitesAccessCancelled": {
+      "message": "All-sites authorization cancelled by user"
+   },
+   "activityAllSitesAccessDisabled": {
+      "message": "Auto-authorization for all sites disabled"
+   },
+   "activityAllSitesAccessEnabled": {
+      "message": "Auto-authorization for all sites enabled"
+   },
+   "activityAllSitesAccessFailed": {
+      "message": "Toggle all-sites authorization failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityCancelPickFailed": {
+      "message": "Cancel pick failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityClearRulesFailed": {
+      "message": "Clear rules failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityConnectSaveApiFirst": {
+      "message": "Connect the save API and choose a target space first"
+   },
+   "activityDuplicateRulesRemoved": {
+      "message": "Removed $1 duplicate rules named $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "activityEnterPick": {
+      "message": "Pick mode started. Click the area you want to save on the page."
+   },
+   "activityExportRulesFailed": {
+      "message": "Export rules failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityExternalApiSaved": {
+      "message": "Saved to SiYuan note: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityExtractFailed": {
+      "message": "Extraction failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityExtractPageFirst": {
+      "message": "Extract the current page first"
+   },
+   "activityExtractedPage": {
+      "message": "Current page extracted locally"
+   },
+   "activityForcedRuleLoaded": {
+      "message": "Forced user extraction rule: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityHostAuthorized": {
+      "message": "Authorized current site: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageAssetUploadFailed": {
+      "message": "Uploading images to SiYuan failed. Original links kept: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageDirectoryWriteFailed": {
+      "message": "Writing images to the local folder failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageDownloadFailed": {
+      "message": "Image download failed: $1, $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "activityImageDownloadFallbackFailed": {
+      "message": "Image download failed. Original links kept: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageHostFallback": {
+      "message": "Fell back to SiYuan for $1 image(s) that failed on the image host",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageOriginAuthFailed": {
+      "message": "Image origin authorization failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageOriginUnauthorized": {
+      "message": "Image origins are not authorized, so images cannot be downloaded in the extension context."
+   },
+   "activityImageProcessingStart": {
+      "message": "Processing remote images: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImagesProcessed": {
+      "message": "Processed $1 images$2.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "activityImagesProcessedWithFailures": {
+      "message": "Processed $1 images$2; $3 were kept as original links because of CORS or hotlink protection.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "activityImportRulesFailed": {
+      "message": "Import rules failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityPickCancelled": {
+      "message": "Block picking cancelled"
+   },
+   "activityPickFailed": {
+      "message": "Pick block failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityPickedBlock": {
+      "message": "Picked block extracted"
+   },
+   "activityRefreshFramesFailed": {
+      "message": "Refresh frames failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleActionFailed": {
+      "message": "Rule action failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleConflictCancelled": {
+      "message": "$1 rule cancelled because a rule with the same name exists",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleDeleted": {
+      "message": "Deleted extraction rule"
+   },
+   "activityRuleDisabled": {
+      "message": "Disabled extraction rule: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleEnabled": {
+      "message": "Enabled extraction rule: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleTestFailed": {
+      "message": "Rule test failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleTestMatched": {
+      "message": "Rule test matched: $1, $2 blocks, $3",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "activityRuleUpdated": {
+      "message": "Updated extraction rule: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRulesCleared": {
+      "message": "Cleared all user extraction rules"
+   },
+   "activityRulesExported": {
+      "message": "Exported $1 extraction rules",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRulesImported": {
+      "message": "Imported $1 extraction rules",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activitySaveApiAuthorized": {
+      "message": "Authorized save API: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activitySaveApiCancelled": {
+      "message": "Save API authorization cancelled by user"
+   },
+   "activitySaveApiConnectFailed": {
+      "message": "Save API connection failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activitySaveApiConnected": {
+      "message": "Save API connected"
+   },
+   "activitySaveApiUnauthorized": {
+      "message": "Save API unauthorized: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activitySaveApiUrlRequired": {
+      "message": "Enter a valid save API URL first"
+   },
+   "activitySaveFailed": {
+      "message": "Save failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activitySelectSaveTargetFirst": {
+      "message": "Select at least one save target"
+   },
+   "activitySwitchFrameFailed": {
+      "message": "Switch frame failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityTab": {
+      "message": "Status"
+   },
+   "activityUserRuleSaved": {
+      "message": "Saved user extraction rule: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityUserRulesLoaded": {
+      "message": "Loaded $1 user extraction rules",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "aiApiKeyHelp": {
+      "message": "Enter your own key. It is stored only in local extension storage and is not sent to the developer."
+   },
+   "aiApiKeyPlaceholder": {
+      "message": "Your own key; no built-in key"
+   },
+   "aiAuthorized": {
+      "message": "Authorized"
+   },
+   "aiBaseUrlHelp": {
+      "message": "Enter a service root, /v1 URL, or full /chat/completions or /v1/chat/completions URL."
+   },
+   "aiConfigRequiredWithPeriod": {
+      "message": "Enter AI Base URL, Model, and API Key first."
+   },
+   "aiDestinationIdle": {
+      "message": "Page content is not sent before you click AI Summary."
+   },
+   "aiDestinationWithOrigin": {
+      "message": "When you click AI Summary, the current extracted content will be sent to: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "aiDoneStatus": {
+      "message": "AI done"
+   },
+   "aiEmptyMessage": {
+      "message": "Endpoint is reachable but returned no message content."
+   },
+   "aiExtractEmptyHint": {
+      "message": "After clicking AI Summary, the AI extract that can replace reading the original will appear here."
+   },
+   "aiExtractTab": {
+      "message": "AI Extract"
+   },
+   "aiFailedStatus": {
+      "message": "AI failed"
+   },
+   "aiIdleStatus": {
+      "message": "AI not sent"
+   },
+   "aiModelHelp": {
+      "message": "Enter a model supported by your service, such as gpt-4o-mini, qwen-plus, or deepseek-chat."
+   },
+   "aiOrganizingStatus": {
+      "message": "Organizing"
+   },
+   "aiOriginUnauthorizedTest": {
+      "message": "AI origin is not authorized, so the endpoint cannot be tested."
+   },
+   "aiPreviewCannotTest": {
+      "message": "This is a local preview. Load the extension in chrome://extensions before testing."
+   },
+   "aiPreviewCannotTestEndpoint": {
+      "message": "This is a local preview. Load the extension in chrome://extensions before testing the endpoint."
+   },
+   "aiResultEmpty": {
+      "message": "AI result is empty."
+   },
+   "aiSettingsTab": {
+      "message": "AI"
+   },
+   "aiSettingsTitle": {
+      "message": "AI settings"
+   },
+   "aiSetupExample": {
+      "message": "Example: Base URL can be https://api.openai.com/v1, https://api.deepseek.com, http://127.0.0.1:3000, or a full /chat/completions URL."
+   },
+   "aiSetupSkip": {
+      "message": "AI is optional. Extraction, editing, and saving to SiYuan work without it."
+   },
+   "aiSetupStep1": {
+      "message": "Prepare an OpenAI Chat Completions compatible endpoint, such as a cloud service, local gateway, or your own proxy."
+   },
+   "aiSetupStep2": {
+      "message": "Enter the base URL, model name, and API key."
+   },
+   "aiSetupStep3": {
+      "message": "Authorize the AI origin, test the endpoint, then return to the main screen and click AI Summary."
+   },
+   "aiSetupTitle": {
+      "message": "How to configure"
+   },
+   "aiSystemPromptLabel": {
+      "message": "System prompt"
+   },
+   "aiTestFailed": {
+      "message": "Endpoint test failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "aiTestSuccess": {
+      "message": "Endpoint test succeeded: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "aiUnauthorized": {
+      "message": "Unauthorized"
+   },
+   "aiUseFullUrlHelp": {
+      "message": "When checked, SiYuan Collector uses the URL above exactly and does not append /v1/chat/completions."
+   },
+   "aiUseFullUrlTitle": {
+      "message": "Use full URL"
+   },
+   "aiUserPromptLabel": {
+      "message": "Output instructions"
+   },
+   "allItems": {
+      "message": "All items"
+   },
+   "allSites": {
+      "message": "All sites"
+   },
+   "allSitesAccessHelp": {
+      "message": "When enabled, Chrome asks for access to all http/https sites so new pages can be extracted directly. Off by default and removable anytime."
+   },
+   "allSitesAccessTitle": {
+      "message": "Auto-authorize all websites"
+   },
+   "apiBaseUrlLabel": {
+      "message": "API URL"
+   },
+   "apiTokenLabel": {
+      "message": "API Token"
+   },
+   "apiTokenPlaceholder": {
+      "message": "Optional: Settings -> About -> API Token"
+   },
+   "authorizeAiButton": {
+      "message": "Authorize AI origin"
+   },
+   "autoExtractFocusReason": {
+      "message": "Auto extracted after window focus"
+   },
+   "autoExtractHelp": {
+      "message": "While the side panel is open, SiYuan Collector can re-extract after tab switches, URL changes, or page loads. It stops when the panel closes."
+   },
+   "autoExtractLoadReason": {
+      "message": "Auto extracted after page load"
+   },
+   "autoExtractOption": {
+      "message": "Auto extract"
+   },
+   "autoExtractSettingReason": {
+      "message": "Auto extract enabled in settings"
+   },
+   "autoExtractTabReason": {
+      "message": "Auto extracted after switching tabs"
+   },
+   "autoExtractTitle": {
+      "message": "Auto extract on page changes"
+   },
+   "autoExtractUrlReason": {
+      "message": "Auto extracted after URL change"
+   },
+   "backupReleaseDone": {
+      "message": "Released $1 files to local folder: $2.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "backupReleaseNoDirectory": {
+      "message": "No authorized local save folder was found. Choose a local save folder in the side panel settings first."
+   },
+   "backupReleasePending": {
+      "message": "This full backup contains $1 Markdown/assets files. Click the button below if you want to release them into the local folder; the browser will request write permission on click.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "backupReleasePermissionDenied": {
+      "message": "Local folder write permission was not granted, so backup files were not released."
+   },
+   "backupReleaseTitle": {
+      "message": "Files pending release"
+   },
+   "bestSelector": {
+      "message": "Best selector $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "blockCount": {
+      "message": "$1 blocks",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "blockPickerCandidateSummary": {
+      "message": "$1 · $2/$3 · $4$6 · $5%$7",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         },
+         "5": {
+            "content": "$5"
+         },
+         "6": {
+            "content": "$6"
+         },
+         "7": {
+            "content": "$7"
+         }
+      }
+   },
+   "blockPickerContentBlockLabel": {
+      "message": "Content block"
+   },
+   "blockPickerExpand": {
+      "message": "Expand"
+   },
+   "blockPickerImageAltFallback": {
+      "message": "Image"
+   },
+   "blockPickerOutOfViewport": {
+      "message": "Current block is outside the viewport"
+   },
+   "blockPickerScreenUnit": {
+      "message": " screen"
+   },
+   "blockPickerSelectArea": {
+      "message": "Click to select this area"
+   },
+   "blockPickerShrink": {
+      "message": "Shrink"
+   },
+   "blockPickerTruncationNotice": {
+      "message": "[Content longer than $1k characters was truncated as a protective limit]",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "blockPickerTruncationQuoteNotice": {
+      "message": "Content longer than $1k characters was truncated as a protective limit",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "blockPickerWordUnit": {
+      "message": " words"
+   },
+   "brandBadge": {
+      "message": "SiYuan Collector"
+   },
+   "cancelButton": {
+      "message": "Cancel"
+   },
+   "cancelPickBlockButton": {
+      "message": "Cancel pick"
+   },
+   "cardView": {
+      "message": "Cards"
+   },
+   "clearButton": {
+      "message": "Clear"
+   },
+   "clearActivity": {
+      "message": "Clear log"
+   },
+   "clearRules": {
+      "message": "Clear rules"
+   },
+   "closeButton": {
+      "message": "Close"
+   },
+   "closeCurrentPageRules": {
+      "message": "Close current page rules"
+   },
+   "closeNotice": {
+      "message": "Close notice"
+   },
+   "closeRuleSave": {
+      "message": "Close rule dialog"
+   },
+   "compactView": {
+      "message": "Compact"
+   },
+   "confidenceEmpty": {
+      "message": "Confidence -"
+   },
+   "confidencePercent": {
+      "message": "Confidence $1%",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "confirmClearLibrary": {
+      "message": "Clear the local library? This will not delete notes already saved to SiYuan or downloaded Markdown files."
+   },
+   "confirmClearActivity": {
+      "message": "Clear the status log? This cannot be undone."
+   },
+   "confirmClearRules": {
+      "message": "Clear all user extraction rules? Saved notes will not be affected."
+   },
+   "confirmDeleteRule": {
+      "message": "Delete this extraction rule? Saved notes will not be affected."
+   },
+   "confirmImportLibrary": {
+      "message": "Import will merge by URL into the current library and will not clear existing records. API keys, tokens, and browser permissions are not imported. Continue?"
+   },
+   "confirmOverwriteDuplicateRule": {
+      "message": "A rule named \"$1\" already exists. Overwrite it?",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "confirmOverwriteDuplicateRules": {
+      "message": "$1 rules named \"$2\" already exist. Overwrite the most recently updated one and remove the other duplicates?",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "connectSaveApiButton": {
+      "message": "Connect save API"
+   },
+   "contentExtractForumReplyPrefix": {
+      "message": "Reply"
+   },
+   "contentExtractHighLinkDensity": {
+      "message": "Link density is too high: $1%",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractHighLinkDensityUsed": {
+      "message": "High link density: $1%, still used because of the user rule",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractHighLinkDensityWarning": {
+      "message": "High link density $1%. Check whether the rule matched a recommendation list.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractImageAltFallback": {
+      "message": "Image"
+   },
+   "contentExtractNoContentInFrame": {
+      "message": "No saveable content was found in the current frame. Switch to a frame containing the main content and try again."
+   },
+   "contentExtractNoVisibleText": {
+      "message": "Matched block has no visible content"
+   },
+   "contentExtractQualityInsufficient": {
+      "message": "Matched content quality is insufficient"
+   },
+   "contentExtractRiskyArea": {
+      "message": "Matched navigation, header, footer, sidebar, or form area"
+   },
+   "contentExtractRuleNoSelector": {
+      "message": "Rule has no selector"
+   },
+   "contentExtractSelectorNoMatch": {
+      "message": "Selector did not match page content"
+   },
+   "contentExtractTooManyControls": {
+      "message": "Matched block contains too many form controls or buttons"
+   },
+   "contentExtractTooShort": {
+      "message": "Content is too short: $1 words",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractTruncationNotice": {
+      "message": "[Content longer than $1k characters was truncated as a protective limit]",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractTruncationQuoteNotice": {
+      "message": "Content longer than $1k characters was truncated as a protective limit",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractUsableContent": {
+      "message": "Matched usable content"
+   },
+   "contentExtractUserRuleNameFallback": {
+      "message": "User rule"
+   },
+   "contentPreviewTitle": {
+      "message": "Content preview"
+   },
+   "contextMenuSave": {
+      "message": "Save to SiYuan Notes"
+   },
+   "createAssetsDirectoryFailed": {
+      "message": "Could not create the assets subfolder in the selected folder: $1. Choose another save location.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "currentPageRulesEyebrow": {
+      "message": "Current Page Rules"
+   },
+   "currentPageRulesHelp": {
+      "message": "Only rules matched by the current page are shown here. You can edit them and extract again without searching in Settings."
+   },
+   "currentPageRulesTitle": {
+      "message": "Current page rules"
+   },
+   "currentPageTitle": {
+      "message": "Current page"
+   },
+   "currentRuleFallback": {
+      "message": "Current rule"
+   },
+   "currentRuleLabel": {
+      "message": "Current rule"
+   },
+   "currentRulesEmpty": {
+      "message": "No user rule matched the current page. Pick a block first to create a rule."
+   },
+   "defaultsRenamedNotice": {
+      "message": "Old default values (save path, image-host prefix) were renamed. This only affects where future saves go; already-saved content is untouched."
+   },
+   "deleteButton": {
+      "message": "Delete"
+   },
+   "diagnosticHits": {
+      "message": "Hits"
+   },
+   "diagnosticImages": {
+      "message": "Images"
+   },
+   "diagnosticLinkDensity": {
+      "message": "Link density"
+   },
+   "diagnosticText": {
+      "message": "Text"
+   },
+   "disableButton": {
+      "message": "Disable"
+   },
+   "dismissButton": {
+      "message": "Later"
+   },
+   "downloadsUnsupportedShort": {
+      "message": "Browser downloads are unavailable here."
+   },
+   "editButton": {
+      "message": "Edit"
+   },
+   "editMode": {
+      "message": "Edit"
+   },
+   "emptyLibraryBody": {
+      "message": "Saved pages will appear here after you save from the side panel."
+   },
+   "emptyLibraryTitle": {
+      "message": "No saved pages yet"
+   },
+   "emptyRules": {
+      "message": "No rules yet. Pick a block after extraction to save a site rule."
+   },
+   "enableButton": {
+      "message": "Enable"
+   },
+   "exportBackup": {
+      "message": "Export light backup"
+   },
+   "exportMarkdown": {
+      "message": "Export Markdown"
+   },
+   "exportRules": {
+      "message": "Export rules"
+   },
+   "extensionDescription": {
+      "message": "SiYuan Collector saves web pages, images, and source links into SiYuan notes, with extraction, block picking, site rules, image hosting, and AI summaries."
+   },
+   "extensionImageReadFailed": {
+      "message": "Extension-context image read failed"
+   },
+   "extensionName": {
+      "message": "SiYuan Collector"
+   },
+   "externalApiSavedDetail": {
+      "message": "Written to the selected save API"
+   },
+   "externalApiTarget": {
+      "message": "SiYuan note"
+   },
+   "extractButton": {
+      "message": "Extract"
+   },
+   "extractFailed": {
+      "message": "Failed"
+   },
+   "extractFailedGeneric": {
+      "message": "Extraction failed."
+   },
+   "extractHintIdle": {
+      "message": "Not started"
+   },
+   "extractHintLocalDone": {
+      "message": "Completed locally"
+   },
+   "extractHintNoDom": {
+      "message": "Page DOM not accessed"
+   },
+   "extractHintSelection": {
+      "message": "Using selected text"
+   },
+   "extractSourceLabel": {
+      "message": "Extraction: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "failureReasonLabel": {
+      "message": "Failure reason"
+   },
+   "filePreviewAccessNote": {
+      "message": "This is a file preview, so the page DOM cannot be read. Load the extension in chrome://extensions and open the side panel from the toolbar icon for real capture."
+   },
+   "forcedRuleExtracted": {
+      "message": "Re-extracted the current page with rule \"$1\".",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "forcedRuleNoContent": {
+      "message": "Tried rule \"$1\", but it did not match usable content this time.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "frameLabelWithWordCount": {
+      "message": "$1 · $2 words",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "frameNote": {
+      "message": "$1 Current frame: $2.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "frameNumber": {
+      "message": "Frame $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "framesRefreshed": {
+      "message": "Frame list refreshed: $1 accessible frames",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "fullBackupButton": {
+      "message": "Full backup"
+   },
+   "fullBackupReady": {
+      "message": "Full backup creates a zip with the index, Markdown files, and already embedded image assets. Import restores the library index and content without writing images into browser storage."
+   },
+   "helpAiBody": {
+      "message": "Fill in the endpoint, model name and API key under Settings -> AI, then click AI in the panel to generate summaries. Everything else works without AI."
+   },
+   "helpAiTitle": {
+      "message": "AI summary (optional)"
+   },
+   "helpButtonTitle": {
+      "message": "Help"
+   },
+   "helpDrawerTitle": {
+      "message": "How to use"
+   },
+   "helpFaq1": {
+      "message": "Asks for site permission: click the puzzle icon right of the address bar, find SiYuan Collector, allow access to this site, then click Extract again."
+   },
+   "helpFaq2": {
+      "message": "Save failed: make sure the SiYuan app is running, the API URL and token are correct, and a notebook is selected."
+   },
+   "helpFaq3": {
+      "message": "Images not showing: enable Save remote images; a few hotlink-protected images keep their original links, which is normal."
+   },
+   "helpFaqTitle": {
+      "message": "FAQ"
+   },
+   "helpImageBody": {
+      "message": "With Save remote images enabled, images are uploaded into your SiYuan asset library; Settings -> Image host lets you store them on your own cloud instead."
+   },
+   "helpImageTitle": {
+      "message": "Images"
+   },
+   "helpIntro": {
+      "message": "SiYuan Collector saves the current web page into SiYuan notes; SiYuan is the only save target."
+   },
+   "helpQuickStartTitle": {
+      "message": "Get started in 3 steps"
+   },
+   "helpRuleBody": {
+      "message": "Use Pick to select the exact area you want and save it as a rule for that site; the next visit reuses it automatically. Rules are managed under Settings -> Rules and can be exported or imported."
+   },
+   "helpRuleTitle": {
+      "message": "Block picking and rules"
+   },
+   "helpScopeNote": {
+      "message": "Note: this extension only saves to SiYuan notes - there is no local export and no built-in library."
+   },
+   "helpSiyuanBody": {
+      "message": "Open the SiYuan desktop app first, then go to Settings -> Save, enter the API URL (default http://127.0.0.1:6806) and the API token, click Connect, and pick a notebook. SiYuan must be running while you clip."
+   },
+   "helpSiyuanTitle": {
+      "message": "Connect to SiYuan"
+   },
+   "helpStep1": {
+      "message": "Open a normal web page, click the extension icon in the toolbar, and the side panel opens on the right."
+   },
+   "helpStep2": {
+      "message": "Click Extract to grab the article locally; if the result is off, click Pick to select the area you want."
+   },
+   "helpStep3": {
+      "message": "Click Save to write the page into your chosen SiYuan notebook, images included."
+   },
+   "hostAccessDefault": {
+      "message": "This site needs access before it can be extracted."
+   },
+   "hostAccessDenied": {
+      "message": "Chrome did not grant access. Use the manual steps above."
+   },
+   "hostAccessForOrigin": {
+      "message": "The current site $1 needs access before extraction.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "hostAccessNoOrigin": {
+      "message": "No authorizable site detected. Switch to a normal http/https page first."
+   },
+   "hostAccessRequestFailed": {
+      "message": "Chrome did not show the access prompt. Use the manual steps above. Reason: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "hostAccessRequiredExtract": {
+      "message": "Access to the current site $1 is required before local extraction.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "hostAccessRequiredPick": {
+      "message": "Access to the current site $1 is required before picking a block.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "hostAccessStep1": {
+      "message": "Click the extension icon on the right side of the browser address bar."
+   },
+   "hostAccessStep2": {
+      "message": "Find SiYuan Collector."
+   },
+   "hostAccessStep3": {
+      "message": "Allow this extension to access the current site."
+   },
+   "hostAccessStep4": {
+      "message": "Return to the side panel and click Extract."
+   },
+   "hostAccessSummary": {
+      "message": "How to grant access"
+   },
+   "imageAssetLocationDownloads": {
+      "message": "browser downloads $1/assets/",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageAssetLocationExternal": {
+      "message": "external API assets/"
+   },
+   "imageAssetLocationLocal": {
+      "message": "local folder assets/"
+   },
+   "imageAssetLocationSiyuan": {
+      "message": "SiYuan assets/"
+   },
+   "imageAssetMessage": {
+      "message": ", uploaded $1 to $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "imageCount": {
+      "message": "$1 images",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageDownloaded": {
+      "message": "$1 uploaded",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageEmbedded": {
+      "message": "$1 embedded",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageEmbeddedAssetMessage": {
+      "message": ", embedded images into Markdown"
+   },
+   "imageFailed": {
+      "message": "$1 failed",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageFailHttp": {
+      "message": "Image server rejected the request ($1)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageFailNetwork": {
+      "message": "Network unreachable (domain not accessible)"
+   },
+   "imageFailNotImage": {
+      "message": "Response is not a valid image (empty or corrupted)"
+   },
+   "imageFailTooLarge": {
+      "message": "Exceeds the per-image size limit ($1 MB)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageFailUpload": {
+      "message": "Upload to SiYuan failed; original image URL kept"
+   },
+   "imageFailureMore": {
+      "message": "; $1 more",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageFailurePreview": {
+      "message": "Failed images: $1$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "imageFailureWithReason": {
+      "message": "$1 ($2)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "imageHandled": {
+      "message": "$1 succeeded",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageHostFailAuth": {
+      "message": "Wrong credentials or CORS not configured"
+   },
+   "imageHostFailConfig": {
+      "message": "Image host config incomplete: finish Settings to Image host"
+   },
+   "imageHostFailHttp": {
+      "message": "Image host rejected the request ($1)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageHostLocation": {
+      "message": "Image host"
+   },
+   "imageLocalizeDisabled": {
+      "message": "Image localization is off"
+   },
+   "imageOriginUnauthorized": {
+      "message": "Image origin unauthorized"
+   },
+   "imageProcessingLabel": {
+      "message": "Image processing"
+   },
+   "imageReadFailed": {
+      "message": "Image read failed"
+   },
+   "imageResponseNotImage": {
+      "message": "Response is not an image"
+   },
+   "imageTotal": {
+      "message": "$1 total",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imgHostAccessIdLabel": {
+      "message": "Access key ID"
+   },
+   "imgHostBucketLabel": {
+      "message": "Bucket name"
+   },
+   "imgHostConvertBusy": {
+      "message": "Converting…"
+   },
+   "imgHostConvertButton": {
+      "message": "Send to host"
+   },
+   "imgHostConvertNoConfig": {
+      "message": "Configure the image host in Settings to Image host first"
+   },
+   "imgHostConvertNone": {
+      "message": "No images to convert in this article"
+   },
+   "imgHostConvertResult": {
+      "message": "Sent to image host: $1 succeeded, $2 failed",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "imgHostCorsNote": {
+      "message": "Note: enable CORS for the bucket in the cloud console first; keys stay in your browser and are never uploaded anywhere."
+   },
+   "imgHostDomainLabel": {
+      "message": "Custom domain (optional)"
+   },
+   "imgHostEnabledHelp": {
+      "message": "When on, images upload with the settings below; when off, behavior is unchanged (images go to the SiYuan asset library)."
+   },
+   "imgHostEnabledTitle": {
+      "message": "Enable image host"
+   },
+   "imgHostEndpointLabel": {
+      "message": "Storage endpoint"
+   },
+   "imgHostFailFallback": {
+      "message": "Fall back to SiYuan (image kept)"
+   },
+   "imgHostFailKeep": {
+      "message": "Keep original URL"
+   },
+   "imgHostFailLabel": {
+      "message": "When one image fails"
+   },
+   "imgHostModeAuto": {
+      "message": "Convert on save"
+   },
+   "imgHostModeLabel": {
+      "message": "Trigger"
+   },
+   "imgHostModeManual": {
+      "message": "Manual only (the Send to host button)"
+   },
+   "imgHostNeedDomain": {
+      "message": "Qiniu Cloud requires a custom domain to build image links"
+   },
+   "imgHostPrefixLabel": {
+      "message": "Path prefix"
+   },
+   "imgHostProviderAliyun": {
+      "message": "Alibaba Cloud OSS"
+   },
+   "imgHostProviderLabel": {
+      "message": "Cloud provider"
+   },
+   "imgHostProviderQiniu": {
+      "message": "Qiniu Cloud"
+   },
+   "imgHostProviderTencent": {
+      "message": "Tencent Cloud COS"
+   },
+   "imgHostProviderUpyun": {
+      "message": "Upyun"
+   },
+   "imgHostSecretLabel": {
+      "message": "Access key secret"
+   },
+   "imghostSettingsHelp": {
+      "message": "Images can skip the SiYuan asset library and go to your own cloud storage; SiYuan keeps only links. Fill in everything on this page yourself; leaving it blank keeps behavior exactly as it is now."
+   },
+   "imghostSettingsTab": {
+      "message": "Image host"
+   },
+   "imghostSettingsTitle": {
+      "message": "Image host settings"
+   },
+   "importBackup": {
+      "message": "Import backup"
+   },
+   "importRules": {
+      "message": "Import rules"
+   },
+   "invalidBackupFile": {
+      "message": "Invalid backup file format."
+   },
+   "invalidRuleFile": {
+      "message": "Rule file format is invalid."
+   },
+   "itemCountUnit": {
+      "message": "items"
+   },
+   "labelColon": {
+      "message": "$1: ",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "languageAuto": {
+      "message": "Follow browser"
+   },
+   "languageEn": {
+      "message": "English"
+   },
+   "languageLabel": {
+      "message": "Interface language"
+   },
+   "languageZhCn": {
+      "message": "Simplified Chinese"
+   },
+   "libraryImportDoneDetailed": {
+      "message": "Import completed: $1 saved records, $2 extraction rules, and $3 safe settings.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "libraryImportFailed": {
+      "message": "Import failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "librarySubtitle": {
+      "message": "Search, preview, export, and back up saved web pages in a local library."
+   },
+   "libraryTitle": {
+      "message": "ZaoNest Library"
+   },
+   "lightBackupHelp": {
+      "message": "Includes library records, Markdown content, extraction rules, and safe settings. Local files, image assets, API keys, and tokens are not included."
+   },
+   "lightBackupTitle": {
+      "message": "Light backup"
+   },
+   "loadMore": {
+      "message": "Load more"
+   },
+   "loadMoreWithCount": {
+      "message": "Load more ($1/$2)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "localExtractStatus": {
+      "message": "Local extraction"
+   },
+   "localFirstBody": {
+      "message": "SiYuan Collector extracts the current page only after your action. Page content is sent to AI only when you click AI Summary."
+   },
+   "localFirstTitle": {
+      "message": "Local first"
+   },
+   "localLibraryTarget": {
+      "message": "Local library"
+   },
+   "localizeImagesHelp": {
+      "message": "When enabled, SiYuan Collector tries to save article images as local assets or embedded Markdown images to reduce hotlink failures."
+   },
+   "localizeImagesTitle": {
+      "message": "Save remote images"
+   },
+   "mainFrame": {
+      "message": "Main frame"
+   },
+   "manageButton": {
+      "message": "Manage"
+   },
+   "markdownAuthor": {
+      "message": "Author"
+   },
+   "markdownFieldDate": {
+      "message": "Date"
+   },
+   "markdownFieldSource": {
+      "message": "Source"
+   },
+   "markdownFieldUrl": {
+      "message": "Original link"
+   },
+   "markdownOriginalHeading": {
+      "message": "Original"
+   },
+   "markdownSummaryHeading": {
+      "message": "Summary"
+   },
+   "matchedSelectorPrefix": {
+      "message": "Matched selector: "
+   },
+   "nextFrame": {
+      "message": "Next"
+   },
+   "noActiveTab": {
+      "message": "Current tab was not found."
+   },
+   "noImportableLibraryItems": {
+      "message": "No importable saved records were found."
+   },
+   "noImportableRules": {
+      "message": "No importable extraction rules found in the file."
+   },
+   "metaFieldsLabel": {
+      "message": "Source block fields"
+   },
+   "metaShowAuthorLabel": {
+      "message": "Author"
+   },
+   "metaShowDateLabel": {
+      "message": "Date"
+   },
+   "metaShowSourceLabel": {
+      "message": "Source"
+   },
+   "metaShowUrlLabel": {
+      "message": "Original link"
+   },
+   "noNotebookOption": {
+      "message": "No available target space found"
+   },
+   "noPickedBlock": {
+      "message": "No saveable block was selected."
+   },
+   "noRemoteImages": {
+      "message": "No remote images found"
+   },
+   "noSaveableContent": {
+      "message": "No saveable content was found on the current page."
+   },
+   "noSummary": {
+      "message": "No summary"
+   },
+   "noSwitchableFrames": {
+      "message": "No switchable frames on the current page."
+   },
+   "notCompleted": {
+      "message": "Not completed"
+   },
+   "notCompletedTarget": {
+      "message": "No completed target"
+   },
+   "notebookLabel": {
+      "message": "Target space"
+   },
+   "notebookPlaceholder": {
+      "message": "Connect the save API first"
+   },
+   "openOriginal": {
+      "message": "Open original"
+   },
+   "organizeAiButton": {
+      "message": "AI"
+   },
+   "originalPageButton": {
+      "message": "Original page"
+   },
+   "originalTab": {
+      "message": "Original"
+   },
+   "pageAccessExtracted": {
+      "message": "Extracted locally from the current page DOM."
+   },
+   "pageAccessNote": {
+      "message": "DOM extraction needs the side panel opened from the extension icon, with access to the current site when required."
+   },
+   "pageCannotAccessHelp": {
+      "message": "This page cannot be accessed. Open the side panel from the extension icon and make sure the active tab is a normal http/https page. Browser internal pages, extension pages, and local file pages are not supported."
+   },
+   "pageErrorAccessNote": {
+      "message": "DOM extraction requires access to the current page. It does not read browser history or capture other pages automatically."
+   },
+   "pagePreviewTitle": {
+      "message": "UI preview mode"
+   },
+   "pageTitlePlaceholder": {
+      "message": "Page title"
+   },
+   "pageTitleWaiting": {
+      "message": "Waiting to extract current page"
+   },
+   "pickBlockButton": {
+      "message": "Pick"
+   },
+   "pickBlockToast": {
+      "message": "Click the area you want to save on the page. Press Esc or click the button again to cancel."
+   },
+   "pickedBlockExtractedNote": {
+      "message": "Extracted locally from the page block you selected."
+   },
+   "pickingBlockNote": {
+      "message": "Picking a page block. Click the highlighted area to use it as the extracted content."
+   },
+   "previewButton": {
+      "message": "Preview"
+   },
+   "previewExtractHint": {
+      "message": "This is a UI preview. When opened from the extension icon, SiYuan Collector injects local scripts into the current http/https tab and extracts content from the DOM."
+   },
+   "previewInitialText": {
+      "message": "Open a web page and click Extract. SiYuan Collector will extract the content locally."
+   },
+   "previewMode": {
+      "message": "Preview"
+   },
+   "previewModeAria": {
+      "message": "Preview mode"
+   },
+   "previewModeStatus": {
+      "message": "Preview mode"
+   },
+   "previousFrame": {
+      "message": "Previous"
+   },
+   "processing": {
+      "message": "Processing..."
+   },
+   "qualityNeedsAdjust": {
+      "message": "Needs adjustment"
+   },
+   "qualityOk": {
+      "message": "Quality OK"
+   },
+   "readRulesFailed": {
+      "message": "Read rules failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "refreshFrames": {
+      "message": "Refresh frame list"
+   },
+   "refreshFramesFailed": {
+      "message": "Refresh frames failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "refreshRules": {
+      "message": "Refresh"
+   },
+   "releaseBackupFilesButton": {
+      "message": "Release to local folder"
+   },
+   "requestHostAccessButton": {
+      "message": "Request access"
+   },
+   "resultSuffix": {
+      "message": "results"
+   },
+   "ruleCount": {
+      "message": "$1 rules",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugEmpty": {
+      "message": "Matched rules: -"
+   },
+   "ruleDebugMatchCount": {
+      "message": "$1 rule(s) matched this page",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugMatchedFallback": {
+      "message": "$1 rule(s) matched, but $2 was used this time.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "ruleDebugNoMatch": {
+      "message": "No user rule matched. Used $1 this time.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugPreviewUnavailable": {
+      "message": "Matched rules: unavailable in preview mode"
+   },
+   "ruleDebugRuleName": {
+      "message": "Rule $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugScore": {
+      "message": "Score $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugSelector": {
+      "message": "Selector $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugUsedRule": {
+      "message": "Using rule: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleEditHelp": {
+      "message": "One CSS selector per line. Extraction tries them in order and uses the first high-quality matched block."
+   },
+   "ruleEditNotFound": {
+      "message": "Rule to edit was not found."
+   },
+   "ruleHighlighted": {
+      "message": "Highlighted $1 matched blocks, $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "ruleHitCount": {
+      "message": "$1 times",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleHitCountWithRecent": {
+      "message": "$1 times, recent $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "ruleMetaHits": {
+      "message": "Hits"
+   },
+   "ruleMetaPath": {
+      "message": "Path"
+   },
+   "ruleMetaSelector": {
+      "message": "Selector"
+   },
+   "ruleNameContentSuffix": {
+      "message": "Content"
+   },
+   "ruleHideHelp": {
+      "message": "One CSS selector per line; these elements are removed first when the site opens (ads, recommendations, etc.). Optional."
+   },
+   "ruleHideLabel": {
+      "message": "Elements to hide as well"
+   },
+   "ruleNameLabel": {
+      "message": "Rule name"
+   },
+   "ruleNameRequired": {
+      "message": "Rule name is required."
+   },
+   "ruleNoTestSelector": {
+      "message": "This rule has no selector to test."
+   },
+   "rulePathLabel": {
+      "message": "URL path scope"
+   },
+   "rulePathMustStartSlash": {
+      "message": "URL path scope must start with /."
+   },
+   "rulePathPlaceholder": {
+      "message": "Example: /news-story/* or /*"
+   },
+   "ruleSaveDefaultText": {
+      "message": "After saving, this rule will be preferred on matching pages from the same site."
+   },
+   "ruleSaveEyebrow": {
+      "message": "Extraction Rule"
+   },
+   "ruleSaveHostText": {
+      "message": "Save as an automatic extraction rule for $1. You can edit the name, URL scope, and selectors before saving.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleSaveTitle": {
+      "message": "Save extraction rule"
+   },
+   "ruleSelectorNotMatched": {
+      "message": "Rule selector did not match"
+   },
+   "ruleSelectorRequired": {
+      "message": "Keep at least one CSS selector."
+   },
+   "ruleSelectorsHelp": {
+      "message": "One CSS selector per line. Put the most accurate content container first; narrow broad selectors here if needed."
+   },
+   "ruleSelectorsLabel": {
+      "message": "Candidate selectors"
+   },
+   "ruleSwitchFailed": {
+      "message": "Switch rule failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleSwitchFailedShort": {
+      "message": "Rule switch failed"
+   },
+   "ruleSwitchNotFound": {
+      "message": "Rule to switch was not found."
+   },
+   "ruleSwitched": {
+      "message": "Switched rule: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleTagCurrentAvailable": {
+      "message": "Available here"
+   },
+   "ruleTagCurrentUsed": {
+      "message": "In use"
+   },
+   "ruleTagDisabled": {
+      "message": "Disabled"
+   },
+   "ruleTagEnabled": {
+      "message": "Enabled"
+   },
+   "ruleTestFailed": {
+      "message": "Test failed"
+   },
+   "ruleTestHighLinkDensity": {
+      "message": "Link density is high; this may be navigation, recommendations, or a table of contents."
+   },
+   "ruleTestNeedsAdjust": {
+      "message": "Needs adjustment"
+   },
+   "ruleTestNoMatch": {
+      "message": "The current rule selector did not match page content."
+   },
+   "ruleTestNotFound": {
+      "message": "Rule to test was not found."
+   },
+   "ruleTestPassed": {
+      "message": "Test passed"
+   },
+   "ruleTestQualityOk": {
+      "message": "Matched block quality is OK for this page."
+   },
+   "ruleTestRiskyTag": {
+      "message": "Matched the $1 area, which is usually not suitable as the content rule.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleTestShortText": {
+      "message": "The text is short and may not be the main content."
+   },
+   "ruleTestTooBroad": {
+      "message": "Too many blocks matched. Narrow the selector to the content container."
+   },
+   "ruleUpdatedToast": {
+      "message": "Rule updated. Future extraction will use the new rule."
+   },
+   "ruleUseNotFound": {
+      "message": "Rule to use was not found."
+   },
+   "rulesDescription": {
+      "message": "Rules saved after picking a block are managed here and reused first on similar pages from the same site."
+   },
+   "rulesExportedToast": {
+      "message": "Exported $1 rules",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "rulesImportedToast": {
+      "message": "Imported $1 rules",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "rulesTab": {
+      "message": "Rules"
+   },
+   "rulesTitle": {
+      "message": "Extraction rules"
+   },
+   "saveAction": {
+      "message": "Save"
+   },
+   "saveActivityCompleted": {
+      "message": "Save completed: $1$2$3",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "saveActivityImageText": {
+      "message": "; images $1/$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "saveApiConnectFailedDetail": {
+      "message": "Save API connection failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "saveApiConnectSuccessDetail": {
+      "message": "Save API connected. Loaded $1 target spaces.",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "saveApiConnecting": {
+      "message": "Connecting to the save API..."
+   },
+   "saveApiUnauthorizedCannotWrite": {
+      "message": "The save API is unauthorized and cannot write to SiYuan."
+   },
+   "saveApiUnauthorizedStatus": {
+      "message": "API unauthorized"
+   },
+   "saveButton": {
+      "message": "Save"
+   },
+   "saveFailedWithReason": {
+      "message": "Save failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "savePathLabel": {
+      "message": "Save path"
+   },
+   "saveResultTitle": {
+      "message": "Save result"
+   },
+   "saveRuleButton": {
+      "message": "Save rule"
+   },
+   "saveSettingsDescription": {
+      "message": "SiYuan Collector saves the current page to SiYuan, optionally uploading images as local assets. SiYuan is the only built-in save target for now; Notion, Obsidian, and custom APIs can be added later."
+   },
+   "saveSettingsTab": {
+      "message": "Save"
+   },
+   "saveSettingsTitle": {
+      "message": "Save settings"
+   },
+   "saveTargetsLabel": {
+      "message": "Save targets"
+   },
+   "saveTargetsMultiSummary": {
+      "message": "Enter the API URL and token, then click Connect to pick a notebook."
+   },
+   "saveTargetsMultiTitle": {
+      "message": "Save to"
+   },
+   "saveTargetsNoneSelected": {
+      "message": "No save target selected. Enable SiYuan API first."
+   },
+   "saveTargetsSelectedSummary": {
+      "message": "Current targets: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "saveTemplateLabel": {
+      "message": "Save template"
+   },
+   "searchLibrary": {
+      "message": "Search library"
+   },
+   "searchPlaceholder": {
+      "message": "Title, site, summary, tags, content"
+   },
+   "selectorMatchedBlocks": {
+      "message": "Selector matched $1 blocks",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "selectorNotMatched": {
+      "message": "Selector did not match"
+   },
+   "settingsButtonTitle": {
+      "message": "Settings"
+   },
+   "settingsTitle": {
+      "message": "Settings"
+   },
+   "sidepanelTitle": {
+      "message": "SiYuan Collector"
+   },
+   "siteFilter": {
+      "message": "Site filter"
+   },
+   "siteMarkFallback": {
+      "message": "W"
+   },
+   "siteRuleSavedToast": {
+      "message": "Site rule saved. It will be preferred next time."
+   },
+   "siyuanApiName": {
+      "message": "SiYuan API"
+   },
+   "siyuanErrorAddress": {
+      "message": "Wrong SiYuan API address: check the address in settings"
+   },
+   "siyuanErrorNotebook": {
+      "message": "No notebook selected: click Connect Save API first"
+   },
+   "siyuanErrorNotRunning": {
+      "message": "Cannot reach SiYuan: make sure the SiYuan app is running and the address in settings is correct"
+   },
+   "siyuanErrorToken": {
+      "message": "Invalid token: open SiYuan Settings > About, copy the API Token and paste it into the extension settings"
+   },
+   "summaryEmptyHint": {
+      "message": "No summary yet. Click AI Summary to generate a short extraction."
+   },
+   "summaryTab": {
+      "message": "Summary"
+   },
+   "switchFrameFailed": {
+      "message": "Switch frame failed: $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "switchRuleBusy": {
+      "message": "Extraction is running. Switch rules after it finishes."
+   },
+   "switchingRule": {
+      "message": "Switching rule: $1...",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "targetPathLabel": {
+      "message": "$1 path",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "templateCompact": {
+      "message": "Compact note: source + summary + AI extract"
+   },
+   "templateFull": {
+      "message": "Full archive: source + summary + AI extract + original"
+   },
+   "templateOriginal": {
+      "message": "Original only: source + original"
+   },
+   "templateReadLater": {
+      "message": "Read later: source + summary"
+   },
+   "testAiButton": {
+      "message": "Test endpoint"
+   },
+   "testButton": {
+      "message": "Test"
+   },
+   "titleTemplateHelp": {
+      "message": "Variables: {{date}}, {{title}}, {{site}}, {{url}}"
+   },
+   "titleTemplateLabel": {
+      "message": "Title format"
+   },
+   "unknownError": {
+      "message": "Unknown error"
+   },
+   "unknownSaveProvider": {
+      "message": "Unknown provider"
+   },
+   "unknownSite": {
+      "message": "Unknown site"
+   },
+   "unnamedRule": {
+      "message": "Unnamed rule"
+   },
+   "unsupportedPageTitle": {
+      "message": "This page cannot be captured"
+   },
+   "untitledPage": {
+      "message": "Untitled page"
+   },
+   "updateAction": {
+      "message": "Update"
+   },
+   "useRuleButton": {
+      "message": "Extract with this rule"
+   },
+   "wordCount": {
+      "message": "$1 words",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   }
+}

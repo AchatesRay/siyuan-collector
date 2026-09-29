@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="libraryTitle">网页珍藏库</title>
+    <link rel="stylesheet" href="library.css">
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-archive" viewBox="0 0 24 24">
+        <path d="M4 7.5h16v12H4z"></path>
+        <path d="M6 4.5h12l2 3H4z"></path>
+        <path d="M9 11h6"></path>
+      </symbol>
+      <symbol id="icon-export" viewBox="0 0 24 24">
+        <path d="M12 3.5v11"></path>
+        <path d="m8 7.5 4-4 4 4"></path>
+        <path d="M5 14.5v5h14v-5"></path>
+      </symbol>
+      <symbol id="icon-import" viewBox="0 0 24 24">
+        <path d="M12 3.5v11"></path>
+        <path d="m8 10.5 4 4 4-4"></path>
+        <path d="M5 14.5v5h14v-5"></path>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M5 7h14"></path>
+        <path d="M9 7V4.5h6V7"></path>
+        <path d="m8 10 .5 9h7l.5-9"></path>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+        <path d="m16 16 4 4"></path>
+      </symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24">
+        <path d="M3.5 12s3-5.5 8.5-5.5 8.5 5.5 8.5 5.5-3 5.5-8.5 5.5S3.5 12 3.5 12z"></path>
+        <circle cx="12" cy="12" r="2.5"></circle>
+      </symbol>
+      <symbol id="icon-link" viewBox="0 0 24 24">
+        <path d="M10 13.5a4 4 0 0 0 5.7 0l2-2a4 4 0 1 0-5.7-5.7l-1.1 1.1"></path>
+        <path d="M14 10.5a4 4 0 0 0-5.7 0l-2 2A4 4 0 0 0 12 18.2l1.1-1.1"></path>
+      </symbol>
+    </svg>
+    <header class="library-header">
+      <div class="header-copy">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-archive"></use></svg></span>
+          <div>
+            <p class="eyebrow">LOCAL LIBRARY</p>
+            <h1 data-i18n="libraryTitle">网页珍藏库</h1>
+            <p class="header-subtitle" data-i18n="librarySubtitle">把保存过的网页沉淀成可搜索、可预览、可备份恢复的本地资料库。</p>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="exportAll" class="ghost-button with-icon" type="button">
+          <svg class="icon"><use href="#icon-export"></use></svg>
+          <span data-i18n="exportBackup">导出备份</span>
+        </button>
+        <button id="importBackup" class="ghost-button with-icon" type="button">
+          <svg class="icon"><use href="#icon-import"></use></svg>
+          <span data-i18n="importBackup">导入备份</span>
+        </button>
+        <input id="importBackupFile" type="file" accept="application/json,.json,application/zip,.zip" hidden>
+        <button id="exportFullBackup" class="ghost-button with-icon" type="button">
+          <svg class="icon"><use href="#icon-archive"></use></svg>
+          <span data-i18n="fullBackupButton">完整备份</span>
+        </button>
+        <button id="clearLibrary" class="ghost-button danger with-icon" type="button">
+          <svg class="icon"><use href="#icon-trash"></use></svg>
+          <span data-i18n="clearButton">清空</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <label class="search-box" aria-label="搜索珍藏" data-i18n-aria-label="searchLibrary">
+          <span class="label-row"><svg class="icon"><use href="#icon-search"></use></svg><span data-i18n="searchLibrary">搜索珍藏</span></span>
+          <input id="searchInput" type="search" placeholder="标题、站点、摘要、标签、正文" data-i18n-placeholder="searchPlaceholder">
+        </label>
+        <div class="stats">
+          <span class="stat-label" data-i18n="allItems">全部珍藏</span>
+          <strong id="totalCount">0</strong>
+          <span data-i18n="itemCountUnit">条</span>
+        </div>
+        <section class="backup-note">
+          <strong data-i18n="lightBackupTitle">轻量备份</strong>
+          <p data-i18n="lightBackupHelp">包含珍藏库、Markdown 正文、提取规则和非敏感设置；不包含本地文件、图片 assets、API Key 或 Token。</p>
+          <small data-i18n="fullBackupReady">完整备份会生成 zip：包含索引、Markdown 文件和已内嵌图片资源；不会扫描本地磁盘或抓取远程图片。</small>
+        </section>
+        <section class="backup-release" id="backupReleasePanel" hidden>
+          <strong data-i18n="backupReleaseTitle">待释放文件</strong>
+          <p id="backupReleaseText"></p>
+          <div class="backup-release-actions">
+            <button class="secondary-button" id="releaseBackupFiles" type="button" data-i18n="releaseBackupFilesButton">释放到本地目录</button>
+            <button class="ghost-button" id="dismissBackupRelease" type="button" data-i18n="dismissButton">稍后</button>
+          </div>
+        </section>
+        <div class="filter-title" data-i18n="siteFilter">站点筛选</div>
+        <div class="filters" id="siteFilters"></div>
+      </aside>
+
+      <section class="content">
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">RESULTS</p>
+            <h2><span id="resultCount">0</span> <span data-i18n="resultSuffix">条结果</span></h2>
+          </div>
+          <div class="view-switch">
+            <button class="view-tab active" type="button" data-view="cards" data-i18n="cardView">卡片</button>
+            <button class="view-tab" type="button" data-view="compact" data-i18n="compactView">紧凑</button>
+          </div>
+        </div>
+        <div class="empty" id="emptyState" hidden>
+          <h2 data-i18n="emptyLibraryTitle">还没有珍藏内容</h2>
+          <p data-i18n="emptyLibraryBody">在侧边栏完成保存后，网页会自动出现在这里。</p>
+        </div>
+        <div class="cards" id="cards"></div>
+        <button class="load-more" id="loadMore" type="button" hidden data-i18n="loadMore">加载更多</button>
+      </section>
+    </main>
+
+    <dialog id="previewDialog">
+      <header class="dialog-header">
+        <div>
+          <p id="previewSite" class="eyebrow"></p>
+          <h2 id="previewTitle"></h2>
+        </div>
+        <button id="closePreview" class="icon-button" type="button" aria-label="关闭" data-i18n-aria-label="closeButton">×</button>
+      </header>
+      <article id="previewContent" class="markdown-preview"></article>
+      <footer class="dialog-actions">
+        <a id="openOriginal" class="secondary-button with-icon" target="_blank" rel="noreferrer">
+          <svg class="icon"><use href="#icon-link"></use></svg>
+          <span data-i18n="openOriginal">打开原网页</span>
+        </a>
+        <button id="downloadCurrent" class="primary-button with-icon" type="button">
+          <svg class="icon"><use href="#icon-export"></use></svg>
+          <span data-i18n="exportMarkdown">导出 Markdown</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <script src="../sidepanel/i18n.js"></script>
+    <script src="../sidepanel/library-store.js"></script>
+    <script src="../sidepanel/rule-store.js"></script>
+    <script src="backup-manager.js"></script>
+    <script src="../sidepanel/markdown-renderer.js"></script>
+    <script src="library.js"></script>
+  </body>
+</html>

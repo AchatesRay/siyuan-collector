@@ -1,0 +1,2251 @@
+{
+   "actionTitle": {
+      "message": "打开思源收藏插件"
+   },
+   "activeTabNotHttpExtract": {
+      "message": "当前活动标签页不是普通 http/https 网页，无法进行 DOM 提取。"
+   },
+   "activeTabNotHttpPick": {
+      "message": "当前活动标签页不是普通 http/https 网页，无法点选区块。"
+   },
+   "activityAdjustPickFailed": {
+      "message": "调整点选区块失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityAiBaseUrlRequired": {
+      "message": "请先填写有效的 AI Base URL"
+   },
+   "activityAiConfigRequired": {
+      "message": "请先填写 AI Base URL、Model 和 API Key"
+   },
+   "activityAiOrganizeFailed": {
+      "message": "AI 整理失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityAiOrganized": {
+      "message": "AI 整理完成"
+   },
+   "activityAiOriginAuthorized": {
+      "message": "已授权 AI 域名：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityAiOriginCancelled": {
+      "message": "用户取消了 AI 域名授权"
+   },
+   "activityAiTestFailed": {
+      "message": "AI 接口测试失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityAiTestSuccess": {
+      "message": "AI 接口测试成功"
+   },
+   "activityAllSitesAccessCancelled": {
+      "message": "用户取消了所有网站授权"
+   },
+   "activityAllSitesAccessDisabled": {
+      "message": "已关闭所有网站自动授权"
+   },
+   "activityAllSitesAccessEnabled": {
+      "message": "已开启所有网站自动授权"
+   },
+   "activityAllSitesAccessFailed": {
+      "message": "切换所有网站授权失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityCancelPickFailed": {
+      "message": "取消点选失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityClearRulesFailed": {
+      "message": "清空规则失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityConnectSaveApiFirst": {
+      "message": "请先连接保存接口并选择目标空间"
+   },
+   "activityDuplicateRulesRemoved": {
+      "message": "已清理 $1 条同名规则：$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "activityEnterPick": {
+      "message": "进入点选区块模式，请在网页中点击要保存的区域"
+   },
+   "activityExportRulesFailed": {
+      "message": "导出规则失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityExternalApiSaved": {
+      "message": "已保存到思源笔记：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityExtractFailed": {
+      "message": "提取失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityExtractPageFirst": {
+      "message": "请先提取当前页面"
+   },
+   "activityExtractedPage": {
+      "message": "已在本地提取当前页面"
+   },
+   "activityForcedRuleLoaded": {
+      "message": "已指定用户提取规则：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityHostAuthorized": {
+      "message": "已授权当前网站：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageAssetUploadFailed": {
+      "message": "图片上传到思源失败，保留原链接：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageDirectoryWriteFailed": {
+      "message": "图片写入本地目录失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageDownloadFailed": {
+      "message": "图片下载失败：$1，$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "activityImageDownloadFallbackFailed": {
+      "message": "图片下载失败，保留原链接：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageHostFallback": {
+      "message": "图床失败 $1 张，已回退存进思源",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageOriginAuthFailed": {
+      "message": "图片域名授权失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImageOriginUnauthorized": {
+      "message": "未授权图片域名，无法在扩展上下文下载图片。"
+   },
+   "activityImageProcessingStart": {
+      "message": "开始处理远程图片：$1 张",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityImagesProcessed": {
+      "message": "已处理 $1 张图片$2。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "activityImagesProcessedWithFailures": {
+      "message": "已处理 $1 张图片$2，$3 张因跨域或防盗链限制保留原链接。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "activityImportRulesFailed": {
+      "message": "导入规则失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityPickCancelled": {
+      "message": "已取消点选区块"
+   },
+   "activityPickFailed": {
+      "message": "点选区块失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityPickedBlock": {
+      "message": "已提取点选区块"
+   },
+   "activityRefreshFramesFailed": {
+      "message": "刷新框架失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleActionFailed": {
+      "message": "规则操作失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleConflictCancelled": {
+      "message": "$1规则已取消：存在同名规则",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleDeleted": {
+      "message": "已删除提取规则"
+   },
+   "activityRuleDisabled": {
+      "message": "已停用提取规则：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleEnabled": {
+      "message": "已启用提取规则：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleTestFailed": {
+      "message": "规则测试失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRuleTestMatched": {
+      "message": "规则测试命中：$1，$2 个区块，$3",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "activityRuleUpdated": {
+      "message": "已更新提取规则：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRulesCleared": {
+      "message": "已清空所有用户提取规则"
+   },
+   "activityRulesExported": {
+      "message": "已导出 $1 条提取规则",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityRulesImported": {
+      "message": "已导入 $1 条提取规则",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activitySaveApiAuthorized": {
+      "message": "已授权保存接口：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activitySaveApiCancelled": {
+      "message": "用户取消了保存接口授权"
+   },
+   "activitySaveApiConnectFailed": {
+      "message": "保存接口连接失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activitySaveApiConnected": {
+      "message": "保存接口连接成功"
+   },
+   "activitySaveApiUnauthorized": {
+      "message": "保存接口未授权：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activitySaveApiUrlRequired": {
+      "message": "请先填写有效的保存接口地址"
+   },
+   "activitySaveFailed": {
+      "message": "保存失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activitySelectSaveTargetFirst": {
+      "message": "请至少选择一个保存目标"
+   },
+   "activitySwitchFrameFailed": {
+      "message": "切换框架失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityTab": {
+      "message": "状态"
+   },
+   "activityUserRuleSaved": {
+      "message": "已保存用户提取规则：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "activityUserRulesLoaded": {
+      "message": "已加载 $1 条用户提取规则",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "aiApiKeyHelp": {
+      "message": "填你自己的密钥；只保存在浏览器扩展本地，不会发给开发者服务器。"
+   },
+   "aiApiKeyPlaceholder": {
+      "message": "用户自备，不内置密钥"
+   },
+   "aiAuthorized": {
+      "message": "已授权"
+   },
+   "aiBaseUrlHelp": {
+      "message": "填服务根地址、/v1 地址，或完整 /chat/completions、/v1/chat/completions 地址。"
+   },
+   "aiConfigRequiredWithPeriod": {
+      "message": "请先填写 AI Base URL、Model 和 API Key。"
+   },
+   "aiDestinationIdle": {
+      "message": "点击 AI 整理前不会发送正文。"
+   },
+   "aiDestinationWithOrigin": {
+      "message": "点击 AI 整理时，将发送当前提取正文到：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "aiDoneStatus": {
+      "message": "AI 已整理"
+   },
+   "aiEmptyMessage": {
+      "message": "接口可访问，但没有返回 message 内容。"
+   },
+   "aiExtractEmptyHint": {
+      "message": "点击 AI 整理后，这里会显示可替代原文阅读的 AI 提炼。"
+   },
+   "aiExtractTab": {
+      "message": "AI 提炼"
+   },
+   "aiFailedStatus": {
+      "message": "AI 失败"
+   },
+   "aiIdleStatus": {
+      "message": "未发送 AI"
+   },
+   "aiModelHelp": {
+      "message": "填你的服务支持的模型名，例如 gpt-4o-mini、qwen-plus、deepseek-chat。"
+   },
+   "aiOrganizingStatus": {
+      "message": "正在整理"
+   },
+   "aiOriginUnauthorizedTest": {
+      "message": "AI 域名未授权，无法测试接口。"
+   },
+   "aiPreviewCannotTest": {
+      "message": "当前是本地预览页，请在 chrome://extensions 加载扩展后测试。"
+   },
+   "aiPreviewCannotTestEndpoint": {
+      "message": "当前是本地预览页，请在 chrome://extensions 加载扩展后测试接口。"
+   },
+   "aiResultEmpty": {
+      "message": "AI 整理结果为空。"
+   },
+   "aiSettingsTab": {
+      "message": "AI"
+   },
+   "aiSettingsTitle": {
+      "message": "AI 设置"
+   },
+   "aiSetupExample": {
+      "message": "示例：Base URL 可填 https://api.openai.com/v1、https://api.deepseek.com、http://127.0.0.1:3000，或完整 /chat/completions 地址。"
+   },
+   "aiSetupSkip": {
+      "message": "没有 AI 接口可以不配置，提取、编辑和保存到思源都能正常使用。"
+   },
+   "aiSetupStep1": {
+      "message": "准备一个 OpenAI Chat Completions 兼容接口，可以是云服务、本地网关或你自己的转发服务。"
+   },
+   "aiSetupStep2": {
+      "message": "填写接口地址、模型名和 API Key。"
+   },
+   "aiSetupStep3": {
+      "message": "先点“授权 AI 域名”，再点“测试接口”，测试成功后回主界面点“AI 整理”。"
+   },
+   "aiSetupTitle": {
+      "message": "怎么配置"
+   },
+   "aiSystemPromptLabel": {
+      "message": "系统提示词"
+   },
+   "aiTestFailed": {
+      "message": "接口测试失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "aiTestSuccess": {
+      "message": "接口测试成功：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "aiUnauthorized": {
+      "message": "未授权"
+   },
+   "aiUseFullUrlHelp": {
+      "message": "勾选后严格使用上方 URL，不再自动拼接 /v1/chat/completions。"
+   },
+   "aiUseFullUrlTitle": {
+      "message": "使用完整地址"
+   },
+   "aiUserPromptLabel": {
+      "message": "输出要求"
+   },
+   "allItems": {
+      "message": "全部珍藏"
+   },
+   "allSites": {
+      "message": "全部站点"
+   },
+   "allSitesAccessHelp": {
+      "message": "开启后 Chrome 会请求访问所有 http/https 网站，新网页可直接提取；默认关闭，可随时取消。"
+   },
+   "allSitesAccessTitle": {
+      "message": "自动授权所有网站"
+   },
+   "apiBaseUrlLabel": {
+      "message": "接口地址"
+   },
+   "apiTokenLabel": {
+      "message": "接口 Token"
+   },
+   "apiTokenPlaceholder": {
+      "message": "可选：设置 -> 关于 -> API Token"
+   },
+   "authorizeAiButton": {
+      "message": "授权 AI 域名"
+   },
+   "autoExtractFocusReason": {
+      "message": "窗口重新聚焦后自动提取"
+   },
+   "autoExtractHelp": {
+      "message": "侧边栏打开期间，切换标签、地址变化或页面加载完成后自动重新提取当前页。关闭侧边栏后不会继续运行。"
+   },
+   "autoExtractLoadReason": {
+      "message": "页面加载完成后自动提取"
+   },
+   "autoExtractOption": {
+      "message": "自动提取"
+   },
+   "autoExtractSettingReason": {
+      "message": "设置已开启自动提取"
+   },
+   "autoExtractTabReason": {
+      "message": "切换标签后自动提取"
+   },
+   "autoExtractTitle": {
+      "message": "页面变化自动提取"
+   },
+   "autoExtractUrlReason": {
+      "message": "页面地址变化后自动提取"
+   },
+   "backupReleaseDone": {
+      "message": "已释放 $1 个文件到本地目录：$2。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "backupReleaseNoDirectory": {
+      "message": "当前没有已授权的本地保存目录。请先在侧边栏设置中选择本地保存目录。"
+   },
+   "backupReleasePending": {
+      "message": "完整备份包内有 $1 个 Markdown/assets 文件。需要释放到本地目录时，请点击下方按钮；点击时浏览器会请求目录写入授权。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "backupReleasePermissionDenied": {
+      "message": "未获得本地目录写入授权，已跳过释放备份文件。"
+   },
+   "backupReleaseTitle": {
+      "message": "待释放文件"
+   },
+   "bestSelector": {
+      "message": "最佳选择器 $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "blockCount": {
+      "message": "$1 个",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "blockPickerCandidateSummary": {
+      "message": "$1 · $2/$3 · $4$6 · $5%$7",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         },
+         "4": {
+            "content": "$4"
+         },
+         "5": {
+            "content": "$5"
+         },
+         "6": {
+            "content": "$6"
+         },
+         "7": {
+            "content": "$7"
+         }
+      }
+   },
+   "blockPickerContentBlockLabel": {
+      "message": "正文块"
+   },
+   "blockPickerExpand": {
+      "message": "扩大"
+   },
+   "blockPickerImageAltFallback": {
+      "message": "图片"
+   },
+   "blockPickerOutOfViewport": {
+      "message": "当前区块不在视口内"
+   },
+   "blockPickerScreenUnit": {
+      "message": "屏"
+   },
+   "blockPickerSelectArea": {
+      "message": "点击选择此区域"
+   },
+   "blockPickerShrink": {
+      "message": "缩小"
+   },
+   "blockPickerTruncationNotice": {
+      "message": "[内容超过 $1k 字符已截断，这是保护性限制]",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "blockPickerTruncationQuoteNotice": {
+      "message": "内容超过 $1k 字符已截断，这是保护性限制",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "blockPickerWordUnit": {
+      "message": "字"
+   },
+   "brandBadge": {
+      "message": "思源收藏"
+   },
+   "cancelButton": {
+      "message": "取消"
+   },
+   "cancelPickBlockButton": {
+      "message": "取消点选"
+   },
+   "cardView": {
+      "message": "卡片"
+   },
+   "clearButton": {
+      "message": "清空"
+   },
+   "clearActivity": {
+      "message": "清空记录"
+   },
+   "clearRules": {
+      "message": "清空规则"
+   },
+   "closeButton": {
+      "message": "关闭"
+   },
+   "closeCurrentPageRules": {
+      "message": "关闭当前页面规则"
+   },
+   "closeNotice": {
+      "message": "关闭提示"
+   },
+   "closeRuleSave": {
+      "message": "关闭保存规则"
+   },
+   "compactView": {
+      "message": "紧凑"
+   },
+   "confidenceEmpty": {
+      "message": "置信度 -"
+   },
+   "confidencePercent": {
+      "message": "置信度 $1%",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "confirmClearLibrary": {
+      "message": "确认清空本地珍藏库？此操作不会删除已保存到思源或已下载的 Markdown 文件。"
+   },
+   "confirmClearActivity": {
+      "message": "确定清空状态记录？此操作不可恢复。"
+   },
+   "confirmClearRules": {
+      "message": "确定清空所有用户提取规则？清空后不会影响已保存的笔记。"
+   },
+   "confirmDeleteRule": {
+      "message": "确定删除这条提取规则？删除后不会影响已保存的笔记。"
+   },
+   "confirmImportLibrary": {
+      "message": "导入会按 URL 合并到当前珍藏库，不会先清空现有记录；API Key、Token 和浏览器授权状态不会被导入。确定导入？"
+   },
+   "confirmOverwriteDuplicateRule": {
+      "message": "已存在同名规则“$1”。是否覆盖它？",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "confirmOverwriteDuplicateRules": {
+      "message": "已存在 $1 条同名规则“$2”。是否覆盖其中最近更新的一条，并清理其它同名规则？",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "connectSaveApiButton": {
+      "message": "连接保存接口"
+   },
+   "contentExtractForumReplyPrefix": {
+      "message": "回复"
+   },
+   "contentExtractHighLinkDensity": {
+      "message": "链接密度过高：$1%",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractHighLinkDensityUsed": {
+      "message": "链接密度偏高：$1%，已按用户规则使用",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractHighLinkDensityWarning": {
+      "message": "链接密度偏高 $1%，请确认规则没有选到推荐列表。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractImageAltFallback": {
+      "message": "图片"
+   },
+   "contentExtractNoContentInFrame": {
+      "message": "当前框架没有可保存的正文，请切换到包含正文的框架后重试。"
+   },
+   "contentExtractNoVisibleText": {
+      "message": "命中区块没有可见正文"
+   },
+   "contentExtractQualityInsufficient": {
+      "message": "命中内容质量不足"
+   },
+   "contentExtractRiskyArea": {
+      "message": "命中导航、页头、页脚、侧栏或表单区域"
+   },
+   "contentExtractRuleNoSelector": {
+      "message": "规则没有 selector"
+   },
+   "contentExtractSelectorNoMatch": {
+      "message": "selector 未命中页面内容"
+   },
+   "contentExtractTooManyControls": {
+      "message": "命中区块包含过多表单或按钮"
+   },
+   "contentExtractTooShort": {
+      "message": "正文过短：$1 字",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractTruncationNotice": {
+      "message": "[内容超过 $1k 字符已截断，这是保护性限制]",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractTruncationQuoteNotice": {
+      "message": "内容超过 $1k 字符已截断，这是保护性限制",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "contentExtractUsableContent": {
+      "message": "已命中可用内容"
+   },
+   "contentExtractUserRuleNameFallback": {
+      "message": "用户规则"
+   },
+   "contentPreviewTitle": {
+      "message": "内容预览"
+   },
+   "contextMenuSave": {
+      "message": "保存到思源笔记"
+   },
+   "createAssetsDirectoryFailed": {
+      "message": "无法在所选目录创建 assets 子目录：$1。请选择其他保存位置。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "currentPageRulesEyebrow": {
+      "message": "当前页面规则"
+   },
+   "currentPageRulesHelp": {
+      "message": "这里只显示当前页面匹配到的规则，可直接修改并重新提取，无需进入设置页查找。"
+   },
+   "currentPageRulesTitle": {
+      "message": "当前页面规则"
+   },
+   "currentPageTitle": {
+      "message": "当前页面"
+   },
+   "currentRuleFallback": {
+      "message": "当前规则"
+   },
+   "currentRuleLabel": {
+      "message": "当前规则"
+   },
+   "currentRulesEmpty": {
+      "message": "当前页面没有匹配到用户规则。可以先用“点选区块”创建规则。"
+   },
+   "defaultsRenamedNotice": {
+      "message": "已更新旧版默认值（保存目录、图床前缀）为新名称，只影响以后新保存的位置，已保存的内容不受影响。"
+   },
+   "deleteButton": {
+      "message": "删除"
+   },
+   "diagnosticHits": {
+      "message": "命中"
+   },
+   "diagnosticImages": {
+      "message": "图片"
+   },
+   "diagnosticLinkDensity": {
+      "message": "链接密度"
+   },
+   "diagnosticText": {
+      "message": "文字"
+   },
+   "disableButton": {
+      "message": "停用"
+   },
+   "dismissButton": {
+      "message": "稍后"
+   },
+   "downloadsUnsupportedShort": {
+      "message": "当前环境不支持浏览器下载。"
+   },
+   "editButton": {
+      "message": "编辑"
+   },
+   "editMode": {
+      "message": "编辑"
+   },
+   "emptyLibraryBody": {
+      "message": "在侧边栏完成保存后，网页会自动出现在这里。"
+   },
+   "emptyLibraryTitle": {
+      "message": "还没有珍藏内容"
+   },
+   "emptyRules": {
+      "message": "暂无规则。使用“点选区块”提取页面后，可以保存为站点规则。"
+   },
+   "enableButton": {
+      "message": "启用"
+   },
+   "exportBackup": {
+      "message": "导出轻量备份"
+   },
+   "exportMarkdown": {
+      "message": "导出 Markdown"
+   },
+   "exportRules": {
+      "message": "导出规则"
+   },
+   "extensionDescription": {
+      "message": "思源收藏插件：一键把网页正文、图片和原文链接保存到思源笔记，支持正文提取、点选区块、规则适配、图床与 AI 摘要。"
+   },
+   "extensionImageReadFailed": {
+      "message": "扩展上下文图片读取失败"
+   },
+   "extensionName": {
+      "message": "思源收藏插件"
+   },
+   "externalApiSavedDetail": {
+      "message": "已写入当前选择的保存接口"
+   },
+   "externalApiTarget": {
+      "message": "思源笔记"
+   },
+   "extractButton": {
+      "message": "提取"
+   },
+   "extractFailed": {
+      "message": "失败"
+   },
+   "extractFailedGeneric": {
+      "message": "提取失败。"
+   },
+   "extractHintIdle": {
+      "message": "未开始"
+   },
+   "extractHintLocalDone": {
+      "message": "本地完成"
+   },
+   "extractHintNoDom": {
+      "message": "未访问网页 DOM"
+   },
+   "extractHintSelection": {
+      "message": "使用选中文本"
+   },
+   "extractSourceLabel": {
+      "message": "正文提取：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "failureReasonLabel": {
+      "message": "失败原因"
+   },
+   "filePreviewAccessNote": {
+      "message": "当前是 file 页面预览，不能读取左侧网页 DOM。真实采集需要在 chrome://extensions 加载扩展后，从浏览器工具栏图标打开侧边栏。"
+   },
+   "forcedRuleExtracted": {
+      "message": "已用规则“$1”重新提取当前页面。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "forcedRuleNoContent": {
+      "message": "已尝试规则“$1”，但本次未能命中可用正文。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "frameLabelWithWordCount": {
+      "message": "$1 · $2 字",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "frameNote": {
+      "message": "$1 当前使用：$2。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "frameNumber": {
+      "message": "框架 $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "framesRefreshed": {
+      "message": "已刷新框架列表：$1 个可访问框架",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "fullBackupButton": {
+      "message": "完整备份"
+   },
+   "fullBackupReady": {
+      "message": "完整备份会生成 zip：包含索引、Markdown 文件和已内嵌图片资源；导入时只恢复珍藏库索引和正文，不把图片写入浏览器缓存。"
+   },
+   "helpAiBody": {
+      "message": "在设置 → AI 里填好接口地址、模型名和密钥，回主界面点「AI」即可生成摘要与提炼。不配置也能正常提取和保存。"
+   },
+   "helpAiTitle": {
+      "message": "AI 整理（可选）"
+   },
+   "helpButtonTitle": {
+      "message": "帮助文档"
+   },
+   "helpDrawerTitle": {
+      "message": "使用说明"
+   },
+   "helpFaq1": {
+      "message": "提示「需要授权当前网站」：点地址栏右侧的拼图图标 → 找到思源收藏插件 → 允许访问当前网站，再回侧边栏点「提取」。"
+   },
+   "helpFaq2": {
+      "message": "保存失败：确认思源客户端已打开、接口地址和 Token 正确、已选择目标空间。"
+   },
+   "helpFaq3": {
+      "message": "图片不显示：勾选「保存远程图片」；少量带防盗链的图片会保留原链接，属正常现象。"
+   },
+   "helpFaqTitle": {
+      "message": "常见问题"
+   },
+   "helpImageBody": {
+      "message": "勾选「保存远程图片」后，正文图片会上传到思源资源库；也可以在设置 → 图床里改存到自己的云存储。"
+   },
+   "helpImageTitle": {
+      "message": "图片处理"
+   },
+   "helpIntro": {
+      "message": "思源收藏插件把当前网页保存到思源笔记，保存目标只有思源一个。"
+   },
+   "helpQuickStartTitle": {
+      "message": "三步上手"
+   },
+   "helpRuleBody": {
+      "message": "点「选取」框住想要的区域，可存成该网站的提取规则，下次访问自动复用；规则在设置 → 规则里管理，可导出导入。"
+   },
+   "helpRuleTitle": {
+      "message": "点选与规则"
+   },
+   "helpScopeNote": {
+      "message": "说明：本插件只保存到思源笔记，没有本地导出，也没有内置珍藏库。"
+   },
+   "helpSiyuanBody": {
+      "message": "先打开思源客户端，再进设置 → 保存，填接口地址（默认 http://127.0.0.1:6806）和 API Token，点「连接保存接口」后选择目标空间。剪藏时思源客户端必须开着。"
+   },
+   "helpSiyuanTitle": {
+      "message": "连接思源"
+   },
+   "helpStep1": {
+      "message": "打开一篇普通网页，点浏览器工具栏上的插件图标，右侧会弹出侧边栏。"
+   },
+   "helpStep2": {
+      "message": "点「提取」，插件会在本地抓取正文；抓不准时点「选取」手动框选想要的区域。"
+   },
+   "helpStep3": {
+      "message": "点「保存」，这篇网页就会写进你选择的思源笔记本，图片可一并上传。"
+   },
+   "hostAccessDefault": {
+      "message": "当前网站需要授权后才能提取。"
+   },
+   "hostAccessDenied": {
+      "message": "Chrome 未完成授权。请使用上面的手动授权步骤。"
+   },
+   "hostAccessForOrigin": {
+      "message": "当前网站 $1 需要授权后才能提取。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "hostAccessNoOrigin": {
+      "message": "没有检测到可授权的网站，请先切到普通 http/https 页面。"
+   },
+   "hostAccessRequestFailed": {
+      "message": "Chrome 未弹出授权窗口。请使用上面的手动授权步骤。原因：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "hostAccessRequiredExtract": {
+      "message": "需要先授权当前网站 $1，授权后才能在本地提取正文。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "hostAccessRequiredPick": {
+      "message": "需要先授权当前网站 $1，授权后才能点选区块。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "hostAccessStep1": {
+      "message": "点击浏览器地址栏右侧的扩展图标。"
+   },
+   "hostAccessStep2": {
+      "message": "找到思源收藏插件。"
+   },
+   "hostAccessStep3": {
+      "message": "允许此扩展访问当前网站。"
+   },
+   "hostAccessStep4": {
+      "message": "回到侧边栏点击“提取”。"
+   },
+   "hostAccessSummary": {
+      "message": "打开授权方式"
+   },
+   "imageAssetLocationDownloads": {
+      "message": "浏览器下载目录 $1/assets/",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageAssetLocationExternal": {
+      "message": "外部接口 assets/"
+   },
+   "imageAssetLocationLocal": {
+      "message": "本地目录 assets/"
+   },
+   "imageAssetLocationSiyuan": {
+      "message": "思源 assets/"
+   },
+   "imageAssetMessage": {
+      "message": "，已上传 $1 张到$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "imageCount": {
+      "message": "$1 张",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageDownloaded": {
+      "message": "上传 $1 张",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageEmbedded": {
+      "message": "内嵌 $1 张",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageEmbeddedAssetMessage": {
+      "message": "，以内嵌图片写入 Markdown"
+   },
+   "imageFailed": {
+      "message": "失败 $1 张",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageFailHttp": {
+      "message": "图片服务器拒绝访问（$1）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageFailNetwork": {
+      "message": "网络不通（域名无法访问）"
+   },
+   "imageFailNotImage": {
+      "message": "返回的不是图片（空文件或坏数据）"
+   },
+   "imageFailTooLarge": {
+      "message": "超过单图体积上限（$1 MB）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageFailUpload": {
+      "message": "上传到思源失败，已保留原图地址"
+   },
+   "imageFailureMore": {
+      "message": "；另有 $1 张",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageFailurePreview": {
+      "message": "失败图片：$1$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "imageFailureWithReason": {
+      "message": "$1（$2）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "imageHandled": {
+      "message": "成功 $1 张",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageHostFailAuth": {
+      "message": "密钥错误或跨域（CORS）未配置"
+   },
+   "imageHostFailConfig": {
+      "message": "图床配置不完整，请到 设置 → 图床 补全"
+   },
+   "imageHostFailHttp": {
+      "message": "图床拒绝访问（$1）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imageHostLocation": {
+      "message": "图床"
+   },
+   "imageLocalizeDisabled": {
+      "message": "未开启图片本地化"
+   },
+   "imageOriginUnauthorized": {
+      "message": "未授权图片域名"
+   },
+   "imageProcessingLabel": {
+      "message": "图片处理"
+   },
+   "imageReadFailed": {
+      "message": "图片读取失败"
+   },
+   "imageResponseNotImage": {
+      "message": "响应不是图片"
+   },
+   "imageTotal": {
+      "message": "共 $1 张",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "imgHostAccessIdLabel": {
+      "message": "访问密钥 ID"
+   },
+   "imgHostBucketLabel": {
+      "message": "桶名"
+   },
+   "imgHostConvertBusy": {
+      "message": "转换中…"
+   },
+   "imgHostConvertButton": {
+      "message": "转到图床"
+   },
+   "imgHostConvertNoConfig": {
+      "message": "请先在 设置 → 图床 填写接口信息"
+   },
+   "imgHostConvertNone": {
+      "message": "本篇没有可转换的图片"
+   },
+   "imgHostConvertResult": {
+      "message": "已转到图床：成功 $1 张，失败 $2 张",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "imgHostCorsNote": {
+      "message": "提示：首次使用前需在云厂商控制台给桶开启跨域（CORS）；密钥只存在你的浏览器本地，不会上传到任何第三方。"
+   },
+   "imgHostDomainLabel": {
+      "message": "自定义域名（可选）"
+   },
+   "imgHostEnabledHelp": {
+      "message": "开启后按下面的配置上传图片；关闭则与原来一样（图片存进思源资源库）。"
+   },
+   "imgHostEnabledTitle": {
+      "message": "启用图床"
+   },
+   "imgHostEndpointLabel": {
+      "message": "存储地址"
+   },
+   "imgHostFailFallback": {
+      "message": "回退存进思源（图不丢）"
+   },
+   "imgHostFailKeep": {
+      "message": "保留原网址"
+   },
+   "imgHostFailLabel": {
+      "message": "单张上传失败时"
+   },
+   "imgHostModeAuto": {
+      "message": "保存时自动转"
+   },
+   "imgHostModeLabel": {
+      "message": "触发方式"
+   },
+   "imgHostModeManual": {
+      "message": "仅手动点击（预览区「转到图床」按钮）"
+   },
+   "imgHostNeedDomain": {
+      "message": "七牛云必须填写自定义域名才能生成图片链接"
+   },
+   "imgHostPrefixLabel": {
+      "message": "存放路径前缀"
+   },
+   "imgHostProviderAliyun": {
+      "message": "阿里云 OSS"
+   },
+   "imgHostProviderLabel": {
+      "message": "云厂商"
+   },
+   "imgHostProviderQiniu": {
+      "message": "七牛云"
+   },
+   "imgHostProviderTencent": {
+      "message": "腾讯云 COS"
+   },
+   "imgHostProviderUpyun": {
+      "message": "又拍云"
+   },
+   "imgHostSecretLabel": {
+      "message": "访问密钥密码"
+   },
+   "imghostSettingsHelp": {
+      "message": "图片可不进思源资源库，改传到你自己的云存储，思源里只留链接、库更清爽。全部信息在本页自己填写；一项都不填 = 与现在完全一致。"
+   },
+   "imghostSettingsTab": {
+      "message": "图床"
+   },
+   "imghostSettingsTitle": {
+      "message": "图床设置"
+   },
+   "importBackup": {
+      "message": "导入备份"
+   },
+   "importRules": {
+      "message": "导入规则"
+   },
+   "invalidBackupFile": {
+      "message": "备份文件格式不正确。"
+   },
+   "invalidRuleFile": {
+      "message": "规则文件格式不正确。"
+   },
+   "itemCountUnit": {
+      "message": "条"
+   },
+   "labelColon": {
+      "message": "$1：",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "languageAuto": {
+      "message": "跟随浏览器"
+   },
+   "languageEn": {
+      "message": "English"
+   },
+   "languageLabel": {
+      "message": "界面语言"
+   },
+   "languageZhCn": {
+      "message": "简体中文"
+   },
+   "libraryImportDoneDetailed": {
+      "message": "导入完成：$1 条珍藏记录，$2 条提取规则，$3 项安全设置。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "libraryImportFailed": {
+      "message": "导入失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "librarySubtitle": {
+      "message": "把保存过的网页沉淀成可搜索、可预览、可备份恢复的本地资料库。"
+   },
+   "libraryTitle": {
+      "message": "网页珍藏库"
+   },
+   "lightBackupHelp": {
+      "message": "包含珍藏库、Markdown 正文、提取规则和非敏感设置；不包含本地文件、图片 assets、API Key 或 Token。"
+   },
+   "lightBackupTitle": {
+      "message": "轻量备份"
+   },
+   "loadMore": {
+      "message": "加载更多"
+   },
+   "loadMoreWithCount": {
+      "message": "加载更多（$1/$2）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "localExtractStatus": {
+      "message": "本地提取"
+   },
+   "localFirstBody": {
+      "message": "插件只在你操作时提取当前页面；只有点击 AI 整理才会发送正文到你配置的 AI 服务。"
+   },
+   "localFirstTitle": {
+      "message": "本地优先"
+   },
+   "localLibraryTarget": {
+      "message": "本地库"
+   },
+   "localizeImagesHelp": {
+      "message": "开启后会尽量把正文图片写入本地资源或内嵌到 Markdown，减少防盗链导致的图片失效。"
+   },
+   "localizeImagesTitle": {
+      "message": "保存远程图片"
+   },
+   "mainFrame": {
+      "message": "主框架"
+   },
+   "manageButton": {
+      "message": "管理"
+   },
+   "markdownAuthor": {
+      "message": "作者"
+   },
+   "markdownFieldDate": {
+      "message": "日期"
+   },
+   "markdownFieldSource": {
+      "message": "来源"
+   },
+   "markdownFieldUrl": {
+      "message": "原文链接"
+   },
+   "markdownOriginalHeading": {
+      "message": "原文"
+   },
+   "markdownSummaryHeading": {
+      "message": "摘要"
+   },
+   "matchedSelectorPrefix": {
+      "message": "命中选择器："
+   },
+   "nextFrame": {
+      "message": "下一个"
+   },
+   "noActiveTab": {
+      "message": "没有找到当前标签页。"
+   },
+   "noImportableLibraryItems": {
+      "message": "没有找到可导入的珍藏记录。"
+   },
+   "noImportableRules": {
+      "message": "文件中没有可导入的提取规则。"
+   },
+   "metaFieldsLabel": {
+      "message": "出处块显示字段"
+   },
+   "metaShowAuthorLabel": {
+      "message": "作者"
+   },
+   "metaShowDateLabel": {
+      "message": "日期"
+   },
+   "metaShowSourceLabel": {
+      "message": "来源"
+   },
+   "metaShowUrlLabel": {
+      "message": "原文链接"
+   },
+   "noNotebookOption": {
+      "message": "未找到可用目标空间"
+   },
+   "noPickedBlock": {
+      "message": "没有选中可保存的区块。"
+   },
+   "noRemoteImages": {
+      "message": "未发现远程图片"
+   },
+   "noSaveableContent": {
+      "message": "当前页面没有可保存的正文。"
+   },
+   "noSummary": {
+      "message": "暂无摘要"
+   },
+   "noSwitchableFrames": {
+      "message": "当前页面没有可切换的框架。"
+   },
+   "notCompleted": {
+      "message": "未完成"
+   },
+   "notCompletedTarget": {
+      "message": "未完成目标"
+   },
+   "notebookLabel": {
+      "message": "目标空间"
+   },
+   "notebookPlaceholder": {
+      "message": "请先连接保存接口"
+   },
+   "openOriginal": {
+      "message": "打开原网页"
+   },
+   "organizeAiButton": {
+      "message": "AI"
+   },
+   "originalPageButton": {
+      "message": "原网页"
+   },
+   "originalTab": {
+      "message": "原文"
+   },
+   "pageAccessExtracted": {
+      "message": "已通过当前页面 DOM 在本地完成正文提取。"
+   },
+   "pageAccessNote": {
+      "message": "DOM 提取需要从扩展图标打开侧边栏，并在需要时授权当前网站。"
+   },
+   "pageCannotAccessHelp": {
+      "message": "当前页面无法访问。请确认侧边栏是从扩展图标打开的，并且左侧当前标签页是普通 http/https 网页；浏览器内部页面、扩展页和本地 file 页面不支持采集。"
+   },
+   "pageErrorAccessNote": {
+      "message": "DOM 提取需要扩展获得当前网页访问权限；不会读取浏览历史或自动采集其他页面。"
+   },
+   "pagePreviewTitle": {
+      "message": "UI 预览模式"
+   },
+   "pageTitlePlaceholder": {
+      "message": "页面标题"
+   },
+   "pageTitleWaiting": {
+      "message": "等待提取当前页面"
+   },
+   "pickBlockButton": {
+      "message": "选取"
+   },
+   "pickBlockToast": {
+      "message": "请在网页中点击要保存的区域，Esc 或再次点击按钮可取消"
+   },
+   "pickedBlockExtractedNote": {
+      "message": "已按你点选的页面区块完成本地提取。"
+   },
+   "pickingBlockNote": {
+      "message": "正在点选页面区块，点击高亮区域后会更新为点选内容。"
+   },
+   "previewButton": {
+      "message": "预览"
+   },
+   "previewExtractHint": {
+      "message": "这里展示插件界面。通过扩展图标打开后，插件会注入本地脚本到当前 http/https 标签页，并从 DOM 提取正文。"
+   },
+   "previewInitialText": {
+      "message": "打开普通网页后点击“提取”，插件会在本地提取正文。"
+   },
+   "previewMode": {
+      "message": "预览"
+   },
+   "previewModeAria": {
+      "message": "预览模式"
+   },
+   "previewModeStatus": {
+      "message": "预览模式"
+   },
+   "previousFrame": {
+      "message": "上一个"
+   },
+   "processing": {
+      "message": "处理中..."
+   },
+   "qualityNeedsAdjust": {
+      "message": "建议调整"
+   },
+   "qualityOk": {
+      "message": "质量正常"
+   },
+   "readRulesFailed": {
+      "message": "读取规则失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "refreshFrames": {
+      "message": "刷新框架列表"
+   },
+   "refreshFramesFailed": {
+      "message": "刷新框架失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "refreshRules": {
+      "message": "刷新"
+   },
+   "releaseBackupFilesButton": {
+      "message": "释放到本地目录"
+   },
+   "requestHostAccessButton": {
+      "message": "尝试请求授权"
+   },
+   "resultSuffix": {
+      "message": "条结果"
+   },
+   "ruleCount": {
+      "message": "$1 条",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugEmpty": {
+      "message": "匹配规则：-"
+   },
+   "ruleDebugMatchCount": {
+      "message": "当前页匹配 $1 条规则",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugMatchedFallback": {
+      "message": "当前页匹配 $1 条规则，但本次使用了 $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "ruleDebugNoMatch": {
+      "message": "未匹配用户规则，本次使用了 $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugPreviewUnavailable": {
+      "message": "匹配规则：预览模式不可用"
+   },
+   "ruleDebugRuleName": {
+      "message": "规则 $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugScore": {
+      "message": "评分 $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugSelector": {
+      "message": "选择器 $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleDebugUsedRule": {
+      "message": "已使用规则：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleEditHelp": {
+      "message": "每行一个 CSS selector。提取时会按顺序尝试，第一个高质量命中的区块会被使用。"
+   },
+   "ruleEditNotFound": {
+      "message": "没有找到要编辑的规则。"
+   },
+   "ruleHighlighted": {
+      "message": "已高亮 $1 个命中区块，$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "ruleHitCount": {
+      "message": "$1 次",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleHitCountWithRecent": {
+      "message": "$1 次，最近 $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "ruleMetaHits": {
+      "message": "命中"
+   },
+   "ruleMetaPath": {
+      "message": "路径"
+   },
+   "ruleMetaSelector": {
+      "message": "选择器"
+   },
+   "ruleNameContentSuffix": {
+      "message": "正文"
+   },
+   "ruleHideHelp": {
+      "message": "每行一个 CSS selector；打开该站页面时这些元素会先被移除（广告、推荐等）。可留空。"
+   },
+   "ruleHideLabel": {
+      "message": "同时隐藏这些元素"
+   },
+   "ruleNameLabel": {
+      "message": "规则名称"
+   },
+   "ruleNameRequired": {
+      "message": "规则名称不能为空。"
+   },
+   "ruleNoTestSelector": {
+      "message": "这条规则没有可测试的 selector。"
+   },
+   "rulePathLabel": {
+      "message": "URL 路径范围"
+   },
+   "rulePathMustStartSlash": {
+      "message": "URL 路径范围必须以 / 开头。"
+   },
+   "rulePathPlaceholder": {
+      "message": "例如 /news-story/* 或 /*"
+   },
+   "ruleSaveDefaultText": {
+      "message": "保存后，下次打开同站点页面会优先使用这条规则。"
+   },
+   "ruleSaveEyebrow": {
+      "message": "提取规则"
+   },
+   "ruleSaveHostText": {
+      "message": "保存为 $1 的自动提取规则。保存前可以修改名称、URL 范围和 selector。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleSaveTitle": {
+      "message": "保存自动提取规则"
+   },
+   "ruleSelectorNotMatched": {
+      "message": "规则 selector 未命中"
+   },
+   "ruleSelectorRequired": {
+      "message": "至少需要保留一个 CSS selector。"
+   },
+   "ruleSelectorsHelp": {
+      "message": "每行一个 CSS selector。建议把最准确的正文容器放在第一行，范围过宽时可在这里手动收窄。"
+   },
+   "ruleSelectorsLabel": {
+      "message": "候选选择器"
+   },
+   "ruleSwitchFailed": {
+      "message": "切换规则失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleSwitchFailedShort": {
+      "message": "规则切换失败"
+   },
+   "ruleSwitchNotFound": {
+      "message": "没有找到要切换的规则。"
+   },
+   "ruleSwitched": {
+      "message": "已切换规则：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleTagCurrentAvailable": {
+      "message": "当前可用"
+   },
+   "ruleTagCurrentUsed": {
+      "message": "当前使用"
+   },
+   "ruleTagDisabled": {
+      "message": "已停用"
+   },
+   "ruleTagEnabled": {
+      "message": "已启用"
+   },
+   "ruleTestFailed": {
+      "message": "测试失败"
+   },
+   "ruleTestHighLinkDensity": {
+      "message": "链接密度偏高，可能选中了导航、推荐列表或目录。"
+   },
+   "ruleTestNeedsAdjust": {
+      "message": "需要调整"
+   },
+   "ruleTestNoMatch": {
+      "message": "当前规则的 selector 没有命中页面内容。"
+   },
+   "ruleTestNotFound": {
+      "message": "没有找到要测试的规则。"
+   },
+   "ruleTestPassed": {
+      "message": "测试通过"
+   },
+   "ruleTestQualityOk": {
+      "message": "命中区块质量正常，可作为当前页面正文规则。"
+   },
+   "ruleTestRiskyTag": {
+      "message": "命中的是 $1 区域，通常不适合作为正文规则。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "ruleTestShortText": {
+      "message": "正文文字偏短，可能没有选到主要内容。"
+   },
+   "ruleTestTooBroad": {
+      "message": "命中区块过多，selector 可能过宽，建议收窄到正文容器。"
+   },
+   "ruleUpdatedToast": {
+      "message": "规则已更新，下次提取会按新规则执行"
+   },
+   "ruleUseNotFound": {
+      "message": "没有找到要使用的规则。"
+   },
+   "rulesDescription": {
+      "message": "点选区块后保存的规则会在这里管理，下次访问相同站点会优先复用。"
+   },
+   "rulesExportedToast": {
+      "message": "已导出 $1 条规则",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "rulesImportedToast": {
+      "message": "已导入 $1 条规则",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "rulesTab": {
+      "message": "规则"
+   },
+   "rulesTitle": {
+      "message": "提取规则"
+   },
+   "saveAction": {
+      "message": "保存"
+   },
+   "saveActivityCompleted": {
+      "message": "保存完成：$1$2$3",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         },
+         "3": {
+            "content": "$3"
+         }
+      }
+   },
+   "saveActivityImageText": {
+      "message": "；图片 $1/$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "saveApiConnectFailedDetail": {
+      "message": "保存接口连接失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "saveApiConnectSuccessDetail": {
+      "message": "保存接口连接成功，已读取 $1 个目标空间。",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "saveApiConnecting": {
+      "message": "正在连接保存接口..."
+   },
+   "saveApiUnauthorizedCannotWrite": {
+      "message": "保存接口未授权，无法写入思源笔记。"
+   },
+   "saveApiUnauthorizedStatus": {
+      "message": "接口未授权"
+   },
+   "saveButton": {
+      "message": "保存"
+   },
+   "saveFailedWithReason": {
+      "message": "保存失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "savePathLabel": {
+      "message": "保存目录"
+   },
+   "saveResultTitle": {
+      "message": "保存结果"
+   },
+   "saveRuleButton": {
+      "message": "保存规则"
+   },
+   "saveSettingsDescription": {
+      "message": "思源收藏插件把当前网页保存到思源笔记（可同时上传图片为思源本地资源）。当前内置的保存目标只有思源 API，后续可扩展 Notion、Obsidian 等。"
+   },
+   "saveSettingsTab": {
+      "message": "保存"
+   },
+   "saveSettingsTitle": {
+      "message": "保存设置"
+   },
+   "saveTargetsLabel": {
+      "message": "保存目标"
+   },
+   "saveTargetsMultiSummary": {
+      "message": "填写接口地址与 Token，点击「连接保存接口」选择笔记本即可保存。"
+   },
+   "saveTargetsMultiTitle": {
+      "message": "保存到"
+   },
+   "saveTargetsNoneSelected": {
+      "message": "尚未选择保存目标；请先启用「思源 API」。"
+   },
+   "saveTargetsSelectedSummary": {
+      "message": "当前将保存到：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "saveTemplateLabel": {
+      "message": "保存模板"
+   },
+   "searchLibrary": {
+      "message": "搜索珍藏"
+   },
+   "searchPlaceholder": {
+      "message": "标题、站点、摘要、标签、正文"
+   },
+   "selectorMatchedBlocks": {
+      "message": "selector 命中 $1 个区块",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "selectorNotMatched": {
+      "message": "selector 未命中"
+   },
+   "settingsButtonTitle": {
+      "message": "设置"
+   },
+   "settingsTitle": {
+      "message": "设置"
+   },
+   "sidepanelTitle": {
+      "message": "思源收藏插件"
+   },
+   "siteFilter": {
+      "message": "站点筛选"
+   },
+   "siteMarkFallback": {
+      "message": "网"
+   },
+   "siteRuleSavedToast": {
+      "message": "已保存本站提取规则，下次会自动优先使用"
+   },
+   "siyuanApiName": {
+      "message": "思源 API"
+   },
+   "siyuanErrorAddress": {
+      "message": "思源接口地址不对：请检查设置里填写的地址"
+   },
+   "siyuanErrorNotebook": {
+      "message": "还没选择笔记本：请先点「连接保存接口」选择笔记本"
+   },
+   "siyuanErrorNotRunning": {
+      "message": "思源连接不上：请确认思源客户端正在运行，且设置里的地址正确"
+   },
+   "siyuanErrorToken": {
+      "message": "Token 无效：请打开思源「设置 → 关于」复制 API Token，重新粘贴到插件设置"
+   },
+   "summaryEmptyHint": {
+      "message": "暂无摘要，点击 AI 整理可以生成简短的核心提炼。"
+   },
+   "summaryTab": {
+      "message": "摘要"
+   },
+   "switchFrameFailed": {
+      "message": "切换框架失败：$1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "switchRuleBusy": {
+      "message": "正在提取中，请稍后再切换规则。"
+   },
+   "switchingRule": {
+      "message": "正在切换规则：$1...",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "targetPathLabel": {
+      "message": "$1路径",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "templateCompact": {
+      "message": "精简笔记：来源 + 摘要 + AI 提炼"
+   },
+   "templateFull": {
+      "message": "完整归档：来源 + 摘要 + AI 提炼 + 原文"
+   },
+   "templateOriginal": {
+      "message": "纯原文：来源 + 原文"
+   },
+   "templateReadLater": {
+      "message": "稍后阅读：来源 + 摘要"
+   },
+   "testAiButton": {
+      "message": "测试接口"
+   },
+   "testButton": {
+      "message": "测试"
+   },
+   "titleTemplateHelp": {
+      "message": "可用变量：{{date}}（日期）、{{title}}（原标题）、{{site}}（站点）、{{url}}（链接）"
+   },
+   "titleTemplateLabel": {
+      "message": "标题格式"
+   },
+   "unknownError": {
+      "message": "未知错误"
+   },
+   "unknownSaveProvider": {
+      "message": "未知接口"
+   },
+   "unknownSite": {
+      "message": "未知站点"
+   },
+   "unnamedRule": {
+      "message": "未命名规则"
+   },
+   "unsupportedPageTitle": {
+      "message": "当前页面不支持采集"
+   },
+   "untitledPage": {
+      "message": "未命名网页"
+   },
+   "updateAction": {
+      "message": "更新"
+   },
+   "useRuleButton": {
+      "message": "用此规则提取"
+   },
+   "wordCount": {
+      "message": "$1 字",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   }
+}
