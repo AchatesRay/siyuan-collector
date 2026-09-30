@@ -1500,7 +1500,7 @@
       "message": "Search, preview, export, and back up saved web pages in a local library."
    },
    "libraryTitle": {
-      "message": "ZaoNest Library"
+      "message": "SiYuan Collector Library"
    },
    "lightBackupHelp": {
       "message": "Includes library records, Markdown content, extraction rules, and safe settings. Local files, image assets, API keys, and tokens are not included."

@@ -57,7 +57,7 @@
       });
     }
     return {
-      app: "ZaoNest",
+      app: "SiYuan Collector",
       type: "web-collector-library-backup",
       version: 1,
       exportedAt: new Date().toISOString(),

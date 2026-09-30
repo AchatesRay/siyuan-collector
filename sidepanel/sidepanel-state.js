@@ -1,5 +1,5 @@
 var APP_NAME = "思源收藏插件";
-var CONTEXT_SAVE_FLAG = "zaonestContextSave";
+var CONTEXT_SAVE_FLAG = "siyuanCollectorContextSave";
 var DEFAULTS = WebCollectorSettings.DEFAULTS;
 
 var state = {

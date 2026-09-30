@@ -74,7 +74,7 @@ const WebCollectorImageLocalizer = (() => {
         assetFileMap = fetchedMap.size
           ? await downloadLocalizedImages(fetchedMap, options)
           : await downloadRemoteImagesByUrl(uniqueUrls, options);
-        assetLocation = tr(options, "imageAssetLocationDownloads", options.appName || "ZaoNest");
+        assetLocation = tr(options, "imageAssetLocationDownloads", options.appName || "思源收藏插件");
       } catch (error) {
         await options.addActivity?.(tr(options, "activityImageDownloadFallbackFailed", error.message), "error");
       }
@@ -373,7 +373,7 @@ const WebCollectorImageLocalizer = (() => {
     for (const [url, image] of fetchedMap.entries()) {
       const fileName = buildImageAssetFileName(url, image.type, index, options.buildTimestamp);
       const blob = dataUrlToBlob(image.dataUrl);
-      await options.downloadBlob(blob, `${options.appName || "ZaoNest"}/assets/${fileName}`);
+      await options.downloadBlob(blob, `${options.appName || "思源收藏插件"}/assets/${fileName}`);
       replacementMap.set(url, `assets/${fileName}`);
       index += 1;
     }
@@ -425,7 +425,7 @@ const WebCollectorImageLocalizer = (() => {
       try {
         await chrome.downloads.download({
           url,
-          filename: `${options.appName || "ZaoNest"}/assets/${fileName}`,
+          filename: `${options.appName || "思源收藏插件"}/assets/${fileName}`,
           saveAs: false,
           conflictAction: "uniquify"
         });

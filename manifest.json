@@ -19,12 +19,11 @@
       "32": "icons/icon-32.png",
       "48": "icons/icon-48.png"
    },
-   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvv1V2pHFoBAG714InbIV2kKuPXKyjr8NeD5DgfrIPrqGKjGhOsMwxbxMR8kSpcHd0trQ9wjE6YcYh8CDPAMWrrjkNvOtoDLqCh0FuL2WeAT3ZYeoMbroIp6pwmMBJheH744DtcVseBcFROSVmnhhHCPwRrz+HVSkkRWKSmt/uE9dimsOXDRzt52M7okhwmNAjnfdErSAPrD1aF1at+9TNnHGQPLUKOaKNla3DgRlt8FDF6z6o30hdex85XMYCX6r2iogSgJFJ99lU3E//qgQV9u8Uh/PuZlRF9FIS3/KQjgPLq/Op1foJPMZqhJtTIjAlEjD9tYyNgdBV6EkDkrMRwIDAQAB",
    "manifest_version": 3,
+   "permissions": [ "activeTab", "scripting", "sidePanel", "storage", "tabs", "downloads", "contextMenus" ],
    "minimum_chrome_version": "114",
    "name": "__MSG_extensionName__",
    "optional_host_permissions": [ "http://127.0.0.1:6806/*", "http://localhost:6806/*", "http://*/*", "https://*/*" ],
-   "permissions": [ "activeTab", "scripting", "sidePanel", "storage", "tabs", "downloads", "contextMenus" ],
    "side_panel": {
       "default_path": "sidepanel/sidepanel.html"
    },

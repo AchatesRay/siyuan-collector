@@ -182,8 +182,8 @@ function invalidateImageHostMarkdown() {
 }
 
 async function applyUiLanguage() {
-  if (window.ZaoNestI18n?.setLanguage) {
-    await ZaoNestI18n.setLanguage(state.settings.uiLanguage);
+  if (window.SiYuanI18n?.setLanguage) {
+    await SiYuanI18n.setLanguage(state.settings.uiLanguage);
   }
   updateSaveButtonText();
   if (state.page) renderPage();

@@ -1,21 +1,22 @@
 :root {
   color-scheme: light;
-  --bg: #f6f7f5;
-  --bg-wash: #eef3ef;
+  /* 思源官方配色（logo 取色）：砖红 #DA3939 / 墨灰 #3B3E43 / 暖白 #F7F6F6 */
+  --bg: #f7f6f6;
+  --bg-wash: #f1eceb;
   --panel: #ffffff;
-  --ink: #17211d;
-  --muted: #65726d;
-  --line: #e3e8e2;
-  --line-strong: #cfd9d2;
-  --soft: #f0f4f1;
-  --soft-strong: #e6eee9;
-  --teal: #138775;
-  --teal-dark: #0b6d60;
-  --teal-soft: #edf7f3;
+  --ink: #212428;
+  --muted: #5f6368;
+  --line: #e7e4e3;
+  --line-strong: #d6d2d0;
+  --soft: #f3f1f0;
+  --soft-strong: #eae6e4;
+  --teal: #da3939;
+  --teal-dark: #b52e2e;
+  --teal-soft: #fdeeee;
   --amber: #b7791f;
   --danger: #b42318;
-  --shadow: 0 1px 2px rgba(25, 38, 31, 0.04), 0 10px 30px rgba(25, 38, 31, 0.05);
-  --shadow-md: 0 18px 42px rgba(25, 38, 31, 0.11);
+  --shadow: 0 1px 2px rgba(33, 36, 40, 0.05), 0 10px 30px rgba(33, 36, 40, 0.06);
+  --shadow-md: 0 18px 42px rgba(33, 36, 40, 0.14);
 }
 
 * {
@@ -35,7 +36,7 @@ body {
   margin: 0;
   overflow-x: hidden;
   background:
-    linear-gradient(180deg, #f2f5f1 0, #f6f7f5 132px),
+    linear-gradient(180deg, #f3f0ef 0, #f7f6f6 132px),
     var(--bg);
   color: var(--ink);
   font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -91,9 +92,9 @@ button {
   min-width: 0;
   padding: 16px 12px 14px;
   background:
-    linear-gradient(135deg, rgba(248, 251, 247, 0.98) 0%, rgba(239, 246, 241, 0.96) 58%, rgba(251, 248, 239, 0.92) 100%);
-  border-bottom: 1px solid rgba(202, 217, 207, 0.72);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 10px 26px rgba(25, 38, 31, 0.055);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(251, 246, 245, 0.96) 58%, rgba(247, 236, 235, 0.92) 100%);
+  border-bottom: 1px solid rgba(214, 210, 208, 0.72);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 10px 26px rgba(33, 36, 40, 0.055);
   backdrop-filter: blur(16px);
 }
 
@@ -110,12 +111,12 @@ button {
   width: 34px;
   height: 34px;
   place-items: center;
-  border: 1px solid rgba(19, 135, 117, 0.2);
+  border: 1px solid rgba(59, 62, 67, 0.22);
   border-radius: 8px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(239, 247, 243, 0.86));
+    linear-gradient(180deg, rgba(59, 62, 67, 0.96), rgba(46, 49, 54, 0.94));
   color: var(--teal-dark);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 8px 22px rgba(25, 38, 31, 0.07);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 8px 22px rgba(33, 36, 40, 0.07);
 }
 
 .brand-mark .icon {
@@ -134,7 +135,7 @@ button {
   flex: 0 0 auto;
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(19, 135, 117, 0.1);
+  background: rgba(218, 57, 57, 0.1);
   color: var(--teal-dark);
   font-size: 12px;
   font-weight: 700;
@@ -144,10 +145,10 @@ button {
 .version-badge {
   flex: 0 0 auto;
   padding: 2px 7px;
-  border: 1px solid rgba(101, 114, 109, 0.16);
+  border: 1px solid rgba(95, 99, 104, 0.18);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.62);
-  color: #6b7772;
+  color: #6f6b6a;
   font-size: 11px;
   font-weight: 680;
   line-height: 1.25;
@@ -168,7 +169,7 @@ button {
 
 .eyebrow {
   margin: 0 0 2px;
-  color: #718079;
+  color: #746f6e;
   font-size: 11px;
   font-weight: 560;
   text-transform: uppercase;
@@ -185,7 +186,7 @@ h1 {
   font-size: 20px;
   font-weight: 760;
   letter-spacing: 0;
-  color: #19241f;
+  color: #1f2225;
 }
 
 h2 {
@@ -217,7 +218,7 @@ h3 {
 .page-title-input:focus {
   background: var(--panel);
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(15, 143, 122, 0.08);
+  box-shadow: 0 0 0 3px rgba(218, 57, 57, 0.08);
 }
 
 main {
@@ -236,10 +237,10 @@ main {
   min-width: 0;
   margin: 8px 8px 0;
   padding: 10px 12px;
-  border: 1px solid #d7e6dd;
+  border: 1px solid #f0dede;
   border-radius: 8px;
-  background: linear-gradient(135deg, #f4fbf6, #fbfdf9);
-  box-shadow: 0 8px 22px rgba(25, 38, 31, 0.05);
+  background: linear-gradient(135deg, #fdf6f5, #fdf6f5);
+  box-shadow: 0 8px 22px rgba(33, 36, 40, 0.05);
 }
 
 .notice strong {
@@ -284,7 +285,7 @@ main {
 
 .status-pill.local,
 .status-pill.ok {
-  border-color: #bee5d8;
+  border-color: #f3c9c9;
   background: var(--teal-soft);
   color: var(--teal-dark);
 }
@@ -363,16 +364,16 @@ main {
 }
 
 .preview-panel {
-  border-color: #d9e1db;
-  background: #f9faf8;
+  border-color: #dedad8;
+  background: #faf9f8;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), var(--shadow);
 }
 
 .save-result-panel {
   display: grid;
   gap: 10px;
-  border-color: #d9e7dd;
-  background: linear-gradient(180deg, #fbfdfb 0%, #ffffff 100%);
+  border-color: #f2dede;
+  background: linear-gradient(180deg, #fdfbf9 0%, #ffffff 100%);
 }
 
 .save-result-panel .panel-title {
@@ -397,7 +398,7 @@ main {
 }
 
 .save-result-panel.success {
-  border-color: #b9e4d3;
+  border-color: #f0bcbc;
 }
 
 .save-result-panel.error {
@@ -408,7 +409,7 @@ main {
 .save-result-summary {
   padding: 8px 10px;
   border-radius: 7px;
-  background: #eef8f2;
+  background: #fdeeee;
   color: var(--teal-dark);
   font-size: 13px;
   font-weight: 650;
@@ -480,9 +481,9 @@ main {
   width: 26px;
   height: 26px;
   place-items: center;
-  border: 1px solid rgba(19, 135, 117, 0.14);
+  border: 1px solid rgba(218, 57, 57, 0.14);
   border-radius: 7px;
-  background: rgba(237, 247, 243, 0.88);
+  background: rgba(253, 238, 238, 0.88);
   color: var(--teal-dark);
 }
 
@@ -521,7 +522,7 @@ main {
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: linear-gradient(180deg, #fbfffd 0%, var(--soft) 100%);
+  background: linear-gradient(180deg, #fdfbf9 0%, var(--soft) 100%);
   color: var(--muted);
   font-size: 12px;
 }
@@ -550,7 +551,7 @@ main {
   margin-top: 7px;
   padding: 7px 8px;
   border-radius: 7px;
-  border: 1px solid rgba(15, 143, 122, 0.08);
+  border: 1px solid rgba(218, 57, 57, 0.08);
   background: var(--soft);
   color: var(--muted);
   font-size: 12px;
@@ -604,16 +605,16 @@ main {
   margin-top: 7px;
   padding: 6px 8px;
   border-radius: 7px;
-  border: 1px solid rgba(19, 135, 117, 0.08);
-  background: #f4f7f4;
+  border: 1px solid rgba(218, 57, 57, 0.08);
+  background: #f7f5f4;
   color: var(--muted);
   font-size: 12px;
   overflow-wrap: anywhere;
 }
 
 .rule-debug.active {
-  border-color: rgba(19, 135, 117, 0.18);
-  background: rgba(237, 247, 243, 0.78);
+  border-color: rgba(218, 57, 57, 0.18);
+  background: rgba(253, 238, 238, 0.78);
   color: var(--teal-dark);
 }
 
@@ -672,7 +673,7 @@ main {
   width: 0;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #117a6b, #8bb47f);
+  background: linear-gradient(90deg, #da3939, #3b3e43);
   transition: width 160ms ease;
 }
 
@@ -682,9 +683,9 @@ main {
   gap: 3px;
   margin-top: 0;
   padding: 4px;
-  border: 1px solid #dde6df;
+  border: 1px solid #e4e0de;
   border-radius: 8px;
-  background: #edf3ef;
+  background: #f1eded;
 }
 
 .tab {
@@ -698,7 +699,7 @@ main {
 .tab.active {
   background: var(--panel);
   color: var(--ink);
-  box-shadow: 0 1px 2px rgba(25, 38, 31, 0.06), 0 6px 16px rgba(25, 38, 31, 0.06);
+  box-shadow: 0 1px 2px rgba(33, 36, 40, 0.06), 0 6px 16px rgba(33, 36, 40, 0.06);
 }
 
 .raw-mode {
@@ -719,8 +720,8 @@ main {
 }
 
 .raw-mode-button.active {
-  border-color: rgba(19, 135, 117, 0.18);
-  background: rgba(237, 247, 243, 0.85);
+  border-color: rgba(218, 57, 57, 0.18);
+  background: rgba(253, 238, 238, 0.85);
   color: var(--teal-dark);
   font-weight: 650;
 }
@@ -732,11 +733,11 @@ main {
   overflow-y: auto;
   overflow-x: hidden;
   padding: 14px;
-  border: 1px solid #e2e8e2;
+  border: 1px solid #e7e4e3;
   border-radius: 8px;
   background: #ffffff;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  color: #25312d;
+  color: #2a2d31;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -753,7 +754,7 @@ main {
   padding: 12px;
   resize: vertical;
   overflow: auto;
-  border: 1px solid #dfe7e1;
+  border: 1px solid #e7e4e3;
   border-radius: 8px;
   background: #ffffff;
   color: var(--ink);
@@ -763,7 +764,7 @@ main {
 
 .raw-editor:focus {
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(15, 143, 122, 0.12);
+  box-shadow: 0 0 0 3px rgba(218, 57, 57, 0.12);
 }
 
 .preview.markdown-preview {
@@ -819,7 +820,7 @@ main {
 .markdown-preview blockquote {
   margin: 10px 0;
   padding: 8px 10px;
-  border-left: 3px solid #bee5d8;
+  border-left: 3px solid #f3c9c9;
   background: var(--soft);
   color: var(--muted);
 }
@@ -834,8 +835,8 @@ main {
   overflow: auto;
   padding: 10px;
   border-radius: 7px;
-  background: #17211d;
-  color: #f7f8f5;
+  background: #212428;
+  color: #fdfbf9;
 }
 
 .markdown-preview pre code {
@@ -892,9 +893,9 @@ label {
 .provider-summary {
   margin-top: 10px;
   padding: 10px;
-  border: 1px solid #bee5d8;
+  border: 1px solid #f3c9c9;
   border-radius: 8px;
-  background: linear-gradient(135deg, #f1fbf6, #fbfdf9);
+  background: linear-gradient(135deg, #fdf6f5, #fdf6f5);
   color: var(--muted);
 }
 
@@ -925,7 +926,7 @@ label {
   padding: 9px;
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: #fbfcfa;
+  background: #fbfaf9;
   color: var(--ink);
 }
 
@@ -954,7 +955,7 @@ textarea {
   padding: 7px 10px;
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: #fbfcfa;
+  background: #fbfaf9;
   color: var(--ink);
   outline: none;
 }
@@ -963,7 +964,7 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(15, 143, 122, 0.12);
+  box-shadow: 0 0 0 3px rgba(218, 57, 57, 0.12);
 }
 
 textarea {
@@ -987,10 +988,10 @@ textarea {
   display: grid;
   gap: 7px;
   padding: 10px;
-  border: 1px solid #d8ebe4;
+  border: 1px solid #f5d8d8;
   border-radius: 8px;
-  background: #f3faf6;
-  color: #243630;
+  background: #fdeeee;
+  color: #332626;
   font-size: 12px;
   line-height: 1.55;
 }
@@ -1033,7 +1034,7 @@ textarea {
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fbfcfa;
+  background: #fbfaf9;
 }
 
 .directory-box strong {
@@ -1059,7 +1060,7 @@ textarea {
 }
 
 .test-result.success {
-  background: #e9f8f1;
+  background: #fdeeee;
   color: var(--teal-dark);
 }
 
@@ -1091,17 +1092,17 @@ textarea {
   gap: 7px;
   flex: 1;
   min-width: 0;
-  border-color: #117a6b;
-  background: #117a6b;
+  border-color: #da3939;
+  background: #da3939;
   color: #fff;
   font-weight: 650;
-  box-shadow: 0 10px 24px rgba(17, 122, 107, 0.16);
+  box-shadow: 0 10px 24px rgba(218, 57, 57, 0.16);
 }
 
 .primary-button:hover {
   border-color: var(--teal-dark);
   background: var(--teal-dark);
-  box-shadow: 0 12px 28px rgba(8, 113, 97, 0.2);
+  box-shadow: 0 12px 28px rgba(181, 46, 46, 0.2);
 }
 
 .secondary-button {
@@ -1111,7 +1112,7 @@ textarea {
   gap: 7px;
   flex: 1;
   min-width: 0;
-  border-color: #e2e8e2;
+  border-color: #e7e4e3;
   background: rgba(255, 255, 255, 0.9);
   color: var(--ink);
 }
@@ -1120,7 +1121,7 @@ textarea {
 .ghost-button:hover,
 .icon-button:hover {
   border-color: var(--line-strong);
-  background: #f9fbf8;
+  background: #faf9f8;
 }
 
 .with-icon span {
@@ -1145,7 +1146,7 @@ textarea {
   flex: 0 0 auto;
   border-color: transparent;
   background: transparent;
-  color: #43524c;
+  color: #4d4a48;
   padding: 0 10px;
 }
 
@@ -1156,14 +1157,14 @@ textarea {
 }
 
 #openSettings {
-  background: rgba(19, 135, 117, 0.12);
+  background: rgba(218, 57, 57, 0.12);
   color: var(--teal-dark);
-  border-color: rgba(19, 135, 117, 0.16);
+  border-color: rgba(218, 57, 57, 0.16);
 }
 
 #openSettings:hover {
-  background: rgba(19, 135, 117, 0.14);
-  border-color: rgba(19, 135, 117, 0.2);
+  background: rgba(218, 57, 57, 0.14);
+  border-color: rgba(218, 57, 57, 0.2);
 }
 
 .icon-button {
@@ -1218,7 +1219,7 @@ button:disabled {
 .settings-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(23, 33, 29, 0.32);
+  background: rgba(33, 36, 40, 0.32);
 }
 
 .settings-panel {
@@ -1234,7 +1235,7 @@ button:disabled {
   overflow: auto;
   border-left: 1px solid var(--line);
   background: var(--bg);
-  box-shadow: -18px 0 44px rgba(23, 33, 29, 0.16);
+  box-shadow: -18px 0 44px rgba(33, 36, 40, 0.16);
 }
 
 .settings-header {
@@ -1298,7 +1299,7 @@ button:disabled {
 .settings-tab.active {
   background: var(--panel);
   color: var(--ink);
-  box-shadow: 0 4px 12px rgba(25, 38, 31, 0.12);
+  box-shadow: 0 4px 12px rgba(33, 36, 40, 0.12);
 }
 
 .settings-tab span {
@@ -1362,9 +1363,9 @@ button:disabled {
 
 .about-block {
   padding: 10px;
-  border: 1px solid #d9e7dd;
+  border: 1px solid #f2dede;
   border-radius: 8px;
-  background: #fbfdfb;
+  background: #fdfbf9;
 }
 
 .external-link-grid {
@@ -1388,8 +1389,8 @@ button:disabled {
 }
 
 .external-link-card:hover {
-  border-color: #b9e4d3;
-  box-shadow: 0 8px 18px rgba(25, 38, 31, 0.08);
+  border-color: #f0bcbc;
+  box-shadow: 0 8px 18px rgba(33, 36, 40, 0.08);
   transform: translateY(-1px);
 }
 
@@ -1430,7 +1431,7 @@ button:disabled {
   padding: 16px 12px;
   border: 1px dashed var(--line);
   border-radius: 8px;
-  background: #fbfcfa;
+  background: #fbfaf9;
   color: var(--muted);
   font-size: 12px;
   text-align: center;
@@ -1442,7 +1443,7 @@ button:disabled {
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fbfcfa;
+  background: #fbfaf9;
 }
 
 .rule-card.disabled {
@@ -1450,14 +1451,14 @@ button:disabled {
 }
 
 .rule-card.current-match {
-  border-color: #bee5d8;
-  background: #f8fffb;
+  border-color: #f3c9c9;
+  background: #fef8f8;
 }
 
 .rule-card.used-rule {
   border-color: var(--teal);
-  background: #effbf6;
-  box-shadow: 0 0 0 3px rgba(15, 143, 122, 0.1);
+  background: #fdeeee;
+  box-shadow: 0 0 0 3px rgba(218, 57, 57, 0.1);
 }
 
 .rule-card.used-rule .small-tag {
@@ -1524,8 +1525,8 @@ button:disabled {
 }
 
 .rule-diagnostic.pass {
-  border-color: #bee5d8;
-  background: #f5fffa;
+  border-color: #f3c9c9;
+  background: #fef8f8;
 }
 
 .rule-diagnostic.warn {
@@ -1604,13 +1605,13 @@ button:disabled {
 
 .rule-diagnostic-sample {
   padding-top: 6px;
-  border-top: 1px solid rgba(120, 140, 132, 0.22);
+  border-top: 1px solid rgba(160, 152, 150, 0.22);
   overflow-wrap: anywhere;
 }
 
 .rule-card.editing {
-  border-color: #bee5d8;
-  box-shadow: 0 0 0 3px rgba(15, 143, 122, 0.08);
+  border-color: #f3c9c9;
+  box-shadow: 0 0 0 3px rgba(218, 57, 57, 0.08);
 }
 
 .rule-edit-form {
@@ -1695,7 +1696,7 @@ button:disabled {
   display: grid;
   align-items: end;
   padding: 10px;
-  background: rgba(23, 33, 29, 0.24);
+  background: rgba(33, 36, 40, 0.24);
 }
 
 .current-rule-panel {
@@ -1708,7 +1709,7 @@ button:disabled {
   border: 1px solid var(--line);
   border-radius: 10px 10px 8px 8px;
   background: var(--panel);
-  box-shadow: 0 -12px 34px rgba(23, 33, 29, 0.18);
+  box-shadow: 0 -12px 34px rgba(33, 36, 40, 0.18);
 }
 
 .rule-save-dialog {
@@ -1718,7 +1719,7 @@ button:disabled {
   display: grid;
   align-items: end;
   padding: 10px;
-  background: rgba(23, 33, 29, 0.32);
+  background: rgba(33, 36, 40, 0.32);
 }
 
 .rule-save-panel {
@@ -1731,7 +1732,7 @@ button:disabled {
   border: 1px solid var(--line);
   border-radius: 10px 10px 8px 8px;
   background: var(--panel);
-  box-shadow: 0 -14px 38px rgba(23, 33, 29, 0.2);
+  box-shadow: 0 -14px 38px rgba(33, 36, 40, 0.2);
 }
 
 .directory-guide-dialog {
@@ -1741,7 +1742,7 @@ button:disabled {
   display: grid;
   align-items: end;
   padding: 10px;
-  background: rgba(23, 33, 29, 0.32);
+  background: rgba(33, 36, 40, 0.32);
 }
 
 .directory-guide-panel {
@@ -1752,7 +1753,7 @@ button:disabled {
   border: 1px solid var(--line);
   border-radius: 10px 10px 8px 8px;
   background: var(--panel);
-  box-shadow: 0 -14px 38px rgba(23, 33, 29, 0.2);
+  box-shadow: 0 -14px 38px rgba(33, 36, 40, 0.2);
 }
 
 .directory-guide-list {
@@ -1835,7 +1836,7 @@ button:disabled {
 }
 
 .activity li.success {
-  background: #e9f8f1;
+  background: #fdeeee;
   color: var(--teal-dark);
 }
 
@@ -1846,11 +1847,11 @@ button:disabled {
   z-index: 10;
   max-width: calc(100vw - 24px);
   padding: 10px 12px;
-  border: 1px solid #bee5d8;
+  border: 1px solid #f3c9c9;
   border-radius: 8px;
-  background: #e9f8f1;
+  background: #fdeeee;
   color: var(--teal-dark);
-  box-shadow: 0 10px 24px rgba(25, 38, 31, 0.14);
+  box-shadow: 0 10px 24px rgba(33, 36, 40, 0.14);
   font-size: 13px;
   font-weight: 650;
   opacity: 0;

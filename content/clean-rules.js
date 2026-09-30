@@ -55,5 +55,5 @@
     "[class*='related']"
   ];
 
-  globalThis.__ZAONEST_CLEAN_RULES__ = Object.freeze({ noisy: NOISY.join(", ") });
+  globalThis.__SIYUAN_COLLECTOR_CLEAN_RULES__ = Object.freeze({ noisy: NOISY.join(", ") });
 })();

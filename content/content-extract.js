@@ -185,13 +185,13 @@
     const clone = node.cloneNode(true);
     stashNoscriptImageSources(clone);
     applyRuleHideSelectors(clone);
-    const noisySelector = globalThis.__ZAONEST_CLEAN_RULES__?.noisy || "";
+    const noisySelector = globalThis.__SIYUAN_COLLECTOR_CLEAN_RULES__?.noisy || "";
     if (noisySelector) {
       for (const noisy of clone.querySelectorAll(noisySelector)) {
         noisy.remove();
       }
     } else {
-      console.warn("[ZaoNest] clean-rules.js not injected; content cleanup skipped.");
+      console.warn("[SiYuanCollector] clean-rules.js not injected; content cleanup skipped.");
     }
     for (const image of clone.querySelectorAll("img")) {
       if (isNoiseImage(image) && !imageToInlineText(image)) image.remove();
@@ -435,7 +435,7 @@
         if (!real || isPlaceholderImageSrc(real)) continue;
         const target = noscript.previousElementSibling;
         if (target && target.tagName && target.tagName.toLowerCase() === "img") {
-          target.setAttribute("data-zaonest-real", real);
+          target.setAttribute("data-siyuan-collector-real", real);
         }
       } catch {
         // Best effort: a broken noscript must not break extraction.
@@ -449,7 +449,7 @@
       const value = getAttr(attr);
       if (value && !isPlaceholderImageSrc(value)) return value;
     }
-    const stashed = getAttr("data-zaonest-real");
+    const stashed = getAttr("data-siyuan-collector-real");
     if (stashed && !isPlaceholderImageSrc(stashed)) return stashed;
     const srcset = getAttr("srcset");
     if (srcset) {

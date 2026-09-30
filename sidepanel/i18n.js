@@ -51,7 +51,7 @@
     await saveLanguageSetting(setting);
     await loadMessages(await resolveLocale(setting));
     apply();
-    document.dispatchEvent(new CustomEvent("zaonest:i18n-changed", {
+    document.dispatchEvent(new CustomEvent("siyuan-collector:i18n-changed", {
       detail: { locale: state.locale, setting }
     }));
     return state.locale;
@@ -129,7 +129,7 @@
     return DEFAULT_LOCALE;
   }
 
-  globalThis.ZaoNestI18n = {
+  globalThis.SiYuanI18n = {
     apply,
     getLanguageSetting,
     setLanguage,

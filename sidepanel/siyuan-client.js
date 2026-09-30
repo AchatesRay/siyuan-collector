@@ -1,7 +1,7 @@
 const WebCollectorSiyuanClient = (() => {
   function trText(key, substitutions, fallback) {
     try {
-      const message = globalThis.ZaoNestI18n?.t?.(key, substitutions);
+      const message = globalThis.SiYuanI18n?.t?.(key, substitutions);
       if (message) return message;
     } catch {
       // i18n not ready; use the fallback below.

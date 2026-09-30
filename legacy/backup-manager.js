@@ -1,7 +1,9 @@
-window.ZaoNestBackupManager = (() => {
-  const BACKUP_TYPE = "zaonest-backup";
+window.SiYuanCollectorBackupManager = (() => {
+  const BACKUP_TYPE = "siyuan-collector-backup";
+  const LEGACY_BACKUP_TYPES = new Set(["zaonest-backup", "siyuan-collector-backup"]);
   const BACKUP_VERSION = 1;
-  const FULL_BACKUP_SCHEMA = "zaonest.full-backup.v1";
+  const FULL_BACKUP_SCHEMA = "siyuan-collector.full-backup.v1";
+  const LEGACY_FULL_BACKUP_SCHEMAS = new Set(["zaonest.full-backup.v1", "siyuan-collector.full-backup.v1"]);
   const ZIP_LOCAL_FILE_HEADER = 0x04034b50;
   const ZIP_CENTRAL_DIRECTORY_HEADER = 0x02014b50;
   const ZIP_END_OF_CENTRAL_DIRECTORY = 0x06054b50;
@@ -43,10 +45,10 @@ window.ZaoNestBackupManager = (() => {
       exportSafeSettings(storage)
     ]);
     return {
-      app: "ZaoNest",
+      app: "SiYuan Collector",
       type: BACKUP_TYPE,
       version: BACKUP_VERSION,
-      schema: "zaonest.backup.v1",
+      schema: "siyuan-collector.backup.v1",
       exportedAt: new Date().toISOString(),
       modules: {
         library: {
@@ -116,7 +118,7 @@ window.ZaoNestBackupManager = (() => {
     files.push({
       path: "README.txt",
       data: encodeText([
-        "ZaoNest full backup package",
+        "SiYuan Collector full backup package",
         "",
         "backup.json contains the restorable index.",
         "markdown/ contains readable Markdown files.",
@@ -191,7 +193,7 @@ window.ZaoNestBackupManager = (() => {
     if (!payload || typeof payload !== "object") {
       throw createBackupError("INVALID_BACKUP_FILE", "Invalid backup file format.");
     }
-    if (payload.type === BACKUP_TYPE && payload.modules) {
+    if (LEGACY_BACKUP_TYPES.has(payload.type) && payload.modules) {
       return {
         library: normalizeLibraryModule(payload.modules.library),
         rules: normalizeRules(payload.modules.rules?.rules || []),
@@ -379,7 +381,7 @@ window.ZaoNestBackupManager = (() => {
   function normalizeLibraryModule(module) {
     if (!module?.entries?.length) return null;
     return {
-      app: "ZaoNest",
+      app: "SiYuan Collector",
       type: "web-collector-library-backup",
       version: 1,
       entries: module.entries

@@ -78,7 +78,7 @@ function resetButtonLabel(button) {
 }
 
 function tr(key, substitutions, fallback = "") {
-  return window.ZaoNestI18n?.t?.(key, substitutions) || fallback || key;
+  return window.SiYuanI18n?.t?.(key, substitutions) || fallback || key;
 }
 
 function escapeRegExp(value) {

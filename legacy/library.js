@@ -1,4 +1,4 @@
-const APP_NAME = "ZaoNest";
+const APP_NAME = "SiYuan Collector";
 const LIBRARY_KEY = "libraryItems";
 const PAGE_SIZE = 40;
 const SEARCH_DEBOUNCE_MS = 150;
@@ -48,7 +48,7 @@ const elements = {
 init();
 
 function tr(key, substitutions, fallback = "") {
-  return window.ZaoNestI18n?.t?.(key, substitutions) || fallback || key;
+  return window.SiYuanI18n?.t?.(key, substitutions) || fallback || key;
 }
 
 async function init() {
@@ -259,28 +259,28 @@ async function clearLibrary() {
 }
 
 async function exportLibraryBackup() {
-  if (!state.hasExtensionApi || !window.ZaoNestBackupManager) return;
-  const backup = await ZaoNestBackupManager.exportBackup({
+  if (!state.hasExtensionApi || !window.SiYuanCollectorBackupManager) return;
+  const backup = await SiYuanCollectorBackupManager.exportBackup({
     storage: chrome.storage.local,
     libraryStore: WebCollectorStore,
     ruleStore: WebCollectorRuleStore
   });
   downloadText(
     JSON.stringify(backup, null, 2),
-    `${APP_NAME}/zaonest-light-backup-${buildTimestamp()}.json`,
+    `${APP_NAME}/siyuan-collector-light-backup-${buildTimestamp()}.json`,
     "application/json;charset=utf-8"
   );
 }
 
 async function exportFullLibraryBackup() {
-  if (!state.hasExtensionApi || !window.ZaoNestBackupManager) return;
-  const blob = await ZaoNestBackupManager.exportFullBackup({
+  if (!state.hasExtensionApi || !window.SiYuanCollectorBackupManager) return;
+  const blob = await SiYuanCollectorBackupManager.exportFullBackup({
     storage: chrome.storage.local,
     libraryStore: WebCollectorStore,
     ruleStore: WebCollectorRuleStore,
     buildTimestamp
   });
-  downloadBlob(blob, `${APP_NAME}/zaonest-full-backup-${buildTimestamp()}.zip`);
+  downloadBlob(blob, `${APP_NAME}/siyuan-collector-full-backup-${buildTimestamp()}.zip`);
 }
 
 async function importLibraryBackup(event) {
@@ -289,14 +289,14 @@ async function importLibraryBackup(event) {
   if (!file) return;
   try {
     if (!confirm(tr("confirmImportLibrary"))) return;
-    const fullPackage = await ZaoNestBackupManager.readFullBackupPackage(file);
+    const fullPackage = await SiYuanCollectorBackupManager.readFullBackupPackage(file);
     const result = fullPackage
-      ? await ZaoNestBackupManager.importBackup(fullPackage.payload, {
+      ? await SiYuanCollectorBackupManager.importBackup(fullPackage.payload, {
         storage: chrome.storage.local,
         libraryStore: WebCollectorStore,
         ruleStore: WebCollectorRuleStore
       })
-      : await ZaoNestBackupManager.importBackupFile(file, {
+      : await SiYuanCollectorBackupManager.importBackupFile(file, {
       storage: chrome.storage.local,
       libraryStore: WebCollectorStore,
       ruleStore: WebCollectorRuleStore

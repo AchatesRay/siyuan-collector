@@ -1,5 +1,5 @@
-const CONTEXT_MENU_ID = "zaonest-save-to-siyuan";
-const CONTEXT_SAVE_FLAG = "zaonestContextSave";
+const CONTEXT_MENU_ID = "siyuan-collector-save-to-siyuan";
+const CONTEXT_SAVE_FLAG = "siyuanCollectorContextSave";
 
 function setupPanelBehavior() {
   chrome.sidePanel
