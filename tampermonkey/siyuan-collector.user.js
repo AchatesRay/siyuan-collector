@@ -2,7 +2,7 @@
 // @name         思源收藏（油猴版）
 // @name:en      SiYuan Collector (Userscript)
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.0
+// @version      0.9.1
 // @description  抓取网页正文与图片，一键存入本机思源笔记
 // @description:en  Clip web page content and images into your local SiYuan notebook
 // @author       AchatesRay
@@ -29,7 +29,7 @@
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.0";
+  const SY_VERSION = "0.9.1";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
@@ -1261,7 +1261,7 @@
   :host { all: initial; }
   * { box-sizing: border-box; }
   .wrap { font: 13px/1.55 -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif; color: #3B3E43; }
-  .panel { position: fixed; top: 12px; right: 12px; width: 384px; max-height: calc(100vh - 24px); display: flex;
+  .panel { position: fixed; top: 12px; right: 12px; width: 384px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); display: flex;
     flex-direction: column; pointer-events: auto; background: #F7F6F6; border: 1px solid #E2DFDE; border-radius: 12px;
     overflow: hidden; box-shadow: 0 12px 40px rgba(30, 20, 20, .22); }
   .panel.collapsed .tabs, .panel.collapsed .body { display: none; }
