@@ -2,7 +2,7 @@
 // @name         思源收藏（油猴版）
 // @name:en      SiYuan Collector (Userscript)
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.1
+// @version      0.9.2
 // @description  抓取网页正文与图片，一键存入本机思源笔记
 // @description:en  Clip web page content and images into your local SiYuan notebook
 // @author       AchatesRay
@@ -29,10 +29,11 @@
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.1";
+  const SY_VERSION = "0.9.2";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
+  const SY_KEY_LAUNCHER_POS = "siyuanCollector.launcherPos";
   const SY_FRAME_MSG = "__siyuan_collector_frame__";
   const SY_MAX_IMAGE_BYTES = 10 * 1024 * 1024;
   const SY_MAX_IMAGES = 200;
@@ -195,7 +196,7 @@
     zh_CN: {
       panelTitle: "思源收藏",
       panelSubtitle: "油猴版 · 剪藏到思源笔记",
-      launcherTitle: "思源收藏：点击打开面板",
+      launcherTitle: "思源收藏：点击打开面板，长按拖动换位置",
       statusUnconfigured: "未配置",
       statusReady: "已配置",
       statusConnected: "已连接",
@@ -258,7 +259,7 @@
       imagesDetail: "图片处理",
       notConfigured: "请先到「设置」填写思源地址并选择笔记本",
       needNotebook: "请先选择要保存到的笔记本",
-      siyuanNotRunning: "连不上思源，请确认思源客户端已启动（默认 http://127.0.0.1:6806）",
+      siyuanNotRunning: "连不上思源，请检查思源地址与网络（本地部署需先启动思源客户端）",
       siyuanTokenError: "思源访问令牌不正确，请在「设置」里更新",
       siyuanAddressError: "思源地址不正确，请检查「设置」里的地址",
       siyuanNotebookError: "笔记本相关操作失败，请在思源中确认笔记本状态",
@@ -308,7 +309,7 @@
     en: {
       panelTitle: "SiYuan Collector",
       panelSubtitle: "Userscript · clip into SiYuan",
-      launcherTitle: "SiYuan Collector: click to open",
+      launcherTitle: "SiYuan Collector: click to open, long-press to drag",
       statusUnconfigured: "Not configured",
       statusReady: "Configured",
       statusConnected: "Connected",
@@ -371,7 +372,7 @@
       imagesDetail: "Images",
       notConfigured: "Fill in the SiYuan URL and pick a notebook in Settings first",
       needNotebook: "Select a notebook first",
-      siyuanNotRunning: "Cannot reach SiYuan — make sure the SiYuan app is running (default http://127.0.0.1:6806)",
+      siyuanNotRunning: "Cannot reach SiYuan — check the SiYuan address and network (run the SiYuan app first for local setups)",
       siyuanTokenError: "SiYuan access token is incorrect; update it in Settings",
       siyuanAddressError: "SiYuan address looks wrong; check it in Settings",
       siyuanNotebookError: "Notebook operation failed; check the notebook state in SiYuan",
@@ -691,14 +692,55 @@
 
   /* ===== src/40-siyuan.js ===== */
   // ===== 网络层：油猴后台代发请求（绕开跨域 / 混合内容 / 本地网络限制） =====
+  function syFetchRequest(details) {
+    // 页面内 fetch 兜底通道：走浏览器自身网络栈，凭 CORS 与服务端通信
+    return new Promise((resolve, reject) => {
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = setTimeout(() => {
+        if (controller) controller.abort();
+        reject(new Error("请求超时"));
+      }, details.timeout || 60000);
+      const options = {
+        method: details.method || "GET",
+        headers: details.headers || {},
+        credentials: "omit",
+        signal: controller ? controller.signal : undefined
+      };
+      if (details.data !== undefined) options.body = details.data;
+      fetch(details.url, options).then(async (response) => {
+        clearTimeout(timer);
+        if (details.responseType === "blob") {
+          resolve({ status: response.status, response: await response.blob() });
+          return;
+        }
+        resolve({ status: response.status, responseText: await response.text() });
+      }, (error) => {
+        clearTimeout(timer);
+        reject(new Error(`页面内请求失败：${(error && error.message) || error}`));
+      });
+    });
+  }
+
   function syGmRequest(details) {
+    // 双通道：优先 GM_xmlhttpRequest（后台转发、可跨域）；
+    // 仅网络层失败（连接被拒/超时/取消）时降级为页面内 fetch 重试，HTTP 已应答则不降级
+    const gmReady =
+      typeof GM_xmlhttpRequest === "function" ||
+      (typeof GM !== "undefined" && GM && typeof GM.xmlHttpRequest === "function");
+    if (!gmReady) return syFetchRequest(details);
     return new Promise((resolve, reject) => {
       const request = {
         method: details.method || "GET",
         url: details.url,
         headers: details.headers || {},
         timeout: details.timeout || 60000,
-        onload: (response) => resolve(response),
+        onload: (response) => {
+          if (response && response.status === 0) {
+            reject(new Error("网络请求失败"));
+            return;
+          }
+          resolve(response);
+        },
         onerror: (response) =>
           reject(new Error(`网络请求失败${response && response.status ? `（HTTP ${response.status}）` : ""}`)),
         ontimeout: () => reject(new Error("请求超时")),
@@ -717,10 +759,12 @@
           GM.xmlHttpRequest(request).then(resolve, reject);
           return;
         }
-        reject(new Error("当前脚本管理器未提供 GM_xmlhttpRequest，请改用 Tampermonkey / Violentmonkey"));
       } catch (error) {
         reject(error);
       }
+    }).catch((error) => {
+      console.warn(`[${SY_APP_NAME}] GM 通道请求失败，改用页面内 fetch 重试：`, error && error.message);
+      return syFetchRequest(details);
     });
   }
 
@@ -1325,8 +1369,10 @@
   .launcher { position: fixed; right: 18px; bottom: 18px; width: 42px; height: 42px; border-radius: 50%;
     background: #DA3939; color: #fff; display: grid; place-items: center; cursor: pointer;
     font: 700 16px/1 -apple-system, "PingFang SC", system-ui, sans-serif;
-    box-shadow: 0 6px 18px rgba(218,57,57,.42); border: 2px solid #fff; user-select: none; pointer-events: auto; }
+    box-shadow: 0 6px 18px rgba(218,57,57,.42); border: 2px solid #fff; user-select: none; pointer-events: auto;
+    -webkit-touch-callout: none; }
   .launcher:hover { background: #C22F2F; }
+  .launcher.dragging { opacity: .8; transform: scale(1.1); transition: transform .15s ease; }
   `;
 
   function syPanelHtml() {
@@ -1451,11 +1497,123 @@
     picking: false,
     extractInfo: "",
     allRules: [],
+    launcherPos: null,
     result: null
   };
 
   let syPanel = null;
   let syToastTimer = 0;
+
+  async function syLoadLauncherPos() {
+    const stored = await syGmGet(SY_KEY_LAUNCHER_POS, null);
+    if (stored && Number.isFinite(Number(stored.right)) && Number.isFinite(Number(stored.bottom))) {
+      return { right: Math.max(0, Number(stored.right)), bottom: Math.max(0, Number(stored.bottom)) };
+    }
+    return null;
+  }
+
+  function syApplyLauncherPos(launcher, pos) {
+    launcher.style.left = "";
+    launcher.style.top = "";
+    launcher.style.right = "";
+    launcher.style.bottom = "";
+    if (!pos) return;
+    const width = launcher.offsetWidth || 42;
+    const height = launcher.offsetHeight || 42;
+    const maxRight = Math.max(0, window.innerWidth - width);
+    const maxBottom = Math.max(0, window.innerHeight - height);
+    launcher.style.right = `${Math.round(Math.min(pos.right, maxRight))}px`;
+    launcher.style.bottom = `${Math.round(Math.min(pos.bottom, maxBottom))}px`;
+  }
+
+  function syBindLauncher(launcher) {
+    const LONG_PRESS_MS = 300;
+    const MOVE_SLOP = 6;
+    let pressTimer = 0;
+    let active = false;
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startY = 0;
+
+    const onTouchMove = (event) => {
+      if (dragging) event.preventDefault();
+    };
+    document.addEventListener("touchmove", onTouchMove, { passive: false });
+
+    launcher.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      active = true;
+      dragging = false;
+      moved = false;
+      startX = event.clientX;
+      startY = event.clientY;
+      try {
+        launcher.setPointerCapture(event.pointerId);
+      } catch (error) {
+        /* 部分环境不支持指针捕获 */
+      }
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => {
+        if (!active || moved) return;
+        dragging = true;
+        launcher.classList.add("dragging");
+      }, LONG_PRESS_MS);
+    });
+
+    launcher.addEventListener("pointermove", (event) => {
+      if (!active) return;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (Math.hypot(dx, dy) > MOVE_SLOP) {
+        moved = true;
+        if (!dragging) clearTimeout(pressTimer);
+      }
+      if (!dragging) return;
+      event.preventDefault();
+      const width = launcher.offsetWidth || 42;
+      const height = launcher.offsetHeight || 42;
+      const left = Math.min(Math.max(0, event.clientX - width / 2), Math.max(0, window.innerWidth - width));
+      const top = Math.min(Math.max(0, event.clientY - height / 2), Math.max(0, window.innerHeight - height));
+      launcher.style.left = `${Math.round(left)}px`;
+      launcher.style.top = `${Math.round(top)}px`;
+      launcher.style.right = "auto";
+      launcher.style.bottom = "auto";
+    });
+
+    function finish(dropped) {
+      clearTimeout(pressTimer);
+      launcher.classList.remove("dragging");
+      const wasDragging = dragging;
+      const wasMoved = moved;
+      active = false;
+      dragging = false;
+      moved = false;
+      if (dropped && wasDragging) {
+        const rect = launcher.getBoundingClientRect();
+        const pos = {
+          right: Math.max(0, Math.round(window.innerWidth - rect.right)),
+          bottom: Math.max(0, Math.round(window.innerHeight - rect.bottom))
+        };
+        syGmSet(SY_KEY_LAUNCHER_POS, pos);
+        syApplyLauncherPos(launcher, pos);
+      }
+      return wasDragging || wasMoved;
+    }
+
+    launcher.addEventListener("pointerup", () => {
+      const consumed = finish(true);
+      if (!consumed) syOpenPanel();
+    });
+
+    launcher.addEventListener("pointercancel", () => {
+      finish(false);
+    });
+
+    launcher.addEventListener("contextmenu", (event) => {
+      if (dragging) event.preventDefault();
+    });
+  }
 
   function syMountPanel() {
     const host = document.createElement("div");
@@ -1492,6 +1650,7 @@
     syBindPanelEvents(refs);
     syApplyPanelI18n();
     syRenderAll();
+    syApplyLauncherPos(refs.elements.launcher, syState.launcherPos);
     return refs;
   }
 
@@ -1800,7 +1959,7 @@
       if (target.dataset.el === "title" && syState.page) syState.page.title = target.value;
     });
 
-    refs.elements.launcher.addEventListener("click", () => syOpenPanel());
+    syBindLauncher(refs.elements.launcher);
   }
 
   function syRunAction(action) {
@@ -2209,6 +2368,7 @@
     syUseLocale(syState.settings.uiLanguage);
     syState.activity = await syLoadActivity();
     syState.allRules = await syListRules();
+    syState.launcherPos = await syLoadLauncherPos();
 
     if (!syIsTopFrame()) return;
 
