@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源通道体检（临时）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      1.3.0
+// @version      1.4.0
 // @description  分级测试脚本后台通道与思源接口，测完可删
 // @match        *://*/*
 // @grant        GM_xmlhttpRequest
@@ -15,7 +15,7 @@
   if (window.__syDiagMounted) return;
   window.__syDiagMounted = true;
 
-  var DIAG_VERSION = "1.3.0";
+  var DIAG_VERSION = "1.4.0";
   var DEFAULT_BASE = "https://www.leich.top";
   var SIYUAN_IP = "47.98.136.130";
   var BROWSER_UA =
@@ -302,28 +302,28 @@
         }
       },
       {
-        label: "后台→阿里云（国内基线）",
+        label: "后台→QQ（国内基线）",
         fn: function () {
-          return callGM({ label: "后台→阿里云（国内基线）", method: "GET", url: "https://www.aliyun.com/" });
+          return callGM({ label: "后台→QQ（国内基线）", method: "GET", url: "https://www.qq.com/" });
         }
       },
       {
-        label: "后台→TLS1.2-only 站点",
+        label: "后台→同 CA 对照站（51.ruyo.net）",
         fn: function () {
           return callGM({
-            label: "后台→TLS1.2-only 站点",
+            label: "后台→同 CA 对照站（51.ruyo.net）",
             method: "GET",
-            url: "https://tls-v1-2.badssl.com:1012/"
+            url: "https://51.ruyo.net/"
           });
         }
       },
       {
-        label: "后台→TLS1.3-only 站点",
+        label: "后台→TrustAsia 官网",
         fn: function () {
           return callGM({
-            label: "后台→TLS1.3-only 站点",
+            label: "后台→TrustAsia 官网",
             method: "GET",
-            url: "https://tls-v1-3.badssl.com:1013/"
+            url: "https://www.trustasia.com/"
           });
         }
       },
