@@ -134,6 +134,10 @@
     if (tag === "a") {
       const href = node.href || node.getAttribute("href") || "";
       if (!href) return content;
+      // 图片外链（如 X 文章里的 <a><img></a>）不保留链接，
+      // 避免思源把链接地址单独渲染成一行可见文字。
+      const onlyImages = Boolean(node.querySelector("img")) && !normalizeText(node.textContent);
+      if (onlyImages) return content;
       return `[${content || href}](${href})`;
     }
     if (tag === "img") {

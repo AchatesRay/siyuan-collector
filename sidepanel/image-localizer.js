@@ -88,8 +88,9 @@ const WebCollectorImageLocalizer = (() => {
       if (preferFileLinks && options.preserveOriginalOnAssetFailure && !assetUrl) return match;
       const nextUrl = preferFileLinks ? (assetUrl || image.dataUrl) : (image?.dataUrl || assetUrl);
       if (!nextUrl || nextUrl === url) return match;
-      const originalUrl = String(url).replace(/["\\\r\n]/g, "");
-      return `![${alt}](${nextUrl} "${originalUrl}")`;
+      // 不再把原图地址写成 Markdown 图片标题：
+      // 思源会把标题直接显示在图片下方，导致每张图多出一行 URL。
+      return `![${alt}](${nextUrl})`;
     });
 
     const handledUrls = options.preserveOriginalOnAssetFailure

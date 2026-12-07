@@ -166,6 +166,11 @@
     if (tag === "a") {
       const href = node.href || node.getAttribute("href") || "";
       if (!href) return content;
+      // 图片外链（如 X 文章里的 <a><img></a>）不保留链接：
+      // 思源无法把图片放进链接，会把链接地址单独渲染成一行可见文字，
+      // 造成图片下方多出一条媒体 URL。
+      const onlyImages = Boolean(node.querySelector("img")) && !normalizeText(node.textContent);
+      if (onlyImages) return content;
       return `[${content || href}](${href})`;
     }
     if (tag === "img") {
@@ -891,13 +896,25 @@
   }
 
   function pickBestCandidate(candidates) {
-    return candidates
-      .filter((item) => item?.textContent)
-      .sort((a, b) => {
-        const confidenceGap = (b.confidence || 0) - (a.confidence || 0);
-        if (Math.abs(confidenceGap) >= 6) return confidenceGap;
-        return (b.textContent.length || 0) - (a.textContent.length || 0);
-      })[0];
+    const list = candidates.filter((item) => item?.textContent);
+    if (!list.length) return null;
+    const best = [...list].sort((a, b) => {
+      const confidenceGap = (b.confidence || 0) - (a.confidence || 0);
+      if (Math.abs(confidenceGap) >= 6) return confidenceGap;
+      return (b.textContent.length || 0) - (a.textContent.length || 0);
+    })[0];
+    // 站点专属规则命中的正文容器优先于整页 Readability / fallback。
+    // 否则整页候选（含侧栏、回复框、相关推荐）常因“字更多”而胜出，
+    // 把页面杂项一起带进笔记。仅当命中节点过小（不足最长候选的 40%）
+    // 且置信度也不占优时，才退回通用结果，避免误命中评论或卡片。
+    const maxLength = list.reduce((max, item) => Math.max(max, item.textContent.length || 0), 0);
+    const siteBest = list
+      .filter((item) => /^(site|forum):/.test(item.source))
+      .sort((a, b) => (b.confidence || 0) - (a.confidence || 0))[0];
+    if (siteBest && (siteBest.textContent.length >= maxLength * 0.4 || (siteBest.confidence || 0) >= (best.confidence || 0))) {
+      return siteBest;
+    }
+    return best;
   }
 
   // X 登录态是纯 SPA：document.title / og:title 常只剩 "X"、"Home / X" 之类通用词，
