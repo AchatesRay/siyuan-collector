@@ -2,7 +2,7 @@
 // @name         思源收藏（油猴版）
 // @name:en      SiYuan Collector (Userscript)
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.10
+// @version      0.9.11
 // @updateURL    https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @downloadURL  https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @description  抓取网页正文与图片，一键存入本机思源笔记
@@ -26,12 +26,12 @@
  * content/content-extract.js、content/block-picker.js
  * ========================================================================== */
 (function () {
-  const SY_BUILD_STAMP = "2026-12-07T13:45:00.000Z";
+  const SY_BUILD_STAMP = "2026-12-07T14:30:00.000Z";
 
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.10";
+  const SY_VERSION = "0.9.11";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
@@ -268,7 +268,7 @@
       siyuanNotRunning: "连不上思源，请检查思源地址与网络（本地部署需先启动思源客户端）",
       errCspBlocked: "连不上思源：可能是网络不通，或当前站点禁止页面内跨域请求",
       bridgeBlocked: "浏览器拦截了弹出窗口：请允许本站弹窗后重试（兼容模式需要打开一个思源页面）",
-      bridgeTimeout: "桥接页没有响应：请确认思源页面能正常打开，然后重试",
+      bridgeTimeout: "桥接页没有响应：思源页面可能未在该标签页里运行用户脚本。可改用支持扩展的浏览器（Kiwi/狐猴）或从 Greasy Fork 安装后重试",
       bridgeClosed: "桥接页已关闭，请重试",
       siyuanTokenError: "思源访问令牌不正确，请在「设置」里更新",
       siyuanAddressError: "思源地址不正确，请检查「设置」里的地址",
@@ -288,6 +288,7 @@
       diagAdviceUrl: "请检查思源地址：只写到端口即可，例如 http://127.0.0.1:6806，不要带 /api 等路径。",
       diagAdviceStart: "请先启动思源客户端并确认端口（默认 6806），再点「连接并读取笔记本」。",
       diagAdviceCsp: "先在浏览器里直接打开思源地址确认能连通；若能连通仍报错，请到设置里勾选「兼容模式（桥接页）」再试。",
+      diagAdviceBridge: "桥接页需要在新标签里运行本脚本。若反复失败，说明当前浏览器不向弹窗注入脚本，请改用 Kiwi/狐猴等支持扩展的浏览器，或从 Greasy Fork 安装。",
       probeStep1: "① 地址与网络",
       probeStep2: "② 访问令牌",
       probeOk: "正常",
@@ -421,7 +422,7 @@
       siyuanNotRunning: "Cannot reach SiYuan — check the SiYuan address and network (run the SiYuan app first for local setups)",
       errCspBlocked: "Cannot reach SiYuan: the network may be down, or this site blocks in-page cross-origin requests",
       bridgeBlocked: "The browser blocked the pop-up. Allow pop-ups for this site and retry (compatibility mode opens a SiYuan page).",
-      bridgeTimeout: "The bridge page did not respond. Make sure the SiYuan page opens normally, then retry.",
+      bridgeTimeout: "The bridge page did not respond. The userscript may not run inside that tab; try a browser with extension support (Kiwi/Lemur) or install from Greasy Fork.",
       bridgeClosed: "The bridge page was closed. Please retry.",
       siyuanTokenError: "SiYuan access token is incorrect; update it in Settings",
       siyuanAddressError: "SiYuan address looks wrong; check it in Settings",
@@ -441,6 +442,7 @@
       diagAdviceUrl: "Check the SiYuan address: it should end at the port, e.g. http://127.0.0.1:6806, with no /api path.",
       diagAdviceStart: "Start the SiYuan app and confirm the port (default 6806), then click Connect.",
       diagAdviceCsp: "Open the SiYuan address directly in the browser to confirm connectivity; if it opens but requests still fail, enable Compatibility mode in Settings and retry.",
+      diagAdviceBridge: "The bridge tab must run this userscript. If it keeps failing, your browser does not inject scripts into pop-up tabs; use Kiwi/Lemur with the Tampermonkey extension instead.",
       probeStep1: "1) Address & network",
       probeStep2: "2) Access token",
       probeOk: "OK",
@@ -944,7 +946,10 @@
     resolveReady: null,
     pending: new Map(),
     idleTimer: 0,
-    watch: 0
+    watch: 0,
+    port: null,
+    peerOrigin: "",
+    pingTimer: 0
   };
 
   function syBridgeBase(settings) {
@@ -978,10 +983,20 @@
     }
     clearTimeout(syBridgeState.idleTimer);
     clearInterval(syBridgeState.watch);
+    clearInterval(syBridgeState.pingTimer);
+    if (syBridgeState.port) {
+      try {
+        syBridgeState.port.close();
+      } catch (error) {
+        // 忽略端口关闭失败
+      }
+      syBridgeState.port = null;
+    }
     syBridgeState.win = null;
     syBridgeState.ready = null;
     syBridgeState.resolveReady = null;
     syBridgeState.origin = "";
+    syBridgeState.peerOrigin = "";
   }
 
   function syBridgeOpen(settings) {
@@ -1002,6 +1017,20 @@
       syBridgeState.resolveReady = resolve;
     });
     window.addEventListener("message", syBridgeOnMessage);
+    // 不用 window.opener 做握手：部分手机浏览器开新标签会给子页去掉 opener，
+    // 所以由父页反复发 hello，子页收到后用 MessageChannel 回传一个专用端口。
+    clearInterval(syBridgeState.pingTimer);
+    const ping = () => {
+      if (!syBridgeState.win || syBridgeState.win.closed) return;
+      try {
+        // 用 "*" 发握手：思源地址若发生 http→https 或 www 跳转，指定 origin 会让消息被静默丢弃
+        syBridgeState.win.postMessage({ channel: SY_BRIDGE_CHANNEL, type: "hello" }, "*");
+      } catch (error) {
+        // 忽略握手失败，下一轮重试
+      }
+    };
+    ping();
+    syBridgeState.pingTimer = setInterval(ping, 600);
     // 用户手动关掉桥接页时，把挂起的请求尽快失败掉，而不是等超时
     clearInterval(syBridgeState.watch);
     syBridgeState.watch = setInterval(() => {
@@ -1019,14 +1048,30 @@
     if (!win || event.source !== win) return;
     const data = event.data;
     if (!data || data.channel !== SY_BRIDGE_CHANNEL) return;
+    if (event.origin) syBridgeState.peerOrigin = event.origin;
     if (data.type === "ready") {
+      const port = event.ports && event.ports[0];
+      if (port && !syBridgeState.port) {
+        syBridgeState.port = port;
+        port.onmessage = syBridgeOnPortMessage;
+        if (typeof port.start === "function") port.start();
+      }
+      clearInterval(syBridgeState.pingTimer);
       if (syBridgeState.resolveReady) {
         syBridgeState.resolveReady();
         syBridgeState.resolveReady = null;
       }
       return;
     }
-    if (data.type !== "response") return;
+    if (data.type === "response") syBridgeHandleResponse(data);
+  }
+
+  function syBridgeOnPortMessage(event) {
+    syBridgeHandleResponse(event.data);
+  }
+
+  function syBridgeHandleResponse(data) {
+    if (!data || data.channel !== SY_BRIDGE_CHANNEL || data.type !== "response") return;
     const item = syBridgeState.pending.get(data.id);
     if (!item) return;
     syBridgeState.pending.delete(data.id);
@@ -1048,8 +1093,15 @@
 
   function syBridgeWaitReady(timeoutMs) {
     if (!syBridgeState.ready) return Promise.resolve();
+    // 握手不能沿用单次 API 的超时：手机端思源 SPA 首次加载可能要十几秒，
+    // 之前用 8s 会把“页面还在加载”误判成“连不上”。这里至少给 30s。
+    const waitMs = Math.max(Number(timeoutMs) || 0, 30000);
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error(syT("bridgeTimeout"))), timeoutMs || 20000);
+      const timer = setTimeout(() => {
+        // 桥接页不响应就别把它留在那里，关掉并报错
+        syBridgeTeardown(syT("bridgeTimeout"));
+        reject(new Error(syT("bridgeTimeout")));
+      }, waitMs);
       syBridgeState.ready.then(
         () => {
           clearTimeout(timer);
@@ -1170,7 +1222,8 @@
       }, details.timeout || 60000);
       syBridgeState.pending.set(id, { resolve, reject, timer });
       try {
-        win.postMessage(payload, syBridgeState.origin);
+        if (syBridgeState.port) syBridgeState.port.postMessage(payload);
+        else win.postMessage(payload, syBridgeState.peerOrigin || "*");
         syBridgeTouch();
       } catch (error) {
         clearTimeout(timer);
@@ -1208,42 +1261,107 @@
   // ===== 桥接页一侧：以思源自身同源身份代为请求 =====
   function syIsBridgePage() {
     try {
-      if (!window.opener) return false;
       return new URLSearchParams(location.search).get(SY_BRIDGE_PARAM) === "1";
     } catch (error) {
       return false;
     }
   }
 
+  // 返回 true = 父页已连上（保持桥接模式）；false = 12 秒没人来，恢复正常界面
   function syStartBridgePage() {
-    let openerOrigin = "";
-    const reply = (payload) => {
-      try {
-        window.opener.postMessage(
-          Object.assign({ channel: SY_BRIDGE_CHANNEL }, payload),
-          openerOrigin || "*"
+    return new Promise((resolve) => {
+      let settled = false;
+      let port = null;
+      const finish = (ok) => {
+        if (settled) return;
+        settled = true;
+        resolve(ok);
+      };
+      let peerSource = null;
+      let peerOrigin = "*";
+      const reply = (payload) => {
+        const message = Object.assign({ channel: SY_BRIDGE_CHANNEL }, payload);
+        // 双通道回传：有 MessagePort 就走端口；同时用 window.postMessage 备一份，
+        // 以防某些手机浏览器没能把端口成功转移给父页（否则父页永远收不到响应）。
+        if (port) {
+          try {
+            port.postMessage(message);
+          } catch (error) {
+            // 忽略端口回传失败，走下面的 window.postMessage
+          }
+        }
+        if (peerSource) {
+          try {
+            peerSource.postMessage(message, peerOrigin || "*");
+          } catch (error) {
+            // 忽略回传失败
+          }
+        }
+      };
+      const serve = (data, reply) => {
+        syBridgeServeRequest(data).then(
+          (payload) => reply(Object.assign({ type: "response", id: data.id }, payload)),
+          (error) => reply({ type: "response", id: data.id, error: (error && error.message) || String(error) })
         );
+      };
+      window.addEventListener("message", (event) => {
+        const data = event.data;
+        if (!data || data.channel !== SY_BRIDGE_CHANNEL) return;
+        if (data.type === "hello" && event.source) {
+          peerSource = event.source;
+          peerOrigin = event.origin || "*";
+          let transfer = [];
+          if (!port) {
+            try {
+              const channel = new MessageChannel();
+              port = channel.port1;
+              port.onmessage = (messageEvent) => {
+                const message = messageEvent.data;
+                if (!message || message.channel !== SY_BRIDGE_CHANNEL || message.type !== "request") return;
+                serve(message, reply);
+              };
+              if (typeof port.start === "function") port.start();
+              transfer = [channel.port2];
+            } catch (error) {
+              port = null;
+            }
+          }
+          // 每个 hello 都回一次 ready：万一第一次回传丢了，父页还在重试
+          // （此时端口已转移过，不再附带 port2，父页退化为 window.postMessage 通道）
+          try {
+            event.source.postMessage(
+              { channel: SY_BRIDGE_CHANNEL, type: "ready" },
+              event.origin || "*",
+              transfer
+            );
+          } catch (error) {
+            port = null;
+          }
+          finish(true);
+          return;
+        }
+        // 兼容旧版父页：直接用 opener 的 postMessage 通道
+        if (data.type === "ping" && window.opener) {
+          try {
+            window.opener.postMessage({ channel: SY_BRIDGE_CHANNEL, type: "ready" }, "*");
+          } catch (error) {
+            // 忽略
+          }
+          return;
+        }
+        if (data.type === "request" && event.source) {
+          peerSource = event.source;
+          peerOrigin = event.origin || "*";
+          serve(data, reply);
+        }
+      });
+      try {
+        document.title = "桥接中 · " + document.title;
       } catch (error) {
-        // 忽略回传失败
+        // 忽略
       }
-    };
-    window.addEventListener("message", (event) => {
-      if (event.source !== window.opener) return;
-      const data = event.data;
-      if (!data || data.channel !== SY_BRIDGE_CHANNEL) return;
-      if (!openerOrigin) openerOrigin = event.origin;
-      if (event.origin !== openerOrigin) return;
-      if (data.type === "ping") {
-        reply({ type: "ready" });
-        return;
-      }
-      if (data.type !== "request") return;
-      syBridgeServeRequest(data).then(
-        (payload) => reply(Object.assign({ type: "response", id: data.id }, payload)),
-        (error) => reply({ type: "response", id: data.id, error: (error && error.message) || String(error) })
-      );
+      setTimeout(() => finish(false), 12000);
     });
-    reply({ type: "ready" });
   }
 
   async function syBridgeServeRequest(data) {
@@ -1323,6 +1441,9 @@
     }
     if (/CORS|Access-Control|跨域/i.test(raw)) {
       return { key: "errCors", advice: "diagAdviceCsp", raw };
+    }
+    if (/桥接页|bridge/i.test(raw)) {
+      return { key: "bridgeTimeout", advice: "diagAdviceBridge", raw };
     }
     if (/Failed to fetch|NetworkError|Load failed|Network request failed/i.test(raw)) {
       return { key: "errCspBlocked", advice: "diagAdviceCsp", raw };
@@ -2916,6 +3037,8 @@
       }
     } finally {
       sySetBusy(button, false, syT("btnTestConnection"));
+      // 连接测试结束就收起桥接页，用户不该看到一个永远不关的思源标签
+      syBridgeCloseSoon(1500);
     }
   }
 
@@ -3067,10 +3190,10 @@
 
   async function syBootstrap(runners) {
     syVendorRunners = runners;
-    // 桥接页：只负责转发请求，不渲染面板
+    // 桥接页：只负责转发请求，不渲染面板；12 秒内没等到父页就恢复正常界面
     if (syIsBridgePage()) {
-      syStartBridgePage();
-      return;
+      const bridged = await syStartBridgePage();
+      if (bridged) return;
     }
     // 清洗清单必须在任何提取之前装好：提取前要按它把噪声元素临时移出文档
     if (typeof runners.installCleanRules === "function") {

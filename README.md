@@ -55,6 +55,12 @@
 
 > ℹ️ **扩展 ID 已重置**（2026-09-29 移除了上游 `key`）：本插件是独立扩展，与商店版 ZaoNest 不再共用 ID，可同时安装；**首次加载后需重新授权网站访问**（浏览器把重置 ID 的插件视为新插件）。
 
+### 油猴单文件版怎么装
+
+- **桌面浏览器**：装好 Tampermonkey 后打开 `https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js`，会识别为脚本安装，之后随 Release 自动更新。
+- **手机（X 浏览器 / Kiwi / 狐猴等）**：请从 jsDelivr 直链安装 `https://cdn.jsdelivr.net/gh/AchatesRay/siyuan-collector@main/tampermonkey/siyuan-collector.user.js`。GitHub Release 附件是下载文件（`application/octet-stream`），装完没有「更新」按钮；jsDelivr 返回脚本类型，移动端管理器才认为可更新（更新走 jsDelivr 缓存，push 后几分钟到几小时生效）。
+- **站点 CSP 拦截跨域请求时**（如 x.com）：脚本会自动切到兼容模式，临时打开一个思源页面代发请求，完成后自动关闭；也可在设置里强制开启。
+
 ### 插件被浏览器停用或“消失”了怎么办
 
 本插件是**开发者模式加载的本地文件夹**（不是从应用商店安装的），Chrome 对这类插件的登记比较敏感：文件夹被移动/删除、文件在浏览器运行时被覆盖、或清单里含有不该有的商店更新地址，都可能让它被判定为“损坏”并停用。
