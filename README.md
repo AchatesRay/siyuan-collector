@@ -24,7 +24,8 @@
 - 正文前的出处引用块：来源 / 作者 / 日期 / 原文链接，四项可分别开关
 - 四种保存模板：完整归档、精简笔记、稍后阅读、纯原文
 - 保存目录默认 `/思源收藏`（可改），保存结果卡片显示去向与路径
-- 移动端兼容模式（油猴版）：站点 CSP 拦截页面内跨域请求时（如 x.com），自动打开一个思源页面代为转发请求，完成后自动关闭；也可在设置里强制开启
+- 手动指定笔记本（油猴版 0.9.12+）：可跳过「读取笔记本列表」，只检查思源版本，保存时直接写入你填写的笔记本 ID；不勾选时仍按列表选择
+- 兼容模式/桥接页已在 0.9.12 移除：这类站点只能靠脚本管理器的特权请求通道（GM_xmlhttpRequest），请使用桌面浏览器或 Kiwi / 狐猴等支持扩展的浏览器
 
 **图片处理**
 - 「保存远程图片」：正文图片上传到思源 assets，替换为思源资源路径；失败的保留原链接并提示原因
@@ -59,7 +60,7 @@
 
 - **桌面浏览器**：装好 Tampermonkey 后打开 `https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js`，会识别为脚本安装，之后随 Release 自动更新。
 - **手机（X 浏览器 / Kiwi / 狐猴等）**：请从 jsDelivr 直链安装 `https://cdn.jsdelivr.net/gh/AchatesRay/siyuan-collector@main/tampermonkey/siyuan-collector.user.js`。GitHub Release 附件是下载文件（`application/octet-stream`），装完没有「更新」按钮；jsDelivr 返回脚本类型，移动端管理器才认为可更新（更新走 jsDelivr 缓存，push 后几分钟到几小时生效）。
-- **站点 CSP 拦截跨域请求时**（如 x.com）：脚本会自动切到兼容模式，临时打开一个思源页面代发请求，完成后自动关闭；也可在设置里强制开启。
+- **站点 CSP 拦截跨域请求时**（如 x.com）：0.9.12 起已移除桥接页，只能依赖浏览器/脚本管理器的特权请求通道；若提示跨域被拦，请换用桌面浏览器或 Kiwi / 狐猴等支持扩展的浏览器。
 
 ### 插件被浏览器停用或“消失”了怎么办
 
