@@ -2,7 +2,7 @@
 // @name         思源收藏（油猴版）
 // @name:en      SiYuan Collector (Userscript)
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.8
+// @version      0.9.9
 // @updateURL    https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @downloadURL  https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @description  抓取网页正文与图片，一键存入本机思源笔记
@@ -31,7 +31,7 @@
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.8";
+  const SY_VERSION = "0.9.9";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
@@ -574,6 +574,8 @@
   // ===== 存储层：脚本设置 / 规则 / 记录（油猴存储） =====
   const SY_DEFAULT_SETTINGS = {
     siyuanBaseUrl: "http://127.0.0.1:6806",
+    // 不内置任何访问令牌：仓库是公开的，硬编码令牌等于把它发给所有人。
+    // 首次使用请在「设置」里填自己思源「设置 → 关于」里的 API Token。
     siyuanToken: "",
     notebookId: "",
     savePath: "/思源收藏",
