@@ -12,6 +12,7 @@ var state = {
   activeTab: "raw",
   rawMode: "preview",
   notebooks: [],
+  urlIssues: [],
   pendingPageOrigin: "",
   blockPickTabId: 0,
   blockPickFrameId: 0,

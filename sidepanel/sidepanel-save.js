@@ -1,7 +1,8 @@
 async function connectSiyuan(options = {}) {
   const silent = Boolean(options.silent);
   readForm();
-  if (!silent) showSaveApiTestResult(tr("saveApiConnecting"), "");
+  const issueText = WebCollectorSiyuanClient.describeUrlIssues(state.urlIssues || []);
+  if (!silent) showSaveApiTestResult([issueText, tr("saveApiConnecting")].filter(Boolean).join("\n"), "");
   setBusy(elements.connectSiyuan, true);
   try {
     const hasPermission = await ensureSiyuanPermission({
@@ -13,17 +14,30 @@ async function connectSiyuan(options = {}) {
       return false;
     }
 
-    state.notebooks = await WebCollectorSiyuanClient.listNotebooks(state.settings);
+    const report = await WebCollectorSiyuanClient.probe(state.settings);
+    if (!report.ok) {
+      if (!silent) {
+        const text = [issueText, ...report.lines].filter(Boolean).join("\n");
+        showSaveApiTestResult(text, "error");
+        await addActivity(text, "error");
+      }
+      return false;
+    }
+
+    state.notebooks = report.notebooks;
     renderNotebookOptions();
     if (!silent) {
-      showSaveApiTestResult(tr("saveApiConnectSuccessDetail", state.notebooks.length), "success");
-      await addActivity(tr("activitySaveApiConnected"), "success");
+      const summary = tr("probeSummary", [report.version || "-", report.notebookCount]);
+      showSaveApiTestResult([issueText, summary].filter(Boolean).join("\n"), "success");
+      await addActivity(summary, "success");
     }
     return true;
   } catch (error) {
     if (!silent) {
-      showSaveApiTestResult(tr("saveApiConnectFailedDetail", error.message), "error");
-      await addActivity(tr("activitySaveApiConnectFailed", error.message), "error");
+      const diagnostic = WebCollectorSiyuanClient.formatDiagnostic(error, tr("diagTitle"));
+      const text = [issueText, tr("saveApiConnectFailedDetail", error.message), diagnostic].filter(Boolean).join("\n");
+      showSaveApiTestResult(text, "error");
+      await addActivity(text, "error");
     }
     return false;
   } finally {
@@ -148,8 +162,9 @@ async function saveToSiyuan() {
     showToast(summary);
     await addActivity(summary, "success");
   } catch (error) {
+    const diagnostic = WebCollectorSiyuanClient.formatDiagnostic(error, tr("diagTitle"));
     saveResult.ok = false;
-    saveResult.error = error.message || tr("unknownError");
+    saveResult.error = [error.message || tr("unknownError"), diagnostic].filter(Boolean).join("\n\n");
     saveResult.finishedAt = new Date().toISOString();
     renderSaveResult(saveResult);
     await addActivity(tr("activitySaveFailed", error.message), "error");

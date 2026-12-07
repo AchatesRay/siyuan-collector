@@ -135,8 +135,12 @@ function readForm() {
   state.settings.aiUserPrompt =
     elements.aiUserPrompt.value.trim() || DEFAULTS.aiUserPrompt;
   state.settings.uiLanguage = WebCollectorSettings.normalizeUiLanguage(elements.uiLanguage.value);
-  state.settings.siyuanBaseUrl =
-    elements.siyuanBaseUrl.value.trim() || DEFAULTS.siyuanBaseUrl;
+  const normalizedBaseUrl = WebCollectorSiyuanClient.normalizeBaseUrl(elements.siyuanBaseUrl.value);
+  state.urlIssues = normalizedBaseUrl.issues;
+  if (normalizedBaseUrl.url && normalizedBaseUrl.url !== elements.siyuanBaseUrl.value.trim()) {
+    elements.siyuanBaseUrl.value = normalizedBaseUrl.url;
+  }
+  state.settings.siyuanBaseUrl = normalizedBaseUrl.url || DEFAULTS.siyuanBaseUrl;
   state.settings.siyuanToken = elements.siyuanToken.value.trim();
   // 保存目标恒为思源（勾选框已移除）
   state.settings.saveProviders = ["siyuan"];

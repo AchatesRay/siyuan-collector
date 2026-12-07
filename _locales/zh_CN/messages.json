@@ -710,11 +710,11 @@
    "cardView": {
       "message": "卡片"
    },
-   "clearButton": {
-      "message": "清空"
-   },
    "clearActivity": {
       "message": "清空记录"
+   },
+   "clearButton": {
+      "message": "清空"
    },
    "clearRules": {
       "message": "清空规则"
@@ -745,11 +745,11 @@
          }
       }
    },
-   "confirmClearLibrary": {
-      "message": "确认清空本地珍藏库？此操作不会删除已保存到思源或已下载的 Markdown 文件。"
-   },
    "confirmClearActivity": {
       "message": "确定清空状态记录？此操作不可恢复。"
+   },
+   "confirmClearLibrary": {
+      "message": "确认清空本地珍藏库？此操作不会删除已保存到思源或已下载的 Markdown 文件。"
    },
    "confirmClearRules": {
       "message": "确定清空所有用户提取规则？清空后不会影响已保存的笔记。"
@@ -904,6 +904,45 @@
    "deleteButton": {
       "message": "删除"
    },
+   "diagAdviceStart": {
+      "message": "请先启动思源客户端并确认端口（默认 6806），再点「连接保存接口」。"
+   },
+   "diagAdviceToken": {
+      "message": "请到思源「设置 → 关于」复制最新 API Token，粘贴到插件设置后再试。"
+   },
+   "diagAdviceUrl": {
+      "message": "请检查思源地址：只写到端口即可，例如 http://127.0.0.1:6806，不要带 /api 等路径。"
+   },
+   "diagChannel": {
+      "message": "通道"
+   },
+   "diagElapsed": {
+      "message": "耗时"
+   },
+   "diagEmptyBody": {
+      "message": "（响应为空）"
+   },
+   "diagHint": {
+      "message": "怎么办"
+   },
+   "diagNoResponse": {
+      "message": "没有收到响应"
+   },
+   "diagRaw": {
+      "message": "底层错误"
+   },
+   "diagRequest": {
+      "message": "请求地址"
+   },
+   "diagResult": {
+      "message": "请求结果"
+   },
+   "diagServerSays": {
+      "message": "服务端返回"
+   },
+   "diagTitle": {
+      "message": "诊断信息"
+   },
    "diagnosticHits": {
       "message": "命中"
    },
@@ -942,6 +981,57 @@
    },
    "enableButton": {
       "message": "启用"
+   },
+   "errApi": {
+      "message": "思源返回错误（code $1）：$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "errCors": {
+      "message": "跨域请求被拦截：请确认插件已获得该地址的访问权限"
+   },
+   "errDns": {
+      "message": "域名解析失败：地址里的域名写错了"
+   },
+   "errHttp": {
+      "message": "HTTP $1：$2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "errNetwork": {
+      "message": "网络请求失败：思源可能没启动，或地址/端口不对"
+   },
+   "errNotSiyuan": {
+      "message": "返回的不是思源接口（HTTP $1：$2）",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "errRefused": {
+      "message": "连接被拒绝：思源可能没启动，或端口不对（默认 6806）"
+   },
+   "errTimeout": {
+      "message": "请求超时：地址不通，或被防火墙/代理拦截"
+   },
+   "errTls": {
+      "message": "HTTPS 证书校验失败：本机思源请用 http://"
    },
    "exportBackup": {
       "message": "导出轻量备份"
@@ -1233,14 +1323,6 @@
    "imageEmbeddedAssetMessage": {
       "message": "，以内嵌图片写入 Markdown"
    },
-   "imageFailed": {
-      "message": "失败 $1 张",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         }
-      }
-   },
    "imageFailHttp": {
       "message": "图片服务器拒绝访问（$1）",
       "placeholders": {
@@ -1265,6 +1347,14 @@
    },
    "imageFailUpload": {
       "message": "上传到思源失败，已保留原图地址"
+   },
+   "imageFailed": {
+      "message": "失败 $1 张",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
    },
    "imageFailureMore": {
       "message": "；另有 $1 张",
@@ -1567,18 +1657,6 @@
    "matchedSelectorPrefix": {
       "message": "命中选择器："
    },
-   "nextFrame": {
-      "message": "下一个"
-   },
-   "noActiveTab": {
-      "message": "没有找到当前标签页。"
-   },
-   "noImportableLibraryItems": {
-      "message": "没有找到可导入的珍藏记录。"
-   },
-   "noImportableRules": {
-      "message": "文件中没有可导入的提取规则。"
-   },
    "metaFieldsLabel": {
       "message": "出处块显示字段"
    },
@@ -1593,6 +1671,18 @@
    },
    "metaShowUrlLabel": {
       "message": "原文链接"
+   },
+   "nextFrame": {
+      "message": "下一个"
+   },
+   "noActiveTab": {
+      "message": "没有找到当前标签页。"
+   },
+   "noImportableLibraryItems": {
+      "message": "没有找到可导入的珍藏记录。"
+   },
+   "noImportableRules": {
+      "message": "文件中没有可导入的提取规则。"
    },
    "noNotebookOption": {
       "message": "未找到可用目标空间"
@@ -1689,6 +1779,34 @@
    },
    "previousFrame": {
       "message": "上一个"
+   },
+   "probeOk": {
+      "message": "正常"
+   },
+   "probeStep1": {
+      "message": "① 地址与网络"
+   },
+   "probeStep2": {
+      "message": "② 访问令牌"
+   },
+   "probeSummary": {
+      "message": "连接正常 · 思源 $1 · 共 $2 个笔记本",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "probeVersion": {
+      "message": "思源版本 $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
    },
    "processing": {
       "message": "处理中..."
@@ -1809,6 +1927,12 @@
    "ruleEditNotFound": {
       "message": "没有找到要编辑的规则。"
    },
+   "ruleHideHelp": {
+      "message": "每行一个 CSS selector；打开该站页面时这些元素会先被移除（广告、推荐等）。可留空。"
+   },
+   "ruleHideLabel": {
+      "message": "同时隐藏这些元素"
+   },
    "ruleHighlighted": {
       "message": "已高亮 $1 个命中区块，$2",
       "placeholders": {
@@ -1850,12 +1974,6 @@
    },
    "ruleNameContentSuffix": {
       "message": "正文"
-   },
-   "ruleHideHelp": {
-      "message": "每行一个 CSS selector；打开该站页面时这些元素会先被移除（广告、推荐等）。可留空。"
-   },
-   "ruleHideLabel": {
-      "message": "同时隐藏这些元素"
    },
    "ruleNameLabel": {
       "message": "规则名称"
@@ -2150,11 +2268,11 @@
    "siyuanErrorAddress": {
       "message": "思源接口地址不对：请检查设置里填写的地址"
    },
-   "siyuanErrorNotebook": {
-      "message": "还没选择笔记本：请先点「连接保存接口」选择笔记本"
-   },
    "siyuanErrorNotRunning": {
       "message": "思源连接不上：请确认思源客户端正在运行，且设置里的地址正确"
+   },
+   "siyuanErrorNotebook": {
+      "message": "还没选择笔记本：请先点「连接保存接口」选择笔记本"
    },
    "siyuanErrorToken": {
       "message": "Token 无效：请打开思源「设置 → 关于」复制 API Token，重新粘贴到插件设置"
@@ -2236,6 +2354,28 @@
    },
    "updateAction": {
       "message": "更新"
+   },
+   "urlHasPath": {
+      "message": "地址多了一段路径（$1）；思源地址只需要到端口，已自动去掉",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "urlInvalid": {
+      "message": "地址格式无法识别，请按 http://主机:端口 填写"
+   },
+   "urlLocalHttps": {
+      "message": "本机思源不支持 https，已按 http 尝试；请把地址改成 http://127.0.0.1:6806"
+   },
+   "urlMissingScheme": {
+      "message": "地址缺少 http://，已自动补全为 $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
    },
    "useRuleButton": {
       "message": "用此规则提取"

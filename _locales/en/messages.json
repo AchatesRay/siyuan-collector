@@ -710,11 +710,11 @@
    "cardView": {
       "message": "Cards"
    },
-   "clearButton": {
-      "message": "Clear"
-   },
    "clearActivity": {
       "message": "Clear log"
+   },
+   "clearButton": {
+      "message": "Clear"
    },
    "clearRules": {
       "message": "Clear rules"
@@ -745,11 +745,11 @@
          }
       }
    },
-   "confirmClearLibrary": {
-      "message": "Clear the local library? This will not delete notes already saved to SiYuan or downloaded Markdown files."
-   },
    "confirmClearActivity": {
       "message": "Clear the status log? This cannot be undone."
+   },
+   "confirmClearLibrary": {
+      "message": "Clear the local library? This will not delete notes already saved to SiYuan or downloaded Markdown files."
    },
    "confirmClearRules": {
       "message": "Clear all user extraction rules? Saved notes will not be affected."
@@ -904,6 +904,45 @@
    "deleteButton": {
       "message": "Delete"
    },
+   "diagAdviceStart": {
+      "message": "Start the SiYuan app and confirm the port (default 6806), then click Connect Save API."
+   },
+   "diagAdviceToken": {
+      "message": "Open SiYuan Settings > About, copy the latest API Token and paste it into the extension settings."
+   },
+   "diagAdviceUrl": {
+      "message": "Check the SiYuan address: it should end at the port, e.g. http://127.0.0.1:6806, with no /api path."
+   },
+   "diagChannel": {
+      "message": "Channel"
+   },
+   "diagElapsed": {
+      "message": "Elapsed"
+   },
+   "diagEmptyBody": {
+      "message": "(empty response)"
+   },
+   "diagHint": {
+      "message": "What to do"
+   },
+   "diagNoResponse": {
+      "message": "no response received"
+   },
+   "diagRaw": {
+      "message": "Underlying error"
+   },
+   "diagRequest": {
+      "message": "Request URL"
+   },
+   "diagResult": {
+      "message": "Result"
+   },
+   "diagServerSays": {
+      "message": "Server response"
+   },
+   "diagTitle": {
+      "message": "Diagnostics"
+   },
    "diagnosticHits": {
       "message": "Hits"
    },
@@ -942,6 +981,57 @@
    },
    "enableButton": {
       "message": "Enable"
+   },
+   "errApi": {
+      "message": "SiYuan returned an error (code $1): $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "errCors": {
+      "message": "Cross-origin request blocked: make sure the extension has access to this address"
+   },
+   "errDns": {
+      "message": "DNS lookup failed: the hostname in the address is wrong"
+   },
+   "errHttp": {
+      "message": "HTTP $1: $2",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "errNetwork": {
+      "message": "Network request failed: SiYuan may not be running, or the address/port is wrong"
+   },
+   "errNotSiyuan": {
+      "message": "The response is not SiYuan (HTTP $1: $2)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "errRefused": {
+      "message": "Connection refused: SiYuan is probably not running, or the port is wrong (default 6806)"
+   },
+   "errTimeout": {
+      "message": "Request timed out: address unreachable, or blocked by a firewall/proxy"
+   },
+   "errTls": {
+      "message": "HTTPS certificate check failed: use http:// for local SiYuan"
    },
    "exportBackup": {
       "message": "Export light backup"
@@ -1233,14 +1323,6 @@
    "imageEmbeddedAssetMessage": {
       "message": ", embedded images into Markdown"
    },
-   "imageFailed": {
-      "message": "$1 failed",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         }
-      }
-   },
    "imageFailHttp": {
       "message": "Image server rejected the request ($1)",
       "placeholders": {
@@ -1265,6 +1347,14 @@
    },
    "imageFailUpload": {
       "message": "Upload to SiYuan failed; original image URL kept"
+   },
+   "imageFailed": {
+      "message": "$1 failed",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
    },
    "imageFailureMore": {
       "message": "; $1 more",
@@ -1567,18 +1657,6 @@
    "matchedSelectorPrefix": {
       "message": "Matched selector: "
    },
-   "nextFrame": {
-      "message": "Next"
-   },
-   "noActiveTab": {
-      "message": "Current tab was not found."
-   },
-   "noImportableLibraryItems": {
-      "message": "No importable saved records were found."
-   },
-   "noImportableRules": {
-      "message": "No importable extraction rules found in the file."
-   },
    "metaFieldsLabel": {
       "message": "Source block fields"
    },
@@ -1593,6 +1671,18 @@
    },
    "metaShowUrlLabel": {
       "message": "Original link"
+   },
+   "nextFrame": {
+      "message": "Next"
+   },
+   "noActiveTab": {
+      "message": "Current tab was not found."
+   },
+   "noImportableLibraryItems": {
+      "message": "No importable saved records were found."
+   },
+   "noImportableRules": {
+      "message": "No importable extraction rules found in the file."
    },
    "noNotebookOption": {
       "message": "No available target space found"
@@ -1689,6 +1779,34 @@
    },
    "previousFrame": {
       "message": "Previous"
+   },
+   "probeOk": {
+      "message": "OK"
+   },
+   "probeStep1": {
+      "message": "1) Address & network"
+   },
+   "probeStep2": {
+      "message": "2) Access token"
+   },
+   "probeSummary": {
+      "message": "Connected · SiYuan $1 · $2 notebook(s)",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         },
+         "2": {
+            "content": "$2"
+         }
+      }
+   },
+   "probeVersion": {
+      "message": "SiYuan $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
    },
    "processing": {
       "message": "Processing..."
@@ -1809,6 +1927,12 @@
    "ruleEditNotFound": {
       "message": "Rule to edit was not found."
    },
+   "ruleHideHelp": {
+      "message": "One CSS selector per line; these elements are removed first when the site opens (ads, recommendations, etc.). Optional."
+   },
+   "ruleHideLabel": {
+      "message": "Elements to hide as well"
+   },
    "ruleHighlighted": {
       "message": "Highlighted $1 matched blocks, $2",
       "placeholders": {
@@ -1850,12 +1974,6 @@
    },
    "ruleNameContentSuffix": {
       "message": "Content"
-   },
-   "ruleHideHelp": {
-      "message": "One CSS selector per line; these elements are removed first when the site opens (ads, recommendations, etc.). Optional."
-   },
-   "ruleHideLabel": {
-      "message": "Elements to hide as well"
    },
    "ruleNameLabel": {
       "message": "Rule name"
@@ -2150,11 +2268,11 @@
    "siyuanErrorAddress": {
       "message": "Wrong SiYuan API address: check the address in settings"
    },
-   "siyuanErrorNotebook": {
-      "message": "No notebook selected: click Connect Save API first"
-   },
    "siyuanErrorNotRunning": {
       "message": "Cannot reach SiYuan: make sure the SiYuan app is running and the address in settings is correct"
+   },
+   "siyuanErrorNotebook": {
+      "message": "No notebook selected: click Connect Save API first"
    },
    "siyuanErrorToken": {
       "message": "Invalid token: open SiYuan Settings > About, copy the API Token and paste it into the extension settings"
@@ -2236,6 +2354,28 @@
    },
    "updateAction": {
       "message": "Update"
+   },
+   "urlHasPath": {
+      "message": "The address contained a path ($1); it was removed — use scheme://host:port only",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
+   },
+   "urlInvalid": {
+      "message": "Unrecognized address; use http://host:port"
+   },
+   "urlLocalHttps": {
+      "message": "Local SiYuan does not support https; trying http — please set http://127.0.0.1:6806"
+   },
+   "urlMissingScheme": {
+      "message": "The address had no http://; completed it as $1",
+      "placeholders": {
+         "1": {
+            "content": "$1"
+         }
+      }
    },
    "useRuleButton": {
       "message": "Extract with this rule"

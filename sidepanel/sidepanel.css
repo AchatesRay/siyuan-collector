@@ -448,6 +448,7 @@ main {
   font-size: 12px;
   line-height: 1.45;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .save-result-item.failed {
@@ -1057,6 +1058,9 @@ textarea {
   color: var(--muted);
   font-size: 12px;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height: 1.5;
 }
 
 .test-result.success {
