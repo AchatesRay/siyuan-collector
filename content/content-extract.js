@@ -57,6 +57,41 @@
       .replace(/\]/g, "\\]");
   }
 
+  function isStyledBold(node) {
+    // X 登录态 Draft.js 把加粗渲染为 <span style="font-weight: bold;">（无 b/strong 语义标签），
+    // 提取时需依据样式补 **；Readability 的 _cleanStyles 会剥掉 style 属性，
+    // 因此先经 markStyledInlineFormats 转成 data-sy-bold，这里双保险：data 标记与残留 style 都认。
+    if (node.getAttribute?.("data-sy-bold")) return true;
+    const style = node.getAttribute?.("style") || "";
+    return /(^|;)\s*font-weight\s*:\s*(bold|bolder|[6-9]\d{2}|1000)\b/i.test(style);
+  }
+
+  function isStyledItalic(node) {
+    if (node.getAttribute?.("data-sy-italic")) return true;
+    const style = node.getAttribute?.("style") || "";
+    return /(^|;)\s*font-style\s*:\s*(italic|oblique)\b/i.test(style);
+  }
+
+  function markStyledInlineFormats(root) {
+    // 在 Readability 解析 / 克隆清洗之前，把内联样式加粗/斜体转成 data 标记，
+    // 避免样式被剥后格式丢失（样式属性本身在克隆后仍保留，但 Readability 输出前会清除）。
+    if (!root?.querySelectorAll) return;
+    for (const element of root.querySelectorAll("[style]")) {
+      const style = element.getAttribute("style") || "";
+      if (/(^|;)\s*font-weight\s*:\s*(bold|bolder|[6-9]\d{2}|1000)\b/i.test(style)) {
+        element.setAttribute("data-sy-bold", "1");
+      }
+      if (/(^|;)\s*font-style\s*:\s*(italic|oblique)\b/i.test(style)) {
+        element.setAttribute("data-sy-italic", "1");
+      }
+    }
+  }
+
+  function wrapInlineMark(content, mark) {
+    // 内容已带同款标记（如嵌套 <b><strong>）时不再重复包裹，避免 **** 坏标记
+    return content.startsWith(mark) && content.endsWith(mark) ? content : `${mark}${content}${mark}`;
+  }
+
   function textFromChildren(node, context = {}) {
     return [...node.childNodes].map((child) => nodeToMarkdown(child, context)).join("");
   }
@@ -106,8 +141,13 @@
     }
 
     if (tag === "br") return "\n";
-    if (tag === "strong" || tag === "b") return content ? `**${content}**` : "";
-    if (tag === "em" || tag === "i") return content ? `*${content}*` : "";
+    if (tag === "strong" || tag === "b") {
+      if (!content) return "";
+      // 部分编辑器（如 X 文章）输出 <b><strong>嵌套加粗</strong></b>：
+      // 内容已带加粗标记时不再重复包裹，避免产生 ****text**** 坏标记
+      return wrapInlineMark(content, "**");
+    }
+    if (tag === "em" || tag === "i") return content ? wrapInlineMark(content, "*") : "";
     if (tag === "code") {
       const codeText = extractCodeText(node).replace(/\n{2,}/g, "\n").trim();
       if (context.inPre) return codeText;
@@ -146,6 +186,12 @@
       return tableToMarkdown(node);
     }
 
+    // X 登录态 Draft.js 的行内加粗/斜体是无语义标签 + 内联样式（<span style="font-weight: bold;">），
+    // 依据样式标记补齐 ** / *；含段落断行的内容不包裹，避免跨段坏标记。
+    if (content && !content.includes("\n\n")) {
+      if (isStyledBold(node)) return wrapInlineMark(content, "**");
+      if (isStyledItalic(node)) return wrapInlineMark(content, "*");
+    }
     return content;
   }
 
@@ -184,6 +230,7 @@
     if (!node) return "";
     const clone = node.cloneNode(true);
     stashNoscriptImageSources(clone);
+    markStyledInlineFormats(clone);
     applyRuleHideSelectors(clone);
     const noisySelector = globalThis.__SIYUAN_COLLECTOR_CLEAN_RULES__?.noisy || "";
     if (noisySelector) {
@@ -266,6 +313,20 @@
   function platformExtract() {
     const host = getHost();
     const rules = [
+      {
+        // X（Twitter）长文章：正文在 [data-article-part="body"] / .x-article-body。
+        // 不能依赖 Readability：登录态下文章以全屏弹层（role=dialog）打开会被它整棵删除，
+        // SSR 阶段正文又包在带 hidden 属性的容器里同样解析失败。
+        name: "site:x",
+        test: () => /(^|\.)(x|twitter)\.com$/.test(host),
+        selectors: [
+          '[data-article-part="body"]',
+          "div.x-article-body",
+          '[data-testid="article"] article',
+          '[data-testid="articleDetailPage"] article'
+        ],
+        options: { baseScore: 62, minConfidence: 76, maxConfidence: 92 }
+      },
       {
         name: "site:csdn",
         test: () => /(^|\.)csdn\.net$/.test(host),
@@ -766,6 +827,9 @@
     try {
       const documentClone = document.cloneNode(true);
       applyRuleHideSelectors(documentClone);
+      unwrapModalContainers(documentClone);
+      protectHeadingCandidates(documentClone);
+      markStyledInlineFormats(documentClone);
       const reader = new Readability(documentClone, {
         charThreshold: MIN_READABILITY_LENGTH,
         keepClasses: false,
@@ -793,6 +857,33 @@
     }
   }
 
+  function unwrapModalContainers(root) {
+    // 部分站点（如 X 登录态）把正文放在全屏弹层（aria-modal + role=dialog）里，
+    // Readability 按设计会把弹层整棵删除，导致正文全部丢失、只剩背景内容。
+    // 对文本量足够大的弹层去掉遮罩标记，让它参与正文评分；
+    // 登录框/提示框之类的小弹窗保持原样（仍会被当作弹窗删除）。
+    if (!root?.querySelectorAll) return;
+    for (const node of root.querySelectorAll("[aria-modal='true']")) {
+      if (normalizeText(node.textContent).length < 400) continue;
+      node.removeAttribute("aria-modal");
+      if (node.getAttribute("role") === "dialog") node.removeAttribute("role");
+    }
+  }
+
+  function protectHeadingCandidates(root) {
+    // Readability 按 class/id 清理"疑似垃圾"节点，清单里含 header 一词；
+    // X 登录态文章的小节标题 class（longform-header-one/two）与大标题 class（longform-title-header）
+    // 恰好命中，整节点被删导致提取结果"只剩纯文字、无任何标题"。
+    // 标题转 Markdown 只依赖标签名，解析前摘掉标题的 class/id，确保它们不会被误杀。
+    if (!root?.querySelectorAll) return;
+    for (const heading of root.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
+      heading.removeAttribute("class");
+      if (/\b(header|banner|menu|related|advert)/i.test(heading.getAttribute("id") || "")) {
+        heading.removeAttribute("id");
+      }
+    }
+  }
+
   function htmlToMarkdown(html) {
     const template = document.createElement("template");
     template.innerHTML = html || "";
@@ -807,6 +898,36 @@
         if (Math.abs(confidenceGap) >= 6) return confidenceGap;
         return (b.textContent.length || 0) - (a.textContent.length || 0);
       })[0];
+  }
+
+  // X 登录态是纯 SPA：document.title / og:title 常只剩 "X"、"Home / X" 之类通用词，
+  // 此时用正文中第一个标题行（即文章自带大标题）作为标题。
+  function refineXTitle(title, markdown) {
+    if (!/(^|\.)(x|twitter)\.com$/.test(getHost())) return title;
+    if (
+      !/^(x|twitter|home|explore|notifications|bookmarks|posts?|主页|探索|通知|书签|帖子)( \/ .*)?$/i.test(
+        normalizeText(title)
+      )
+    ) {
+      return title;
+    }
+    // 优先从页面文章标题元素取（登录态 X 文章的标题不在正文 Markdown 中）
+    const titleEl = document.querySelector(
+      '[data-testid="twitter-article-title"], [data-testid="articleTitle"]'
+    );
+    const domTitle = normalizeText((titleEl && titleEl.textContent) || "").trim();
+    if (domTitle && domTitle.length <= 120) return domTitle;
+
+    let firstText = "";
+    for (const line of String(markdown || "").split("\n")) {
+      const trimmed = line.trim();
+      const text = normalizeText(trimmed).replace(/^[#>\s]+/, "").replace(/\*\*/g, "").trim();
+      if (!text) continue;
+      if (!firstText) firstText = text;
+      // 优先取第一个 Markdown 标题行（文章自带大标题），避开混入的背景噪声
+      if (/^#{1,6}\s+/.test(trimmed) && text.length <= 90) return text;
+    }
+    return firstText && firstText.length <= 90 ? firstText : title;
   }
 
   const selected = selectedExtract();
@@ -847,11 +968,12 @@
   const article = picked.article || {};
   const description =
     article.excerpt || getMeta(["description", "og:description", "twitter:description"]);
-  const title =
+  const rawTitle =
     article.title ||
     getMeta(["og:title", "twitter:title"]) ||
     document.title ||
     location.hostname;
+  const title = refineXTitle(rawTitle, picked.markdownContent || picked.textContent || "");
 
   return {
     ok: Boolean(picked.textContent),

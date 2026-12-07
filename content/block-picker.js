@@ -61,6 +61,38 @@
       .replace(/\]/g, "\\]");
   }
 
+  function isStyledBold(node) {
+    // X 登录态 Draft.js 把加粗渲染为 <span style="font-weight: bold;">（无 b/strong 语义标签），
+    // 依据内联样式 / data-sy-bold 标记补 **（与 content-extract.js 同源）。
+    if (node.getAttribute?.("data-sy-bold")) return true;
+    const style = node.getAttribute?.("style") || "";
+    return /(^|;)\s*font-weight\s*:\s*(bold|bolder|[6-9]\d{2}|1000)\b/i.test(style);
+  }
+
+  function isStyledItalic(node) {
+    if (node.getAttribute?.("data-sy-italic")) return true;
+    const style = node.getAttribute?.("style") || "";
+    return /(^|;)\s*font-style\s*:\s*(italic|oblique)\b/i.test(style);
+  }
+
+  function markStyledInlineFormats(root) {
+    if (!root?.querySelectorAll) return;
+    for (const element of root.querySelectorAll("[style]")) {
+      const style = element.getAttribute("style") || "";
+      if (/(^|;)\s*font-weight\s*:\s*(bold|bolder|[6-9]\d{2}|1000)\b/i.test(style)) {
+        element.setAttribute("data-sy-bold", "1");
+      }
+      if (/(^|;)\s*font-style\s*:\s*(italic|oblique)\b/i.test(style)) {
+        element.setAttribute("data-sy-italic", "1");
+      }
+    }
+  }
+
+  function wrapInlineMark(content, mark) {
+    // 内容已带同款标记（如嵌套 <b><strong>）时不再重复包裹，避免 **** 坏标记
+    return content.startsWith(mark) && content.endsWith(mark) ? content : `${mark}${content}${mark}`;
+  }
+
   function textFromChildren(node, context = {}) {
     return [...node.childNodes].map((child) => nodeToMarkdown(child, context)).join("");
   }
@@ -88,8 +120,12 @@
       return content ? `\n\n${content}\n\n` : "";
     }
     if (tag === "br") return "\n";
-    if (tag === "strong" || tag === "b") return content ? `**${content}**` : "";
-    if (tag === "em" || tag === "i") return content ? `*${content}*` : "";
+    if (tag === "strong" || tag === "b") {
+      if (!content) return "";
+      // 嵌套加粗（如 X 文章的 <b><strong>）只保留一层标记，避免 **** 坏标记
+      return wrapInlineMark(content, "**");
+    }
+    if (tag === "em" || tag === "i") return content ? wrapInlineMark(content, "*") : "";
     if (tag === "code") return context.inPre ? node.textContent : `\`${node.textContent.trim()}\``;
     if (tag === "pre") return `\n\n\`\`\`\n${node.textContent.trim()}\n\`\`\`\n\n`;
     if (tag === "blockquote") {
@@ -113,6 +149,13 @@
     }
     if (tag === "li") return content;
     if (tag === "table") return tableToMarkdown(node);
+
+    // X 登录态 Draft.js 的行内加粗/斜体是无语义标签 + 内联样式，依据样式标记补齐 ** / *；
+    // 含段落断行的内容不包裹，避免跨段坏标记。
+    if (content && !content.includes("\n\n")) {
+      if (isStyledBold(node)) return wrapInlineMark(content, "**");
+      if (isStyledItalic(node)) return wrapInlineMark(content, "*");
+    }
     return content;
   }
 
@@ -150,6 +193,7 @@
   function nodeToCleanMarkdown(node) {
     const clone = node.cloneNode(true);
     stashNoscriptImageSources(clone);
+    markStyledInlineFormats(clone);
     applyRuleHideSelectors(clone);
     const noisySelector = globalThis.__SIYUAN_COLLECTOR_CLEAN_RULES__?.noisy || "";
     if (noisySelector) {
