@@ -2,7 +2,7 @@
 // @name         思源收藏（油猴版）
 // @name:en      SiYuan Collector (Userscript)
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.9
+// @version      0.9.10
 // @updateURL    https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @downloadURL  https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @description  抓取网页正文与图片，一键存入本机思源笔记
@@ -26,17 +26,19 @@
  * content/content-extract.js、content/block-picker.js
  * ========================================================================== */
 (function () {
-  const SY_BUILD_STAMP = "2026-12-07T00:00:00.000Z";
+  const SY_BUILD_STAMP = "2026-12-07T13:45:00.000Z";
 
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.9";
+  const SY_VERSION = "0.9.10";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
   const SY_KEY_LAUNCHER_POS = "siyuanCollector.launcherPos";
   const SY_FRAME_MSG = "__siyuan_collector_frame__";
+  const SY_BRIDGE_CHANNEL = "__siyuan_collector_bridge__";
+  const SY_BRIDGE_PARAM = "__siyuan_collector_bridge";
   const SY_MAX_IMAGE_BYTES = 10 * 1024 * 1024;
   const SY_MAX_IMAGES = 200;
   const SY_MAX_ACTIVITY = 50;
@@ -228,6 +230,8 @@
       labelTitleTemplate: "标题模板",
       labelLocalizeImages: "下载远程图片并存进思源（否则只保留原图链接）",
       labelShowLauncher: "在页面右下角显示悬浮按钮",
+      labelBridgeMode: "兼容模式（桥接页）：站点限制跨域时改由思源页面转发请求",
+      hintBridgeMode: "x.com 等站点会拦截页面内跨域请求。开启后保存时会短暂打开一个思源页面代为发送请求，完成后自动关闭；首次使用请允许本站弹窗。",
       labelLanguage: "界面语言",
       labelSiYuanUrl: "思源地址",
       labelSiYuanToken: "访问令牌（Token）",
@@ -262,6 +266,10 @@
       notConfigured: "请先到「设置」填写思源地址并选择笔记本",
       needNotebook: "请先选择要保存到的笔记本",
       siyuanNotRunning: "连不上思源，请检查思源地址与网络（本地部署需先启动思源客户端）",
+      errCspBlocked: "连不上思源：可能是网络不通，或当前站点禁止页面内跨域请求",
+      bridgeBlocked: "浏览器拦截了弹出窗口：请允许本站弹窗后重试（兼容模式需要打开一个思源页面）",
+      bridgeTimeout: "桥接页没有响应：请确认思源页面能正常打开，然后重试",
+      bridgeClosed: "桥接页已关闭，请重试",
       siyuanTokenError: "思源访问令牌不正确，请在「设置」里更新",
       siyuanAddressError: "思源地址不正确，请检查「设置」里的地址",
       siyuanNotebookError: "笔记本相关操作失败，请在思源中确认笔记本状态",
@@ -279,6 +287,7 @@
       diagAdviceToken: "请到思源「设置 → 关于」复制最新 API Token，粘贴到本页「访问令牌」后再试。",
       diagAdviceUrl: "请检查思源地址：只写到端口即可，例如 http://127.0.0.1:6806，不要带 /api 等路径。",
       diagAdviceStart: "请先启动思源客户端并确认端口（默认 6806），再点「连接并读取笔记本」。",
+      diagAdviceCsp: "先在浏览器里直接打开思源地址确认能连通；若能连通仍报错，请到设置里勾选「兼容模式（桥接页）」再试。",
       probeStep1: "① 地址与网络",
       probeStep2: "② 访问令牌",
       probeOk: "正常",
@@ -374,6 +383,8 @@
       labelTitleTemplate: "Title template",
       labelLocalizeImages: "Download remote images into SiYuan",
       labelShowLauncher: "Show floating button at bottom-right",
+      labelBridgeMode: "Compatibility mode: relay requests through a SiYuan tab",
+      hintBridgeMode: "Sites like x.com block in-page cross-origin requests. When enabled, saving briefly opens a SiYuan page that forwards the request, then closes it. Allow pop-ups for this site the first time.",
       labelLanguage: "Language",
       labelSiYuanUrl: "SiYuan URL",
       labelSiYuanToken: "Access token",
@@ -408,6 +419,10 @@
       notConfigured: "Fill in the SiYuan URL and pick a notebook in Settings first",
       needNotebook: "Select a notebook first",
       siyuanNotRunning: "Cannot reach SiYuan — check the SiYuan address and network (run the SiYuan app first for local setups)",
+      errCspBlocked: "Cannot reach SiYuan: the network may be down, or this site blocks in-page cross-origin requests",
+      bridgeBlocked: "The browser blocked the pop-up. Allow pop-ups for this site and retry (compatibility mode opens a SiYuan page).",
+      bridgeTimeout: "The bridge page did not respond. Make sure the SiYuan page opens normally, then retry.",
+      bridgeClosed: "The bridge page was closed. Please retry.",
       siyuanTokenError: "SiYuan access token is incorrect; update it in Settings",
       siyuanAddressError: "SiYuan address looks wrong; check it in Settings",
       siyuanNotebookError: "Notebook operation failed; check the notebook state in SiYuan",
@@ -425,6 +440,7 @@
       diagAdviceToken: "Open SiYuan Settings > About, copy the API Token again and paste it into the Token field.",
       diagAdviceUrl: "Check the SiYuan address: it should end at the port, e.g. http://127.0.0.1:6806, with no /api path.",
       diagAdviceStart: "Start the SiYuan app and confirm the port (default 6806), then click Connect.",
+      diagAdviceCsp: "Open the SiYuan address directly in the browser to confirm connectivity; if it opens but requests still fail, enable Compatibility mode in Settings and retry.",
       probeStep1: "1) Address & network",
       probeStep2: "2) Access token",
       probeOk: "OK",
@@ -586,7 +602,9 @@
     metaShowUrl: true,
     localizeImages: true,
     uiLanguage: "auto",
-    showLauncher: true
+    showLauncher: true,
+    // 兼容模式：通过打开的思源页面代为请求，绕开站点 CSP 与脚本管理器的跨域限制
+    bridgeMode: false
   };
 
   function syGmGet(key, fallback) {
@@ -915,6 +933,353 @@
     });
   }
 
+  // ===== 兼容模式：通过同源桥接页转发请求 =====
+  // 有些站点（如 x.com）的 CSP 只允许页面请求白名单域名，页面内 fetch 必然失败；
+  // 此时打开一个思源自己的页面，由它以同源身份发起请求，再用 postMessage 回传结果。
+  const syBridgeState = {
+    win: null,
+    origin: "",
+    seq: 0,
+    ready: null,
+    resolveReady: null,
+    pending: new Map(),
+    idleTimer: 0,
+    watch: 0
+  };
+
+  function syBridgeBase(settings) {
+    const baseUrl = syStripTrailingSlash((settings && settings.siyuanBaseUrl) || "");
+    if (!baseUrl) throw new Error(syT("siyuanAddressError"));
+    let origin = "";
+    try {
+      origin = new URL(baseUrl).origin;
+    } catch (error) {
+      throw new Error(syT("siyuanAddressError"));
+    }
+    return { baseUrl, origin };
+  }
+
+  function syBridgeTeardown(reason) {
+    const pending = syBridgeState.pending;
+    syBridgeState.pending = new Map();
+    pending.forEach((item) => {
+      clearTimeout(item.timer);
+      const error = new Error(reason || syT("bridgeClosed"));
+      error.channel = "bridge";
+      item.reject(error);
+    });
+    window.removeEventListener("message", syBridgeOnMessage);
+    if (syBridgeState.win && !syBridgeState.win.closed) {
+      try {
+        syBridgeState.win.close();
+      } catch (error) {
+        // 忽略关闭失败
+      }
+    }
+    clearTimeout(syBridgeState.idleTimer);
+    clearInterval(syBridgeState.watch);
+    syBridgeState.win = null;
+    syBridgeState.ready = null;
+    syBridgeState.resolveReady = null;
+    syBridgeState.origin = "";
+  }
+
+  function syBridgeOpen(settings) {
+    const { baseUrl, origin } = syBridgeBase(settings);
+    if (syBridgeState.win && !syBridgeState.win.closed && syBridgeState.origin === origin) {
+      return syBridgeState.win;
+    }
+    if (syBridgeState.win) syBridgeTeardown();
+    const win = window.open(
+      `${baseUrl}/?${SY_BRIDGE_PARAM}=1`,
+      "siyuan_collector_bridge",
+      "width=460,height=620"
+    );
+    if (!win) throw new Error(syT("bridgeBlocked"));
+    syBridgeState.win = win;
+    syBridgeState.origin = origin;
+    syBridgeState.ready = new Promise((resolve) => {
+      syBridgeState.resolveReady = resolve;
+    });
+    window.addEventListener("message", syBridgeOnMessage);
+    // 用户手动关掉桥接页时，把挂起的请求尽快失败掉，而不是等超时
+    clearInterval(syBridgeState.watch);
+    syBridgeState.watch = setInterval(() => {
+      if (!syBridgeState.win || syBridgeState.win.closed) {
+        clearInterval(syBridgeState.watch);
+        syBridgeTeardown(syT("bridgeClosed"));
+      }
+    }, 1000);
+    syBridgeTouch();
+    return win;
+  }
+
+  function syBridgeOnMessage(event) {
+    const win = syBridgeState.win;
+    if (!win || event.source !== win) return;
+    const data = event.data;
+    if (!data || data.channel !== SY_BRIDGE_CHANNEL) return;
+    if (data.type === "ready") {
+      if (syBridgeState.resolveReady) {
+        syBridgeState.resolveReady();
+        syBridgeState.resolveReady = null;
+      }
+      return;
+    }
+    if (data.type !== "response") return;
+    const item = syBridgeState.pending.get(data.id);
+    if (!item) return;
+    syBridgeState.pending.delete(data.id);
+    clearTimeout(item.timer);
+    syBridgeTouch();
+    if (data.error) {
+      const error = new Error(String(data.error));
+      error.channel = "bridge";
+      item.reject(error);
+      return;
+    }
+    item.resolve({
+      status: Number(data.status) || 0,
+      responseText: data.text || "",
+      response: data.base64 ? syBase64ToBlob(data.base64, data.contentType) : undefined,
+      channel: "bridge"
+    });
+  }
+
+  function syBridgeWaitReady(timeoutMs) {
+    if (!syBridgeState.ready) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(syT("bridgeTimeout"))), timeoutMs || 20000);
+      syBridgeState.ready.then(
+        () => {
+          clearTimeout(timer);
+          resolve();
+        },
+        () => {
+          clearTimeout(timer);
+          reject(new Error(syT("bridgeTimeout")));
+        }
+      );
+    });
+  }
+
+  function syBridgeTouch() {
+    clearTimeout(syBridgeState.idleTimer);
+    syBridgeState.idleTimer = setTimeout(() => {
+      // 还有请求在飞就不关，避免大图上传时把桥接页提前关掉
+      if (syBridgeState.pending.size) {
+        syBridgeTouch();
+        return;
+      }
+      syBridgeTeardown();
+    }, 60000);
+  }
+
+  function syBridgeCloseSoon(delayMs) {
+    if (!syBridgeState.win) return;
+    clearTimeout(syBridgeState.idleTimer);
+    syBridgeState.idleTimer = setTimeout(() => {
+      if (syBridgeState.pending.size) {
+        syBridgeTouch();
+        return;
+      }
+      syBridgeTeardown();
+    }, delayMs || 1500);
+  }
+
+  function syBlobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || "");
+        const comma = result.indexOf(",");
+        resolve(comma >= 0 ? result.slice(comma + 1) : "");
+      };
+      reader.onerror = () => reject(reader.error || new Error("read failed"));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function syArrayBufferToBase64(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let binary = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function syBase64ToBlob(base64, type) {
+    const binary = atob(String(base64 || ""));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return new Blob([bytes], { type: type || "application/octet-stream" });
+  }
+
+  async function syBridgeSerializeBody(data) {
+    if (data == null) return null;
+    if (typeof data === "string") return { kind: "text", text: data };
+    if (typeof FormData !== "undefined" && data instanceof FormData) {
+      const parts = [];
+      const appendPart = (name, value) => {
+        if (typeof value === "string") {
+          parts.push({ name, text: value });
+        } else {
+          parts.push({ name, filename: (value && value.name) || "blob", type: (value && value.type) || "application/octet-stream", blob: value });
+        }
+      };
+      if (typeof data.forEach === "function") {
+        data.forEach((value, name) => appendPart(name, value));
+      }
+      for (const part of parts) {
+        if (part.blob) {
+          part.data = await syBlobToBase64(part.blob);
+          delete part.blob;
+        }
+      }
+      return { kind: "form", parts };
+    }
+    if (typeof Blob !== "undefined" && data instanceof Blob) {
+      return { kind: "binary", type: data.type || "application/octet-stream", data: await syBlobToBase64(data) };
+    }
+    return { kind: "text", text: String(data) };
+  }
+
+  async function syBridgeRequest(details, settings) {
+    const win = syBridgeOpen(settings);
+    await syBridgeWaitReady(details.timeout || 20000);
+    const body = await syBridgeSerializeBody(details.data);
+    const id = ++syBridgeState.seq;
+    const payload = {
+      channel: SY_BRIDGE_CHANNEL,
+      type: "request",
+      id,
+      url: details.url,
+      method: details.method || "GET",
+      headers: details.headers || {},
+      responseType: details.responseType === "blob" ? "blob" : "text",
+      body
+    };
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        syBridgeState.pending.delete(id);
+        const error = new Error(syT("bridgeTimeout"));
+        error.channel = "bridge";
+        reject(error);
+      }, details.timeout || 60000);
+      syBridgeState.pending.set(id, { resolve, reject, timer });
+      try {
+        win.postMessage(payload, syBridgeState.origin);
+        syBridgeTouch();
+      } catch (error) {
+        clearTimeout(timer);
+        syBridgeState.pending.delete(id);
+        error.channel = "bridge";
+        reject(error);
+      }
+    }).catch((error) => {
+      error.channel = "bridge";
+      throw error;
+    });
+  }
+
+  function syIsLocalBase(settings) {
+    try {
+      const host = new URL(syBridgeBase(settings).baseUrl).hostname.toLowerCase();
+      return host === "127.0.0.1" || host === "localhost" || host === "[::1]" || host === "::1";
+    } catch (error) {
+      return true;
+    }
+  }
+
+  async function syRequestWithFallback(settings, details) {
+    if (settings && settings.bridgeMode) return syBridgeRequest(details, settings);
+    try {
+      return await syGmRequest(details);
+    } catch (error) {
+      // 传输层失败：桌面端多为站点 CSP 限制，手机端多为脚本管理器没有特权通道。
+      // 本机地址不开桥接页（本地服务未启动时开新窗口没有意义）。
+      if (syIsLocalBase(settings)) throw error;
+      return syBridgeRequest(details, settings);
+    }
+  }
+
+  // ===== 桥接页一侧：以思源自身同源身份代为请求 =====
+  function syIsBridgePage() {
+    try {
+      if (!window.opener) return false;
+      return new URLSearchParams(location.search).get(SY_BRIDGE_PARAM) === "1";
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function syStartBridgePage() {
+    let openerOrigin = "";
+    const reply = (payload) => {
+      try {
+        window.opener.postMessage(
+          Object.assign({ channel: SY_BRIDGE_CHANNEL }, payload),
+          openerOrigin || "*"
+        );
+      } catch (error) {
+        // 忽略回传失败
+      }
+    };
+    window.addEventListener("message", (event) => {
+      if (event.source !== window.opener) return;
+      const data = event.data;
+      if (!data || data.channel !== SY_BRIDGE_CHANNEL) return;
+      if (!openerOrigin) openerOrigin = event.origin;
+      if (event.origin !== openerOrigin) return;
+      if (data.type === "ping") {
+        reply({ type: "ready" });
+        return;
+      }
+      if (data.type !== "request") return;
+      syBridgeServeRequest(data).then(
+        (payload) => reply(Object.assign({ type: "response", id: data.id }, payload)),
+        (error) => reply({ type: "response", id: data.id, error: (error && error.message) || String(error) })
+      );
+    });
+    reply({ type: "ready" });
+  }
+
+  async function syBridgeServeRequest(data) {
+    const target = new URL(String(data.url || ""), location.href);
+    if (target.origin !== location.origin) throw new Error("bridge: 只允许访问思源自身地址");
+    const options = {
+      method: data.method || "GET",
+      headers: data.headers || {},
+      credentials: "omit",
+      cache: "no-store"
+    };
+    const body = data.body;
+    if (body && body.kind === "text") {
+      options.body = body.text;
+    } else if (body && body.kind === "binary") {
+      options.body = syBase64ToBlob(body.data, body.type);
+    } else if (body && body.kind === "form") {
+      const form = new FormData();
+      for (const part of body.parts || []) {
+        if (part.text != null) form.append(part.name, part.text);
+        else form.append(part.name, syBase64ToBlob(part.data, part.type), part.filename || "blob");
+      }
+      options.body = form;
+    }
+    const response = await fetch(target.href, options);
+    if (data.responseType === "blob") {
+      const buffer = await response.arrayBuffer();
+      return {
+        status: response.status,
+        base64: syArrayBufferToBase64(buffer),
+        contentType: response.headers.get("content-type") || "application/octet-stream"
+      };
+    }
+    return { status: response.status, text: await response.text() };
+  }
+
   function syStripTrailingSlash(value) {
     return String(value == null ? "" : value).replace(/\/+$/, "");
   }
@@ -957,7 +1322,10 @@
       return { key: "errTls", advice: "diagAdviceUrl", raw };
     }
     if (/CORS|Access-Control|跨域/i.test(raw)) {
-      return { key: "errCors", advice: "diagAdviceUrl", raw };
+      return { key: "errCors", advice: "diagAdviceCsp", raw };
+    }
+    if (/Failed to fetch|NetworkError|Load failed|Network request failed/i.test(raw)) {
+      return { key: "errCspBlocked", advice: "diagAdviceCsp", raw };
     }
     return { key: "siyuanNotRunning", advice: "diagAdviceStart", raw };
   }
@@ -1000,7 +1368,7 @@
 
     let response;
     try {
-      response = await syGmRequest({
+      response = await syRequestWithFallback(settings, {
         method: "POST",
         url,
         headers,
@@ -1153,7 +1521,7 @@
       for (const file of files) {
         formData.append("file[]", file.blob, file.fileName);
       }
-      const response = await syGmRequest({
+      const response = await syRequestWithFallback(settings, {
         method: "POST",
         url: `${baseUrl}/api/asset/upload`,
         headers: { ...authHeaders },
@@ -1171,7 +1539,7 @@
 
     // 退路：自建 multipart 请求体（用 Blob 承载二进制，避免字符串转码损坏图片）
     const { body } = syBuildMultipartBody({ assetsDirPath }, files);
-    const response = await syGmRequest({
+    const response = await syRequestWithFallback(settings, {
       method: "POST",
       url: `${baseUrl}/api/asset/upload`,
       headers: { ...authHeaders, "Content-Type": body.type },
@@ -1376,8 +1744,9 @@
       const downloadUrl = syNormalizeImageDownloadUrl(url, pageUrl);
       const assetPath = uploadedByUrl.get(downloadUrl);
       if (!assetPath) return match;
-      const original = String(url).replace(/["\\\r\n]/g, "");
-      return `![${alt}](${assetPath} "${original}")`;
+      // 不把原图地址写成 Markdown 图片标题：
+      // 思源会在图片下方直接显示标题，造成每张图多出一行 URL。
+      return `![${alt}](${assetPath})`;
     });
 
     return { markdown: replaced, stats };
@@ -1740,6 +2109,8 @@
           </div>
           <label class="check"><input type="checkbox" data-el="settings-localize-images"><span data-i18n="labelLocalizeImages"></span></label>
           <label class="check"><input type="checkbox" data-el="show-launcher"><span data-i18n="labelShowLauncher"></span></label>
+          <label class="check"><input type="checkbox" data-el="bridge-mode"><span data-i18n="labelBridgeMode"></span></label>
+          <div class="hint" data-i18n="hintBridgeMode"></div>
           <label class="field"><span data-i18n="labelLanguage"></span>
             <select data-el="language">
               <option value="auto"></option>
@@ -2046,6 +2417,7 @@
     elements["meta-url"].checked = settings.metaShowUrl !== false;
     elements["settings-localize-images"].checked = Boolean(settings.localizeImages);
     elements["show-launcher"].checked = Boolean(settings.showLauncher);
+    elements["bridge-mode"].checked = Boolean(settings.bridgeMode);
     elements.language.value = settings.uiLanguage;
   }
 
@@ -2220,6 +2592,7 @@
         "localize-images": "localizeImages",
         "settings-localize-images": "localizeImages",
         "show-launcher": "showLauncher",
+        "bridge-mode": "bridgeMode",
         "meta-source": "metaShowSource",
         "meta-author": "metaShowAuthor",
         "meta-date": "metaShowDate",
@@ -2511,6 +2884,7 @@
     } finally {
       syState.saving = false;
       sySetBusy(syPanel.actions.save, false, syT("btnSave"));
+      syBridgeCloseSoon(2000);
     }
   }
 
@@ -2693,6 +3067,11 @@
 
   async function syBootstrap(runners) {
     syVendorRunners = runners;
+    // 桥接页：只负责转发请求，不渲染面板
+    if (syIsBridgePage()) {
+      syStartBridgePage();
+      return;
+    }
     // 清洗清单必须在任何提取之前装好：提取前要按它把噪声元素临时移出文档
     if (typeof runners.installCleanRules === "function") {
       try {
@@ -5820,6 +6199,11 @@ return (() => {
     if (tag === "a") {
       const href = node.href || node.getAttribute("href") || "";
       if (!href) return content;
+      // 图片外链（如 X 文章里的 <a><img></a>）不保留链接：
+      // 思源无法把图片放进链接，会把链接地址单独渲染成一行可见文字，
+      // 造成图片下方多出一条媒体 URL。
+      const onlyImages = Boolean(node.querySelector("img")) && !normalizeText(node.textContent);
+      if (onlyImages) return content;
       return `[${content || href}](${href})`;
     }
     if (tag === "img") {
@@ -6545,13 +6929,25 @@ return (() => {
   }
 
   function pickBestCandidate(candidates) {
-    return candidates
-      .filter((item) => item?.textContent)
-      .sort((a, b) => {
-        const confidenceGap = (b.confidence || 0) - (a.confidence || 0);
-        if (Math.abs(confidenceGap) >= 6) return confidenceGap;
-        return (b.textContent.length || 0) - (a.textContent.length || 0);
-      })[0];
+    const list = candidates.filter((item) => item?.textContent);
+    if (!list.length) return null;
+    const best = [...list].sort((a, b) => {
+      const confidenceGap = (b.confidence || 0) - (a.confidence || 0);
+      if (Math.abs(confidenceGap) >= 6) return confidenceGap;
+      return (b.textContent.length || 0) - (a.textContent.length || 0);
+    })[0];
+    // 站点专属规则命中的正文容器优先于整页 Readability / fallback。
+    // 否则整页候选（含侧栏、回复框、相关推荐）常因“字更多”而胜出，
+    // 把页面杂项一起带进笔记。仅当命中节点过小（不足最长候选的 40%）
+    // 且置信度也不占优时，才退回通用结果，避免误命中评论或卡片。
+    const maxLength = list.reduce((max, item) => Math.max(max, item.textContent.length || 0), 0);
+    const siteBest = list
+      .filter((item) => /^(site|forum):/.test(item.source))
+      .sort((a, b) => (b.confidence || 0) - (a.confidence || 0))[0];
+    if (siteBest && (siteBest.textContent.length >= maxLength * 0.4 || (siteBest.confidence || 0) >= (best.confidence || 0))) {
+      return siteBest;
+    }
+    return best;
   }
 
   // X 登录态是纯 SPA：document.title / og:title 常只剩 "X"、"Home / X" 之类通用词，
@@ -6795,6 +7191,10 @@ return (() => {
     if (tag === "a") {
       const href = node.href || node.getAttribute("href") || "";
       if (!href) return content;
+      // 图片外链（如 X 文章里的 <a><img></a>）不保留链接，
+      // 避免思源把链接地址单独渲染成一行可见文字。
+      const onlyImages = Boolean(node.querySelector("img")) && !normalizeText(node.textContent);
+      if (onlyImages) return content;
       return `[${content || href}](${href})`;
     }
     if (tag === "img") {
@@ -7628,8 +8028,7 @@ return (() => {
     document.addEventListener("keydown", onKeyDown, true);
     document.addEventListener("keyup", onKeyDown, true);
   });
-})();;
-
+})();
   }
 
   syBootstrap({ runExtract: __syRunExtract__, runBlockPicker: __syRunBlockPicker__, installCleanRules: __syInstallCleanRules__ });
