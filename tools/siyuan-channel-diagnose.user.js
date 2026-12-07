@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源通道体检（临时）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      1.4.0
+// @version      1.5.0
 // @description  分级测试脚本后台通道与思源接口，测完可删
 // @match        *://*/*
 // @grant        GM_xmlhttpRequest
@@ -15,7 +15,7 @@
   if (window.__syDiagMounted) return;
   window.__syDiagMounted = true;
 
-  var DIAG_VERSION = "1.4.0";
+  var DIAG_VERSION = "1.5.0";
   var DEFAULT_BASE = "https://www.leich.top";
   var SIYUAN_IP = "47.98.136.130";
   var BROWSER_UA =
@@ -302,12 +302,6 @@
         }
       },
       {
-        label: "后台→QQ（国内基线）",
-        fn: function () {
-          return callGM({ label: "后台→QQ（国内基线）", method: "GET", url: "https://www.qq.com/" });
-        }
-      },
-      {
         label: "后台→同 CA 对照站（51.ruyo.net）",
         fn: function () {
           return callGM({
@@ -318,12 +312,22 @@
         }
       },
       {
-        label: "后台→TrustAsia 官网",
+        label: "后台→howsmyssl（TLS 版本）",
         fn: function () {
           return callGM({
-            label: "后台→TrustAsia 官网",
+            label: "后台→howsmyssl（TLS 版本）",
             method: "GET",
-            url: "https://www.trustasia.com/"
+            url: "https://www.howsmyssl.com/a/check"
+          });
+        }
+      },
+      {
+        label: "后台→httpbin（请求头/UA）",
+        fn: function () {
+          return callGM({
+            label: "后台→httpbin（请求头/UA）",
+            method: "GET",
+            url: "https://httpbin.org/headers"
           });
         }
       },
