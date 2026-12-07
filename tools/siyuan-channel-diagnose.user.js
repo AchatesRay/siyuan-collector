@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源通道体检（临时）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      1.1.0
+// @version      1.2.0
 // @description  分级测试脚本后台通道与思源接口，测完可删
 // @match        *://*/*
 // @grant        GM_xmlhttpRequest
