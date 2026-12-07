@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源通道体检（临时）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      1.0.0
+// @version      1.1.0
 // @description  分级测试脚本后台通道与思源接口，测完可删
 // @match        *://*/*
 // @grant        GM_xmlhttpRequest
@@ -15,7 +15,12 @@
   if (window.__syDiagMounted) return;
   window.__syDiagMounted = true;
 
+  var DIAG_VERSION = "1.1.0";
   var DEFAULT_BASE = "https://www.leich.top";
+  var SIYUAN_IP = "47.98.136.130";
+  var BROWSER_UA =
+    "Mozilla/5.0 (Linux; Android 16; MEP-AN00 Build/HONORMEP-AN00) AppleWebKit/537.36 " +
+    "(KHTML, like Gecko) Chrome/138.0.7204.179 Mobile Safari/537.36";
 
   function hasLegacyGM() {
     return typeof GM_xmlhttpRequest === "function";
@@ -70,6 +75,7 @@
           done({
             ok: status >= 200 && status < 300,
             status: status,
+            statusText: response && response.statusText,
             body: String((response && (response.responseText || response.response)) || ""),
             detail: status === 0 ? "onload 但 status=0：" + describe(response) : ""
           });
@@ -145,7 +151,7 @@
     var lines = [
       (result.ok ? "✅ 成功" : "❌ 失败") + " · " + result.label + " · 通道 " + result.channel + " · " + result.ms + "ms"
     ];
-    if (result.status) lines.push("HTTP " + result.status);
+    if (result.status) lines.push("HTTP " + result.status + (result.statusText ? " " + result.statusText : ""));
     if (result.detail) lines.push("原始错误：" + result.detail);
     if (result.body) lines.push("响应：" + String(result.body).replace(/\s+/g, " ").slice(0, 200));
     return lines.join("\n");
@@ -189,7 +195,7 @@
       "display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid #ddd;align-items:center;";
 
     var title = document.createElement("span");
-    title.textContent = "思源通道体检";
+    title.textContent = "思源通道体检 v" + DIAG_VERSION;
     title.style.cssText = "flex:1;font:600 14px/1.4 sans-serif;color:#111;";
 
     function makeButton(text, background) {
@@ -279,6 +285,7 @@
     }
 
     emit("【环境】");
+    emit("体检脚本版本：" + DIAG_VERSION);
     emit("页面地址：" + location.href);
     emit("脚本管理器：" + handler);
     emit("GM_xmlhttpRequest：" + (hasLegacyGM() ? "有" : "无"));
@@ -288,26 +295,59 @@
 
     var tests = [
       {
-        label: "后台→百度（对照）",
+        label: "后台→百度（HTTPS 基线）",
         fn: function () {
-          return callGM({ label: "后台→百度（对照）", method: "GET", url: "https://www.baidu.com/" });
+          return callGM({ label: "后台→百度（HTTPS 基线）", method: "GET", url: "https://www.baidu.com/" });
         }
       },
       {
-        label: "后台→思源 version（GET）",
+        label: "后台→QQ（HTTPS 基线）",
         fn: function () {
-          return callGM({ label: "后台→思源 version（GET）", method: "GET", url: root + "/api/system/version" });
+          return callGM({ label: "后台→QQ（HTTPS 基线）", method: "GET", url: "https://www.qq.com/" });
         }
       },
       {
-        label: "后台→思源 version（POST JSON）",
+        label: "后台→思源 HTTP（80 端口）",
         fn: function () {
           return callGM({
-            label: "后台→思源 version（POST JSON）",
-            method: "POST",
+            label: "后台→思源 HTTP（80 端口）",
+            method: "GET",
+            url: root.replace(/^https:/, "http:") + "/api/system/version"
+          });
+        }
+      },
+      {
+        label: "后台→思源 HTTPS 根路径",
+        fn: function () {
+          return callGM({ label: "后台→思源 HTTPS 根路径", method: "GET", url: root + "/" });
+        }
+      },
+      {
+        label: "后台→思源 HTTPS + 浏览器 UA",
+        fn: function () {
+          return callGM({
+            label: "后台→思源 HTTPS + 浏览器 UA",
+            method: "GET",
             url: root + "/api/system/version",
-            headers: { "Content-Type": "application/json" },
-            data: "{}"
+            headers: {
+              "User-Agent": BROWSER_UA,
+              "Accept": "application/json, text/plain, */*",
+              "Accept-Language": "zh-CN,zh;q=0.9"
+            }
+          });
+        }
+      },
+      {
+        label: "后台→思源 IP 直连（Host 头）",
+        fn: function () {
+          return callGM({
+            label: "后台→思源 IP 直连（Host 头）",
+            method: "GET",
+            url: "https://" + SIYUAN_IP + "/api/system/version",
+            headers: {
+              "Host": root.replace(/^https?:\/\//, "").split("/")[0],
+              "User-Agent": BROWSER_UA
+            }
           });
         }
       }
