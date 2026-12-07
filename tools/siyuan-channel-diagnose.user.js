@@ -15,7 +15,7 @@
   if (window.__syDiagMounted) return;
   window.__syDiagMounted = true;
 
-  var DIAG_VERSION = "1.1.0";
+  var DIAG_VERSION = "1.2.0";
   var DEFAULT_BASE = "https://www.leich.top";
   var SIYUAN_IP = "47.98.136.130";
   var BROWSER_UA =
@@ -286,6 +286,7 @@
 
     emit("【环境】");
     emit("体检脚本版本：" + DIAG_VERSION);
+    emit("提示：在思源页面本身上运行，网页出口 IP 这一项才最准。");
     emit("页面地址：" + location.href);
     emit("脚本管理器：" + handler);
     emit("GM_xmlhttpRequest：" + (hasLegacyGM() ? "有" : "无"));
@@ -301,9 +302,27 @@
         }
       },
       {
-        label: "后台→QQ（HTTPS 基线）",
+        label: "后台→阿里云（国内基线）",
         fn: function () {
-          return callGM({ label: "后台→QQ（HTTPS 基线）", method: "GET", url: "https://www.qq.com/" });
+          return callGM({ label: "后台→阿里云（国内基线）", method: "GET", url: "https://www.aliyun.com/" });
+        }
+      },
+      {
+        label: "后台出口 IP（ipify）",
+        fn: function () {
+          return callGM({ label: "后台出口 IP（ipify）", method: "GET", url: "https://api.ipify.org?format=json" });
+        }
+      },
+      {
+        label: "网页出口 IP（ipify）",
+        fn: function () {
+          return callFetch("https://api.ipify.org?format=json", { method: "GET" }, "网页出口 IP（ipify）");
+        }
+      },
+      {
+        label: "后台→思源 HTTPS",
+        fn: function () {
+          return callGM({ label: "后台→思源 HTTPS", method: "GET", url: root + "/api/system/version" });
         }
       },
       {
@@ -317,37 +336,12 @@
         }
       },
       {
-        label: "后台→思源 HTTPS 根路径",
-        fn: function () {
-          return callGM({ label: "后台→思源 HTTPS 根路径", method: "GET", url: root + "/" });
-        }
-      },
-      {
-        label: "后台→思源 HTTPS + 浏览器 UA",
+        label: "后台→思源 IP 直连",
         fn: function () {
           return callGM({
-            label: "后台→思源 HTTPS + 浏览器 UA",
+            label: "后台→思源 IP 直连",
             method: "GET",
-            url: root + "/api/system/version",
-            headers: {
-              "User-Agent": BROWSER_UA,
-              "Accept": "application/json, text/plain, */*",
-              "Accept-Language": "zh-CN,zh;q=0.9"
-            }
-          });
-        }
-      },
-      {
-        label: "后台→思源 IP 直连（Host 头）",
-        fn: function () {
-          return callGM({
-            label: "后台→思源 IP 直连（Host 头）",
-            method: "GET",
-            url: "https://" + SIYUAN_IP + "/api/system/version",
-            headers: {
-              "Host": root.replace(/^https?:\/\//, "").split("/")[0],
-              "User-Agent": BROWSER_UA
-            }
+            url: "https://" + SIYUAN_IP + "/api/system/version"
           });
         }
       }
