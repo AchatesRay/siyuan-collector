@@ -1,0 +1,37 @@
+name: release-userscript
+
+# 打 v* tag 即发版：自检通过后把油猴脚本挂到 Release。
+# 油猴的 @updateURL 固定指向 releases/latest/download/siyuan-collector.user.js，
+# 所以这个工作流一旦成功，已安装 0.9.8+ 的用户就会在下次检查更新时升上去。
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 发版前自检（BOM / 元数据 / 版本一致 / 更新地址 / 语法）
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node tools/check-userscript.js --tag "$TAG"
+
+      - name: 发布到 GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          files: tampermonkey/siyuan-collector.user.js
+          fail_on_unmatched_files: true
+          generate_release_notes: true

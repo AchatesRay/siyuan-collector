@@ -2,7 +2,9 @@
 // @name         思源收藏（油猴版）
 // @name:en      SiYuan Collector (Userscript)
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.2
+// @version      0.9.8
+// @updateURL    https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
+// @downloadURL  https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @description  抓取网页正文与图片，一键存入本机思源笔记
 // @description:en  Clip web page content and images into your local SiYuan notebook
 // @author       AchatesRay
@@ -24,12 +26,12 @@
  * content/content-extract.js、content/block-picker.js
  * ========================================================================== */
 (function () {
-  const SY_BUILD_STAMP = "2026-10-09T02:48:28.591Z";
+  const SY_BUILD_STAMP = "2026-12-07T00:00:00.000Z";
 
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.2";
+  const SY_VERSION = "0.9.8";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
@@ -264,6 +266,39 @@
       siyuanAddressError: "思源地址不正确，请检查「设置」里的地址",
       siyuanNotebookError: "笔记本相关操作失败，请在思源中确认笔记本状态",
       requestFailed: "请求失败",
+      diagTitle: "诊断信息",
+      diagRequest: "请求地址",
+      diagResult: "请求结果",
+      diagChannel: "通道",
+      diagElapsed: "耗时",
+      diagRaw: "底层错误",
+      diagServerSays: "服务端返回",
+      diagHint: "怎么办",
+      diagNoResponse: "没有收到响应",
+      diagEmptyBody: "（响应为空）",
+      diagAdviceToken: "请到思源「设置 → 关于」复制最新 API Token，粘贴到本页「访问令牌」后再试。",
+      diagAdviceUrl: "请检查思源地址：只写到端口即可，例如 http://127.0.0.1:6806，不要带 /api 等路径。",
+      diagAdviceStart: "请先启动思源客户端并确认端口（默认 6806），再点「连接并读取笔记本」。",
+      probeStep1: "① 地址与网络",
+      probeStep2: "② 访问令牌",
+      probeOk: "正常",
+      probeVersion: "思源版本 $1",
+      probeSummary: "连接正常 · 思源 $1 · 共 $2 个笔记本",
+      copyLogs: "复制诊断信息",
+      copyLogsOk: "诊断信息已复制",
+      copyLogsFail: "复制失败，请手动选择记录文字",
+      urlMissingScheme: "地址缺少 http://，已自动补全为 $1",
+      urlHasPath: "地址多了一段路径（$1）；思源地址只需要到端口，已自动去掉",
+      urlLocalHttps: "本机思源不支持 https，已按 http 尝试；请把地址改成 http://127.0.0.1:6806",
+      urlInvalid: "地址格式无法识别，请按 http://主机:端口 填写",
+      errDns: "域名解析失败：地址里的域名写错了",
+      errRefused: "连接被拒绝：思源可能没启动，或端口不对（默认 6806）",
+      errTimeout: "请求超时：地址不通，或被防火墙/代理拦截",
+      errTls: "HTTPS 证书校验失败：本机思源请用 http://",
+      errCors: "跨域请求被拦截：请在脚本管理器里允许访问该地址",
+      errNotSiyuan: "返回的不是思源接口（HTTP $1：$2）",
+      errHttp: "HTTP $1：$2",
+      errApi: "思源返回错误（code $1）：$2",
       settingsSaved: "设置已保存",
       connectOk: "已连接，共 $1 个笔记本",
       connectFail: "连接失败：$1",
@@ -377,6 +412,39 @@
       siyuanAddressError: "SiYuan address looks wrong; check it in Settings",
       siyuanNotebookError: "Notebook operation failed; check the notebook state in SiYuan",
       requestFailed: "Request failed",
+      diagTitle: "Diagnostics",
+      diagRequest: "Request URL",
+      diagResult: "Result",
+      diagChannel: "Channel",
+      diagElapsed: "Elapsed",
+      diagRaw: "Underlying error",
+      diagServerSays: "Server response",
+      diagHint: "What to do",
+      diagNoResponse: "no response received",
+      diagEmptyBody: "(empty response)",
+      diagAdviceToken: "Open SiYuan Settings > About, copy the API Token again and paste it into the Token field.",
+      diagAdviceUrl: "Check the SiYuan address: it should end at the port, e.g. http://127.0.0.1:6806, with no /api path.",
+      diagAdviceStart: "Start the SiYuan app and confirm the port (default 6806), then click Connect.",
+      probeStep1: "1) Address & network",
+      probeStep2: "2) Access token",
+      probeOk: "OK",
+      probeVersion: "SiYuan $1",
+      probeSummary: "Connected · SiYuan $1 · $2 notebook(s)",
+      copyLogs: "Copy diagnostics",
+      copyLogsOk: "Diagnostics copied",
+      copyLogsFail: "Copy failed; select the log text manually",
+      urlMissingScheme: "The address had no http://; completed it as $1",
+      urlHasPath: "The address contained a path ($1); it was removed — use scheme://host:port only",
+      urlLocalHttps: "Local SiYuan does not support https; trying http — please set http://127.0.0.1:6806",
+      urlInvalid: "Unrecognized address; use http://host:port",
+      errDns: "DNS lookup failed: the hostname in the address is wrong",
+      errRefused: "Connection refused: SiYuan is probably not running, or the port is wrong (default 6806)",
+      errTimeout: "Request timed out: address unreachable, or blocked by a firewall/proxy",
+      errTls: "HTTPS certificate check failed: use http:// for local SiYuan",
+      errCors: "Cross-origin request blocked: allow this address in the userscript manager",
+      errNotSiyuan: "The response is not SiYuan (HTTP $1: $2)",
+      errHttp: "HTTP $1: $2",
+      errApi: "SiYuan returned an error (code $1): $2",
       settingsSaved: "Settings saved",
       connectOk: "Connected · $1 notebook(s)",
       connectFail: "Connection failed: $1",
@@ -691,14 +759,61 @@
   }
 
   /* ===== src/40-siyuan.js ===== */
-  // ===== 网络层：油猴后台代发请求（绕开跨域 / 混合内容 / 本地网络限制） =====
+  // ===== 存储层：脚本设置 / 规则 / 记录（油猴存储） =====
+  function syMaskToken(token) {
+    const value = String(token == null ? "" : token).trim();
+    if (!value) return "";
+    if (value.length <= 8) return "****";
+    return `${value.slice(0, 4)}…${value.slice(-4)}`;
+  }
+
+  function syTruncateText(value, maxLength) {
+    const text = String(value == null ? "" : value).replace(/\s+/g, " ").trim();
+    return text.length > maxLength ? `${text.slice(0, maxLength)}…` : text;
+  }
+
+  // 地址自检：补协议、去掉多余路径、识别常见的本机 https 误填
+  function syNormalizeBaseUrlInput(raw) {
+    const issues = [];
+    let value = String(raw == null ? "" : raw)
+      .replace(/[\u200B-\u200D\uFEFF]/g, "")
+      .trim();
+    if (!value) return { url: "", issues };
+    value = value.replace(/：/g, ":").replace(/／/g, "/");
+    if (!/^https?:\/\//i.test(value)) {
+      value = `http://${value}`;
+      issues.push({ key: "urlMissingScheme", args: [value] });
+    }
+    let parsed = null;
+    try {
+      parsed = new URL(value);
+    } catch (error) {
+      issues.push({ key: "urlInvalid", args: [] });
+      return { url: value, issues, invalid: true };
+    }
+    if (parsed.pathname && parsed.pathname !== "/") {
+      issues.push({ key: "urlHasPath", args: [parsed.pathname] });
+    }
+    const host = parsed.hostname.toLowerCase();
+    if (parsed.protocol === "https:" && (host === "127.0.0.1" || host === "localhost" || host === "[::1]")) {
+      issues.push({ key: "urlLocalHttps", args: [] });
+    }
+    return { url: parsed.origin, issues };
+  }
+
+  function syDescribeUrlIssues(issues) {
+    return (issues || []).map((issue) => syT(issue.key, issue.args)).join("\n");
+  }
+
   function syFetchRequest(details) {
     // 页面内 fetch 兜底通道：走浏览器自身网络栈，凭 CORS 与服务端通信
     return new Promise((resolve, reject) => {
       const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
       const timer = setTimeout(() => {
         if (controller) controller.abort();
-        reject(new Error("请求超时"));
+        const error = new Error("请求超时");
+        error.channel = "page";
+        reject(error);
       }, details.timeout || 60000);
       const options = {
         method: details.method || "GET",
@@ -710,13 +825,16 @@
       fetch(details.url, options).then(async (response) => {
         clearTimeout(timer);
         if (details.responseType === "blob") {
-          resolve({ status: response.status, response: await response.blob() });
+          resolve({ status: response.status, response: await response.blob(), channel: "page" });
           return;
         }
-        resolve({ status: response.status, responseText: await response.text() });
+        resolve({ status: response.status, responseText: await response.text(), channel: "page" });
       }, (error) => {
         clearTimeout(timer);
-        reject(new Error(`页面内请求失败：${(error && error.message) || error}`));
+        const wrapped = new Error(`页面内请求失败：${(error && error.message) || error}`);
+        wrapped.channel = "page";
+        wrapped.cause = error;
+        reject(wrapped);
       });
     });
   }
@@ -736,15 +854,37 @@
         timeout: details.timeout || 60000,
         onload: (response) => {
           if (response && response.status === 0) {
-            reject(new Error("网络请求失败"));
+            const error = new Error("网络请求失败（没有收到有效响应）");
+            error.channel = "gm";
+            error.gmError = response;
+            reject(error);
             return;
           }
-          resolve(response);
+          resolve({
+            status: response ? response.status : 0,
+            responseText: response ? response.responseText : "",
+            response: response ? response.response : undefined,
+            channel: "gm"
+          });
         },
-        onerror: (response) =>
-          reject(new Error(`网络请求失败${response && response.status ? `（HTTP ${response.status}）` : ""}`)),
-        ontimeout: () => reject(new Error("请求超时")),
-        onabort: () => reject(new Error("请求已取消"))
+        onerror: (response) => {
+          const error = new Error(
+            `网络请求失败${response && response.status ? `（HTTP ${response.status}）` : ""}`
+          );
+          error.channel = "gm";
+          error.gmError = response;
+          reject(error);
+        },
+        ontimeout: () => {
+          const error = new Error("请求超时");
+          error.channel = "gm";
+          reject(error);
+        },
+        onabort: () => {
+          const error = new Error("请求已取消");
+          error.channel = "gm";
+          reject(error);
+        }
       };
       if (details.data !== undefined) request.data = details.data;
       if (details.responseType) request.responseType = details.responseType;
@@ -760,11 +900,16 @@
           return;
         }
       } catch (error) {
+        error.channel = error.channel || "gm";
         reject(error);
       }
     }).catch((error) => {
       console.warn(`[${SY_APP_NAME}] GM 通道请求失败，改用页面内 fetch 重试：`, error && error.message);
-      return syFetchRequest(details);
+      return syFetchRequest(details).catch((pageError) => {
+        pageError.gmError = error;
+        pageError.channel = "page";
+        throw pageError;
+      });
     });
   }
 
@@ -772,30 +917,66 @@
     return String(value == null ? "" : value).replace(/\/+$/, "");
   }
 
-  function syHumanizeTransportError(error) {
-    const raw = String((error && error.message) || error || "");
-    if (/failed to fetch|networkerror|econnrefused|load failed|net::err|网络请求失败|请求超时/i.test(raw)) {
-      return syT("siyuanNotRunning");
+  function syMakeDiagError(messageKey, substitutions, diag) {
+    const error = new Error(syT(messageKey, substitutions));
+    error.diag = diag || null;
+    return error;
+  }
+
+  // 把各浏览器的网络错误文本归到可执行的几类
+  function syClassifyTransportError(error) {
+    const parts = [];
+    const seen = new Set();
+    const push = (value) => {
+      const text = String(value == null ? "" : value);
+      if (text && !seen.has(text)) {
+        seen.add(text);
+        parts.push(text);
+      }
+    };
+    let cursor = error;
+    for (let depth = 0; cursor && depth < 4; depth += 1) {
+      push(cursor.message);
+      if (cursor.cause) push(cursor.cause.message || cursor.cause.code);
+      if (cursor.gmError && cursor.gmError !== cursor) push(cursor.gmError.message);
+      cursor = cursor.cause || cursor.gmError;
     }
-    return raw || syT("requestFailed");
+    const raw = parts.join(" | ");
+    if (/ENOTFOUND|EAI_AGAIN|ERR_NAME_NOT_RESOLVED|NAME_NOT_RESOLVED|DNS/i.test(raw)) {
+      return { key: "errDns", advice: "diagAdviceUrl", raw };
+    }
+    if (/ECONNREFUSED|ERR_CONNECTION_REFUSED|连接被拒绝|远程计算机拒绝/i.test(raw)) {
+      return { key: "errRefused", advice: "diagAdviceStart", raw };
+    }
+    if (/ETIMEDOUT|ERR_TIMED_OUT|ERR_CONNECTION_TIMED_OUT|timeout|超时/i.test(raw)) {
+      return { key: "errTimeout", advice: "diagAdviceUrl", raw };
+    }
+    if (/ERR_CERT|CERT_|SSL|TLS|证书/i.test(raw)) {
+      return { key: "errTls", advice: "diagAdviceUrl", raw };
+    }
+    if (/CORS|Access-Control|跨域/i.test(raw)) {
+      return { key: "errCors", advice: "diagAdviceUrl", raw };
+    }
+    return { key: "siyuanNotRunning", advice: "diagAdviceStart", raw };
   }
 
-  function syHumanizeHttpError(status, payload) {
-    const raw = `HTTP ${status}`;
-    const message = String((payload && payload.msg) || "");
-    if (status === 401 || status === 403) return syT("siyuanTokenError");
-    if (status === 404) return syT("siyuanAddressError");
-    if (/token|授权|unauthorized/i.test(message)) return syT("siyuanTokenError");
-    if (/notebook|笔记本/i.test(message)) return syT("siyuanNotebookError");
-    return raw;
-  }
-
-  function syHumanizeApiError(payload) {
-    const message = String((payload && payload.msg) || syT("requestFailed"));
-    if (!payload || typeof payload.code === "undefined") return syT("siyuanAddressError");
-    if (/token|授权/i.test(message)) return syT("siyuanTokenError");
-    if (/notebook|笔记本/i.test(message)) return syT("siyuanNotebookError");
-    return message;
+  // 统一把一次失败整理成「请求地址 / 结果 / 通道 / 耗时 / 服务端原话 / 怎么办」
+  function syFormatDiagnostic(error, title) {
+    const diag = error && error.diag;
+    if (!diag) return "";
+    const lines = [`【${title || syT("diagTitle")}】`];
+    lines.push(`${syT("diagRequest")}: POST ${diag.url || "-"}`);
+    lines.push(
+      `${syT("diagResult")}: ${[
+        diag.status ? `HTTP ${diag.status}` : syT("diagNoResponse"),
+        `${syT("diagChannel")}: ${diag.channel || "-"}`,
+        `${syT("diagElapsed")}: ${diag.elapsedMs == null ? "-" : `${diag.elapsedMs}ms`}`
+      ].join(" · ")}`
+    );
+    if (diag.raw) lines.push(`${syT("diagRaw")}: ${diag.raw}`);
+    if (diag.body) lines.push(`${syT("diagServerSays")}: ${diag.body}`);
+    if (diag.advice && diag.advice.length) lines.push(`${syT("diagHint")}: ${diag.advice.join(" ")}`);
+    return lines.join("\n");
   }
 
   function syParseJson(text) {
@@ -806,31 +987,120 @@
     }
   }
 
-  async function sySiyuanRequest(settings, path, body) {
+  async function sySiyuanRequest(settings, path, body, options = {}) {
     const baseUrl = syStripTrailingSlash(settings.siyuanBaseUrl);
     if (!baseUrl) throw new Error(syT("siyuanAddressError"));
     const headers = { "Content-Type": "application/json" };
-    if (settings.siyuanToken) headers.Authorization = `Token ${settings.siyuanToken}`;
+    const withAuth = !options.noAuth;
+    if (withAuth && settings.siyuanToken) headers.Authorization = `Token ${settings.siyuanToken}`;
+    const url = `${baseUrl}${path}`;
+    const startedAt = Date.now();
 
     let response;
     try {
       response = await syGmRequest({
         method: "POST",
-        url: `${baseUrl}${path}`,
+        url,
         headers,
-        data: JSON.stringify(body || {})
+        data: JSON.stringify(body || {}),
+        timeout: options.timeout || 60000
       });
     } catch (error) {
-      throw new Error(syHumanizeTransportError(error));
+      const classified = syClassifyTransportError(error);
+      throw syMakeDiagError(classified.key, [], {
+        url,
+        status: 0,
+        channel: (error && error.channel) || "-",
+        elapsedMs: Date.now() - startedAt,
+        raw: syTruncateText(classified.raw, 300),
+        body: "",
+        advice: [syT(classified.advice)]
+      });
     }
 
-    const payload = syParseJson(response.responseText || "");
-    if (response.status < 200 || response.status >= 300) {
-      throw new Error(syHumanizeHttpError(response.status, payload));
+    const elapsedMs = Date.now() - startedAt;
+    const channel = response.channel || "-";
+    const text = String(response.responseText || "");
+    const payload = syParseJson(text);
+    const diagBase = {
+      url,
+      status: response.status,
+      channel,
+      elapsedMs,
+      raw: "",
+      body: syTruncateText(text, 300),
+      advice: []
+    };
+
+    if (response.status === 401 || response.status === 403) {
+      throw syMakeDiagError("siyuanTokenError", [], {
+        ...diagBase,
+        advice: [syT("diagAdviceToken")]
+      });
     }
-    if (!payload) throw new Error(syT("siyuanAddressError"));
-    if (payload.code !== 0) throw new Error(syHumanizeApiError(payload));
+    if (response.status === 404) {
+      throw syMakeDiagError("siyuanAddressError", [], {
+        ...diagBase,
+        advice: [syT("diagAdviceUrl")]
+      });
+    }
+    if (response.status < 200 || response.status >= 300) {
+      throw syMakeDiagError("errHttp", [response.status, syTruncateText(text, 120) || syT("diagEmptyBody")], {
+        ...diagBase,
+        advice: [syT("diagAdviceUrl")]
+      });
+    }
+    if (!payload) {
+      throw syMakeDiagError(
+        "errNotSiyuan",
+        [response.status, syTruncateText(text, 80) || syT("diagEmptyBody")],
+        { ...diagBase, advice: [syT("diagAdviceUrl")] }
+      );
+    }
+    if (payload.code !== 0) {
+      const serverMessage = String(payload.msg || "");
+      if (/auth|token|授权|令牌/i.test(serverMessage)) {
+        throw syMakeDiagError("siyuanTokenError", [], {
+          ...diagBase,
+          advice: [syT("diagAdviceToken")]
+        });
+      }
+      if (/notebook|笔记本/i.test(serverMessage)) {
+        throw syMakeDiagError("siyuanNotebookError", [], diagBase);
+      }
+      throw syMakeDiagError("errApi", [payload.code, syTruncateText(serverMessage, 160)], diagBase);
+    }
     return payload;
+  }
+
+  // 两步体检：① 不带令牌查版本（判断地址通不通、是不是思源） ② 带令牌读笔记本（判断令牌对不对）
+  async function syProbeSiyuan(settings) {
+    const report = { ok: false, version: "", notebookCount: 0, notebooks: [], lines: [] };
+    try {
+      const payload = await sySiyuanRequest(settings, "/api/system/version", {}, { noAuth: true, timeout: 8000 });
+      report.version = String((payload && payload.data) || "");
+      report.lines.push(
+        `${syT("probeStep1")}: ${syT("probeOk")}${report.version ? ` · ${syT("probeVersion", [report.version])}` : ""}`
+      );
+    } catch (error) {
+      report.lines.push(`${syT("probeStep1")}: ${String((error && error.message) || error)}`);
+      const diag = syFormatDiagnostic(error, syT("probeStep1"));
+      if (diag) report.lines.push(diag);
+      return report;
+    }
+    try {
+      const payload = await sySiyuanRequest(settings, "/api/notebook/lsNotebooks", {});
+      const notebooks = ((payload.data && payload.data.notebooks) || []).filter((item) => !item.closed);
+      report.notebooks = notebooks;
+      report.notebookCount = notebooks.length;
+      report.ok = true;
+      report.lines.push(`${syT("probeStep2")}: ${syT("probeOk")}`);
+    } catch (error) {
+      report.lines.push(`${syT("probeStep2")}: ${String((error && error.message) || error)}`);
+      const diag = syFormatDiagnostic(error, syT("probeStep2"));
+      if (diag) report.lines.push(diag);
+    }
+    return report;
   }
 
   async function syListNotebooks(settings) {
@@ -1340,7 +1610,7 @@
   button.btn.primary { background: #DA3939; border-color: #DA3939; color: #fff; font-weight: 600; }
   button.btn.primary:hover { background: #C22F2F; color: #fff; }
   button.btn:disabled { opacity: .55; cursor: not-allowed; }
-  .hint { font-size: 11.5px; color: #85898F; line-height: 1.5; }
+  .hint { font-size: 11.5px; color: #85898F; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
   .hint.err { color: #B02A2A; }
   .section-title { font-size: 12px; font-weight: 600; color: #3B3E43; padding-top: 2px; }
   .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font-size: 11.5px; color: #6B6F76; }
@@ -1365,6 +1635,10 @@
   .rule-card code { font-size: 11px; color: #6B6F76; word-break: break-all; }
   .log-item { display: flex; gap: 6px; font-size: 11.5px; color: #6B6F76; border-bottom: 1px dashed #E7E3E2; padding: 4px 0; }
   .log-item .time { flex: none; color: #9A9EA4; }
+  .log-item span:last-child {
+    white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .result .detail { white-space: pre-wrap; }
   .log-item.err { color: #8A2A2A; }
   .launcher { position: fixed; right: 18px; bottom: 18px; width: 42px; height: 42px; border-radius: 50%;
     background: #DA3939; color: #fff; display: grid; place-items: center; cursor: pointer;
@@ -1477,7 +1751,10 @@
 
         <div class="pane" data-pane="logs">
           <div data-el="logs" style="display:flex;flex-direction:column;"></div>
-          <button type="button" class="btn" data-act="clear-logs"></button>
+          <div class="row">
+            <button type="button" class="btn grow" data-act="copy-logs"></button>
+            <button type="button" class="btn grow" data-act="clear-logs"></button>
+          </div>
         </div>
       </div>
     </div>
@@ -1498,7 +1775,8 @@
     extractInfo: "",
     allRules: [],
     launcherPos: null,
-    result: null
+    result: null,
+    urlIssues: []
   };
 
   let syPanel = null;
@@ -1672,6 +1950,7 @@
     actions["export-rules"].textContent = syT("btnRulesExport");
     actions["import-rules"].textContent = syT("btnRulesImport");
     actions["clear-rules"].textContent = syT("btnRulesClear");
+    actions["copy-logs"].textContent = syT("copyLogs");
     actions["clear-logs"].textContent = syT("activityClear");
     actions["save-settings"].textContent = syT("btnSaveSettings");
     actions.minimize.title = syT("btnMinimize");
@@ -1975,6 +2254,7 @@
       "export-rules": () => syHandleExportRules(),
       "import-rules": () => syHandleImportRules(),
       "clear-rules": () => syHandleClearRules(),
+      "copy-logs": () => syHandleCopyLogs(),
       "clear-logs": () => syHandleClearLogs()
     };
     const handler = handlers[action];
@@ -1995,7 +2275,11 @@
   function syReadSettingsForm() {
     if (!syPanel) return;
     const els = syPanel.elements;
-    syState.settings.siyuanBaseUrl = els["siyuan-url"].value.trim() || SY_DEFAULT_SETTINGS.siyuanBaseUrl;
+    const rawUrl = els["siyuan-url"].value.trim();
+    const normalized = syNormalizeBaseUrlInput(rawUrl);
+    syState.urlIssues = normalized.issues;
+    if (normalized.url && normalized.url !== rawUrl) els["siyuan-url"].value = normalized.url;
+    syState.settings.siyuanBaseUrl = normalized.url || SY_DEFAULT_SETTINGS.siyuanBaseUrl;
     syState.settings.siyuanToken = els["siyuan-token"].value.trim();
     syState.settings.savePath = syNormalizeSaveFolder(els["settings-save-path"].value);
     syState.settings.titleTemplate = els["settings-title-template"].value.trim() || SY_DEFAULT_SETTINGS.titleTemplate;
@@ -2217,9 +2501,10 @@
       syShowToast(syT("saveOk"));
     } catch (error) {
       const message = String((error && error.message) || error);
-      syState.result = { ok: false, summary: syT("saveFail", message), details: [] };
+      const diagnostic = syFormatDiagnostic(error, syT("diagTitle"));
+      syState.result = { ok: false, summary: syT("saveFail", message), details: diagnostic ? [diagnostic] : [] };
       syRenderResult();
-      await syLog(syT("saveFail", message), "error");
+      await syLog([syT("saveFail", message), diagnostic].filter(Boolean).join("\n"), "error");
       syShowToast(syT("saveFail", message), true);
     } finally {
       syState.saving = false;
@@ -2232,23 +2517,27 @@
     syReadSettingsForm();
     const button = syPanel.actions.connect;
     const resultNode = syPanel.elements["connect-result"];
+    const issueText = syDescribeUrlIssues(syState.urlIssues);
     sySetBusy(button, true, "…");
     resultNode.classList.remove("err");
-    resultNode.textContent = syT("saving");
+    resultNode.textContent = [issueText, syT("saving")].filter(Boolean).join("\n");
     try {
-      syState.notebooks = await syListNotebooks(syState.settings);
-      if (!syState.settings.notebookId || !syState.notebooks.some((item) => item.id === syState.settings.notebookId)) {
-        syState.settings.notebookId = syState.notebooks.length ? syState.notebooks[0].id : "";
+      const report = await syProbeSiyuan(syState.settings);
+      if (report.ok) {
+        syState.notebooks = report.notebooks;
+        if (!syState.settings.notebookId || !syState.notebooks.some((item) => item.id === syState.settings.notebookId)) {
+          syState.settings.notebookId = syState.notebooks.length ? syState.notebooks[0].id : "";
+        }
+        await syPersistSettings({ silent: true });
+        syRenderAll();
+        const summary = syT("probeSummary", [report.version || "-", report.notebookCount]);
+        resultNode.textContent = [issueText, summary].filter(Boolean).join("\n");
+        if (!options.silent) await syLog([summary, ...report.lines].join("\n"), "info");
+      } else {
+        resultNode.classList.add("err");
+        resultNode.textContent = [issueText, ...report.lines].filter(Boolean).join("\n");
+        if (!options.silent) await syLog(report.lines.join("\n"), "error");
       }
-      await syPersistSettings({ silent: true });
-      syRenderAll();
-      resultNode.textContent = syT("connectOk", syState.notebooks.length);
-      if (!options.silent) await syLog(syT("connectOk", syState.notebooks.length), "info");
-    } catch (error) {
-      const message = String((error && error.message) || error);
-      resultNode.classList.add("err");
-      resultNode.textContent = syT("connectFail", message);
-      if (!options.silent) await syLog(syT("connectFail", message), "error");
     } finally {
       sySetBusy(button, false, syT("btnTestConnection"));
     }
@@ -2257,9 +2546,57 @@
   async function syHandleSaveSettings() {
     if (!syPanel) return;
     syReadSettingsForm();
+    const issueText = syDescribeUrlIssues(syState.urlIssues);
     await syPersistSettings({});
     await syLog(syT("settingsSaved"), "info");
+    if (issueText) {
+      const node = syPanel.elements["connect-result"];
+      node.textContent = issueText;
+      node.classList.add("err");
+      await syLog(issueText, "info");
+    }
     syRenderAll();
+  }
+
+  async function syHandleCopyLogs() {
+    const header = [
+      `${SY_APP_NAME} v${SY_VERSION}`,
+      `时间: ${new Date().toISOString()}`,
+      `页面域名: ${location.host || "-"}`,
+      `思源地址: ${syState.settings.siyuanBaseUrl || "-"}`,
+      `访问令牌: ${
+        syState.settings.siyuanToken ? `已填写（${syMaskToken(syState.settings.siyuanToken)}）` : "未填写"
+      }`,
+      `浏览器: ${navigator.userAgent}`
+    ];
+    const entries = (syState.activity || []).map(
+      (item) => `[${String(item.time || "").replace("T", " ").slice(0, 19)}] ${item.text}`
+    );
+    const text = [...header, "", ...entries].join("\n");
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (error) {
+      ok = false;
+    }
+    if (!ok) {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        ok = document.execCommand("copy");
+        area.remove();
+      } catch (error) {
+        ok = false;
+      }
+    }
+    syShowToast(ok ? syT("copyLogsOk") : syT("copyLogsFail"), !ok);
   }
 
   async function syHandleExportRules() {
@@ -2441,7 +2778,6 @@
 })();
   }
 
-  /* ===== 嵌入：清洗清单 + Readability + 正文提取（插件正本） ===== */
   function __syRunExtract__() {
 (() => {
   // 单一权威清洗清单：正文提取与点选区块共用（改这里一处即可）。
@@ -5373,6 +5709,41 @@ return (() => {
       .replace(/\]/g, "\\]");
   }
 
+  function isStyledBold(node) {
+    // X 登录态 Draft.js 把加粗渲染为 <span style="font-weight: bold;">（无 b/strong 语义标签），
+    // 提取时需依据样式补 **；Readability 的 _cleanStyles 会剥掉 style 属性，
+    // 因此先经 markStyledInlineFormats 转成 data-sy-bold，这里双保险：data 标记与残留 style 都认。
+    if (node.getAttribute?.("data-sy-bold")) return true;
+    const style = node.getAttribute?.("style") || "";
+    return /(^|;)\s*font-weight\s*:\s*(bold|bolder|[6-9]\d{2}|1000)\b/i.test(style);
+  }
+
+  function isStyledItalic(node) {
+    if (node.getAttribute?.("data-sy-italic")) return true;
+    const style = node.getAttribute?.("style") || "";
+    return /(^|;)\s*font-style\s*:\s*(italic|oblique)\b/i.test(style);
+  }
+
+  function markStyledInlineFormats(root) {
+    // 在 Readability 解析 / 克隆清洗之前，把内联样式加粗/斜体转成 data 标记，
+    // 避免样式被剥后格式丢失（样式属性本身在克隆后仍保留，但 Readability 输出前会清除）。
+    if (!root?.querySelectorAll) return;
+    for (const element of root.querySelectorAll("[style]")) {
+      const style = element.getAttribute("style") || "";
+      if (/(^|;)\s*font-weight\s*:\s*(bold|bolder|[6-9]\d{2}|1000)\b/i.test(style)) {
+        element.setAttribute("data-sy-bold", "1");
+      }
+      if (/(^|;)\s*font-style\s*:\s*(italic|oblique)\b/i.test(style)) {
+        element.setAttribute("data-sy-italic", "1");
+      }
+    }
+  }
+
+  function wrapInlineMark(content, mark) {
+    // 内容已带同款标记（如嵌套 <b><strong>）时不再重复包裹，避免 **** 坏标记
+    return content.startsWith(mark) && content.endsWith(mark) ? content : `${mark}${content}${mark}`;
+  }
+
   function textFromChildren(node, context = {}) {
     return [...node.childNodes].map((child) => nodeToMarkdown(child, context)).join("");
   }
@@ -5422,8 +5793,13 @@ return (() => {
     }
 
     if (tag === "br") return "\n";
-    if (tag === "strong" || tag === "b") return content ? `**${content}**` : "";
-    if (tag === "em" || tag === "i") return content ? `*${content}*` : "";
+    if (tag === "strong" || tag === "b") {
+      if (!content) return "";
+      // 部分编辑器（如 X 文章）输出 <b><strong>嵌套加粗</strong></b>：
+      // 内容已带加粗标记时不再重复包裹，避免产生 ****text**** 坏标记
+      return wrapInlineMark(content, "**");
+    }
+    if (tag === "em" || tag === "i") return content ? wrapInlineMark(content, "*") : "";
     if (tag === "code") {
       const codeText = extractCodeText(node).replace(/\n{2,}/g, "\n").trim();
       if (context.inPre) return codeText;
@@ -5462,6 +5838,12 @@ return (() => {
       return tableToMarkdown(node);
     }
 
+    // X 登录态 Draft.js 的行内加粗/斜体是无语义标签 + 内联样式（<span style="font-weight: bold;">），
+    // 依据样式标记补齐 ** / *；含段落断行的内容不包裹，避免跨段坏标记。
+    if (content && !content.includes("\n\n")) {
+      if (isStyledBold(node)) return wrapInlineMark(content, "**");
+      if (isStyledItalic(node)) return wrapInlineMark(content, "*");
+    }
     return content;
   }
 
@@ -5500,6 +5882,7 @@ return (() => {
     if (!node) return "";
     const clone = node.cloneNode(true);
     stashNoscriptImageSources(clone);
+    markStyledInlineFormats(clone);
     applyRuleHideSelectors(clone);
     const noisySelector = globalThis.__SIYUAN_COLLECTOR_CLEAN_RULES__?.noisy || "";
     if (noisySelector) {
@@ -5582,6 +5965,20 @@ return (() => {
   function platformExtract() {
     const host = getHost();
     const rules = [
+      {
+        // X（Twitter）长文章：正文在 [data-article-part="body"] / .x-article-body。
+        // 不能依赖 Readability：登录态下文章以全屏弹层（role=dialog）打开会被它整棵删除，
+        // SSR 阶段正文又包在带 hidden 属性的容器里同样解析失败。
+        name: "site:x",
+        test: () => /(^|\.)(x|twitter)\.com$/.test(host),
+        selectors: [
+          '[data-article-part="body"]',
+          "div.x-article-body",
+          '[data-testid="article"] article',
+          '[data-testid="articleDetailPage"] article'
+        ],
+        options: { baseScore: 62, minConfidence: 76, maxConfidence: 92 }
+      },
       {
         name: "site:csdn",
         test: () => /(^|\.)csdn\.net$/.test(host),
@@ -6082,6 +6479,9 @@ return (() => {
     try {
       const documentClone = document.cloneNode(true);
       applyRuleHideSelectors(documentClone);
+      unwrapModalContainers(documentClone);
+      protectHeadingCandidates(documentClone);
+      markStyledInlineFormats(documentClone);
       const reader = new Readability(documentClone, {
         charThreshold: MIN_READABILITY_LENGTH,
         keepClasses: false,
@@ -6109,6 +6509,33 @@ return (() => {
     }
   }
 
+  function unwrapModalContainers(root) {
+    // 部分站点（如 X 登录态）把正文放在全屏弹层（aria-modal + role=dialog）里，
+    // Readability 按设计会把弹层整棵删除，导致正文全部丢失、只剩背景内容。
+    // 对文本量足够大的弹层去掉遮罩标记，让它参与正文评分；
+    // 登录框/提示框之类的小弹窗保持原样（仍会被当作弹窗删除）。
+    if (!root?.querySelectorAll) return;
+    for (const node of root.querySelectorAll("[aria-modal='true']")) {
+      if (normalizeText(node.textContent).length < 400) continue;
+      node.removeAttribute("aria-modal");
+      if (node.getAttribute("role") === "dialog") node.removeAttribute("role");
+    }
+  }
+
+  function protectHeadingCandidates(root) {
+    // Readability 按 class/id 清理"疑似垃圾"节点，清单里含 header 一词；
+    // X 登录态文章的小节标题 class（longform-header-one/two）与大标题 class（longform-title-header）
+    // 恰好命中，整节点被删导致提取结果"只剩纯文字、无任何标题"。
+    // 标题转 Markdown 只依赖标签名，解析前摘掉标题的 class/id，确保它们不会被误杀。
+    if (!root?.querySelectorAll) return;
+    for (const heading of root.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
+      heading.removeAttribute("class");
+      if (/\b(header|banner|menu|related|advert)/i.test(heading.getAttribute("id") || "")) {
+        heading.removeAttribute("id");
+      }
+    }
+  }
+
   function htmlToMarkdown(html) {
     const template = document.createElement("template");
     template.innerHTML = html || "";
@@ -6123,6 +6550,36 @@ return (() => {
         if (Math.abs(confidenceGap) >= 6) return confidenceGap;
         return (b.textContent.length || 0) - (a.textContent.length || 0);
       })[0];
+  }
+
+  // X 登录态是纯 SPA：document.title / og:title 常只剩 "X"、"Home / X" 之类通用词，
+  // 此时用正文中第一个标题行（即文章自带大标题）作为标题。
+  function refineXTitle(title, markdown) {
+    if (!/(^|\.)(x|twitter)\.com$/.test(getHost())) return title;
+    if (
+      !/^(x|twitter|home|explore|notifications|bookmarks|posts?|主页|探索|通知|书签|帖子)( \/ .*)?$/i.test(
+        normalizeText(title)
+      )
+    ) {
+      return title;
+    }
+    // 优先从页面文章标题元素取（登录态 X 文章的标题不在正文 Markdown 中）
+    const titleEl = document.querySelector(
+      '[data-testid="twitter-article-title"], [data-testid="articleTitle"]'
+    );
+    const domTitle = normalizeText((titleEl && titleEl.textContent) || "").trim();
+    if (domTitle && domTitle.length <= 120) return domTitle;
+
+    let firstText = "";
+    for (const line of String(markdown || "").split("\n")) {
+      const trimmed = line.trim();
+      const text = normalizeText(trimmed).replace(/^[#>\s]+/, "").replace(/\*\*/g, "").trim();
+      if (!text) continue;
+      if (!firstText) firstText = text;
+      // 优先取第一个 Markdown 标题行（文章自带大标题），避开混入的背景噪声
+      if (/^#{1,6}\s+/.test(trimmed) && text.length <= 90) return text;
+    }
+    return firstText && firstText.length <= 90 ? firstText : title;
   }
 
   const selected = selectedExtract();
@@ -6163,11 +6620,12 @@ return (() => {
   const article = picked.article || {};
   const description =
     article.excerpt || getMeta(["description", "og:description", "twitter:description"]);
-  const title =
+  const rawTitle =
     article.title ||
     getMeta(["og:title", "twitter:title"]) ||
     document.title ||
     location.hostname;
+  const title = refineXTitle(rawTitle, picked.markdownContent || picked.textContent || "");
 
   return {
     ok: Boolean(picked.textContent),
@@ -6200,65 +6658,6 @@ return (() => {
   /* ===== 嵌入：点选区块（插件正本） ===== */
   function __syRunBlockPicker__() {
 (() => {
-  // 单一权威清洗清单：正文提取与点选区块共用（改这里一处即可）。
-  // 合并来源：原 content-extract 与 block-picker 两份清单的并集；
-  // 裸标签 header/footer（仅存在于旧点选清单）会误删正文标题，合并时舍弃。
-  const NOISY = [
-    "script",
-    "style",
-    "noscript",
-    "svg",
-    "canvas",
-    "button",
-    "textarea",
-    "input",
-    "select",
-    "nav",
-    "[aria-hidden='true']",
-    ".actions",
-    ".post-menu-area",
-    ".post-controls",
-    ".topic-map",
-    ".timeline-container",
-    ".topic-avatar",
-    ".names",
-    ".user-title",
-    ".topic-meta-data",
-    ".reply-to-tab",
-    ".gap",
-    ".small-action",
-    ".topic-owner",
-    ".post-links",
-    ".post-notice",
-    ".lightbox-wrapper .meta",
-    ".image-wrapper .meta",
-    ".recommend-box",
-    ".recommend-list",
-    ".related-list",
-    ".related-articles",
-    ".article-bar",
-    ".article-info-box",
-    ".toolbox",
-    ".toolbar",
-    ".share-box",
-    ".comment-box",
-    ".comment-list",
-    ".reward-box",
-    ".copyright-box",
-    ".login-mark",
-    ".passport-login-container",
-    ".modal",
-    ".popup",
-    ".advert",
-    ".adsbygoogle",
-    "[class*='advert']",
-    "[class*='recommend']",
-    "[class*='related']"
-  ];
-
-  globalThis.__SIYUAN_COLLECTOR_CLEAN_RULES__ = Object.freeze({ noisy: NOISY.join(", ") });
-})();
-return (() => {
   const PICKER_ID = "__web_collector_block_picker__";
   const MAX_TEXT_LENGTH = 5000000;
   const messages = window.__web_collector_i18n__?.blockPicker || {};
@@ -6321,6 +6720,38 @@ return (() => {
       .replace(/\]/g, "\\]");
   }
 
+  function isStyledBold(node) {
+    // X 登录态 Draft.js 把加粗渲染为 <span style="font-weight: bold;">（无 b/strong 语义标签），
+    // 依据内联样式 / data-sy-bold 标记补 **（与 content-extract.js 同源）。
+    if (node.getAttribute?.("data-sy-bold")) return true;
+    const style = node.getAttribute?.("style") || "";
+    return /(^|;)\s*font-weight\s*:\s*(bold|bolder|[6-9]\d{2}|1000)\b/i.test(style);
+  }
+
+  function isStyledItalic(node) {
+    if (node.getAttribute?.("data-sy-italic")) return true;
+    const style = node.getAttribute?.("style") || "";
+    return /(^|;)\s*font-style\s*:\s*(italic|oblique)\b/i.test(style);
+  }
+
+  function markStyledInlineFormats(root) {
+    if (!root?.querySelectorAll) return;
+    for (const element of root.querySelectorAll("[style]")) {
+      const style = element.getAttribute("style") || "";
+      if (/(^|;)\s*font-weight\s*:\s*(bold|bolder|[6-9]\d{2}|1000)\b/i.test(style)) {
+        element.setAttribute("data-sy-bold", "1");
+      }
+      if (/(^|;)\s*font-style\s*:\s*(italic|oblique)\b/i.test(style)) {
+        element.setAttribute("data-sy-italic", "1");
+      }
+    }
+  }
+
+  function wrapInlineMark(content, mark) {
+    // 内容已带同款标记（如嵌套 <b><strong>）时不再重复包裹，避免 **** 坏标记
+    return content.startsWith(mark) && content.endsWith(mark) ? content : `${mark}${content}${mark}`;
+  }
+
   function textFromChildren(node, context = {}) {
     return [...node.childNodes].map((child) => nodeToMarkdown(child, context)).join("");
   }
@@ -6348,8 +6779,12 @@ return (() => {
       return content ? `\n\n${content}\n\n` : "";
     }
     if (tag === "br") return "\n";
-    if (tag === "strong" || tag === "b") return content ? `**${content}**` : "";
-    if (tag === "em" || tag === "i") return content ? `*${content}*` : "";
+    if (tag === "strong" || tag === "b") {
+      if (!content) return "";
+      // 嵌套加粗（如 X 文章的 <b><strong>）只保留一层标记，避免 **** 坏标记
+      return wrapInlineMark(content, "**");
+    }
+    if (tag === "em" || tag === "i") return content ? wrapInlineMark(content, "*") : "";
     if (tag === "code") return context.inPre ? node.textContent : `\`${node.textContent.trim()}\``;
     if (tag === "pre") return `\n\n\`\`\`\n${node.textContent.trim()}\n\`\`\`\n\n`;
     if (tag === "blockquote") {
@@ -6373,6 +6808,13 @@ return (() => {
     }
     if (tag === "li") return content;
     if (tag === "table") return tableToMarkdown(node);
+
+    // X 登录态 Draft.js 的行内加粗/斜体是无语义标签 + 内联样式，依据样式标记补齐 ** / *；
+    // 含段落断行的内容不包裹，避免跨段坏标记。
+    if (content && !content.includes("\n\n")) {
+      if (isStyledBold(node)) return wrapInlineMark(content, "**");
+      if (isStyledItalic(node)) return wrapInlineMark(content, "*");
+    }
     return content;
   }
 
@@ -6410,6 +6852,7 @@ return (() => {
   function nodeToCleanMarkdown(node) {
     const clone = node.cloneNode(true);
     stashNoscriptImageSources(clone);
+    markStyledInlineFormats(clone);
     applyRuleHideSelectors(clone);
     const noisySelector = globalThis.__SIYUAN_COLLECTOR_CLEAN_RULES__?.noisy || "";
     if (noisySelector) {
