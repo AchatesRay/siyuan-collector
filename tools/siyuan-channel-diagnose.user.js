@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源通道体检（临时）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      1.2.0
+// @version      1.3.0
 // @description  分级测试脚本后台通道与思源接口，测完可删
 // @match        *://*/*
 // @grant        GM_xmlhttpRequest
@@ -15,7 +15,7 @@
   if (window.__syDiagMounted) return;
   window.__syDiagMounted = true;
 
-  var DIAG_VERSION = "1.2.0";
+  var DIAG_VERSION = "1.3.0";
   var DEFAULT_BASE = "https://www.leich.top";
   var SIYUAN_IP = "47.98.136.130";
   var BROWSER_UA =
@@ -308,15 +308,23 @@
         }
       },
       {
-        label: "后台出口 IP（ipify）",
+        label: "后台→TLS1.2-only 站点",
         fn: function () {
-          return callGM({ label: "后台出口 IP（ipify）", method: "GET", url: "https://api.ipify.org?format=json" });
+          return callGM({
+            label: "后台→TLS1.2-only 站点",
+            method: "GET",
+            url: "https://tls-v1-2.badssl.com:1012/"
+          });
         }
       },
       {
-        label: "网页出口 IP（ipify）",
+        label: "后台→TLS1.3-only 站点",
         fn: function () {
-          return callFetch("https://api.ipify.org?format=json", { method: "GET" }, "网页出口 IP（ipify）");
+          return callGM({
+            label: "后台→TLS1.3-only 站点",
+            method: "GET",
+            url: "https://tls-v1-3.badssl.com:1013/"
+          });
         }
       },
       {
