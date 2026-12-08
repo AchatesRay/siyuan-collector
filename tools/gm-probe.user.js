@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源 GM 探针（临时）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      1.1.0
+// @version      1.2.0
 // @description  判定 GM 通道失败是按域名还是按服务器/IP：同 IP 换域名对照测试
 // @match        *://*/*
 // @grant        GM_xmlhttpRequest
@@ -15,13 +15,16 @@
   if (window.__syGmProbeMounted) return;
   window.__syGmProbeMounted = true;
 
-  var PROBE_VERSION = "1.1.0";
+  var PROBE_VERSION = "1.2.0";
+  var STAMP = String(Date.now());
   var TESTS = [
-    { label: "A 原域名 leich.top", url: "https://www.leich.top/api/system/version" },
-    { label: "B 同IP异名 sslip", url: "https://47-98-136-130.sslip.io/api/system/version" },
-    { label: "C .top 对照 nic.top", url: "https://www.nic.top/" },
-    { label: "D .top 对照 bilibili.top", url: "https://www.bilibili.top/" },
-    { label: "E 对照 howsmyssl", url: "https://www.howsmyssl.com/a/check" }
+    { label: "A 原样", url: "https://www.leich.top/api/system/version" },
+    { label: "B 加随机参数", url: "https://www.leich.top/api/system/version?cb=" + STAMP },
+    { label: "C 大写主机", url: "https://WWW.LEICH.TOP/api/system/version" },
+    { label: "D 末尾加点", url: "https://www.leich.top./api/system/version" },
+    { label: "E 显式443", url: "https://www.leich.top:443/api/system/version" },
+    { label: "F 同IP异名 sslip", url: "https://47-98-136-130.sslip.io/api/system/version" },
+    { label: "G 原样重试", url: "https://www.leich.top/api/system/version" }
   ];
 
   function describe(value) {
