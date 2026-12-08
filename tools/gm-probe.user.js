@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源 GM 探针（临时）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      1.0.0
+// @version      1.1.0
 // @description  判定 GM 通道失败是按域名还是按服务器/IP：同 IP 换域名对照测试
 // @match        *://*/*
 // @grant        GM_xmlhttpRequest
@@ -15,12 +15,13 @@
   if (window.__syGmProbeMounted) return;
   window.__syGmProbeMounted = true;
 
-  var PROBE_VERSION = "1.0.0";
+  var PROBE_VERSION = "1.1.0";
   var TESTS = [
-    { label: "A 原域名", url: "https://www.leich.top/api/system/version" },
-    { label: "B 同IP异名(sslip)", url: "https://47-98-136-130.sslip.io/api/system/version" },
-    { label: "C 对照(howsmyssl)", url: "https://www.howsmyssl.com/a/check" },
-    { label: "D IP直连", url: "https://47.98.136.130/api/system/version" }
+    { label: "A 原域名 leich.top", url: "https://www.leich.top/api/system/version" },
+    { label: "B 同IP异名 sslip", url: "https://47-98-136-130.sslip.io/api/system/version" },
+    { label: "C .top 对照 nic.top", url: "https://www.nic.top/" },
+    { label: "D .top 对照 bilibili.top", url: "https://www.bilibili.top/" },
+    { label: "E 对照 howsmyssl", url: "https://www.howsmyssl.com/a/check" }
   ];
 
   function describe(value) {
