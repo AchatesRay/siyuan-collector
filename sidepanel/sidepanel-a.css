@@ -816,6 +816,99 @@ main {
 .settings-pane input:focus,
 .settings-pane select:focus { box-shadow: 0 1px 0 var(--teal); border-color: transparent; }
 
+/* 选项改为在当前行内展开，避免原生下拉浮层盖住下方设置项 */
+.settings-pane > label.select-expanded,
+.settings-pane #saveProviderConfig > label.select-expanded {
+  flex-wrap: wrap;
+  align-items: stretch;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.settings-pane > label.select-expanded > span:first-child,
+.settings-pane #saveProviderConfig > label.select-expanded > span:first-child {
+  flex: 1 0 100%;
+}
+
+.inline-select {
+  flex: 0 1 56%;
+  min-width: 0;
+}
+
+.inline-select.expanded {
+  flex: 1 0 100%;
+}
+
+.inline-select-native {
+  display: none !important;
+}
+
+.inline-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #4a453f;
+  font-size: 12.5px;
+  text-align: right;
+  cursor: pointer;
+}
+
+.inline-select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inline-select-chevron {
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+  transform: translateY(-1px);
+}
+
+.inline-select.disabled .inline-select-trigger {
+  color: var(--muted);
+  cursor: default;
+}
+
+.inline-select-menu {
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.inline-select-option {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inline-select-option:hover,
+.inline-select-option:focus-visible {
+  background: #f4f1ec;
+  outline: none;
+}
+
+.inline-select-option[aria-selected="true"] {
+  background: #faf7f2;
+  font-weight: 600;
+}
+
 .settings-pane input::placeholder { color: #b6b0a8; }
 
 .settings-pane label:has(textarea) {
