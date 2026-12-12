@@ -627,6 +627,7 @@ main {
 /* ---------- toast ---------- */
 .toast {
   position: fixed;
+  top: auto;
   left: 50%;
   bottom: 76px;
   transform: translate(-50%, 8px);
