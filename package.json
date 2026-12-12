@@ -1,0 +1,13 @@
+﻿{
+  "name": "siyuan-collector",
+  "version": "1.0.8",
+  "private": true,
+  "description": "思源剪藏插件（Chrome 侧边栏扩展 + 油猴单文件版）",
+  "scripts": {
+    "build": "node tools/build-userscript.js",
+    "check": "node tools/check-extension.js && node tools/check-userscript.js"
+  },
+  "devDependencies": {
+    "terser": "^5.51.4"
+  }
+}

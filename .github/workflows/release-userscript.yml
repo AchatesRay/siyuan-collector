@@ -23,6 +23,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: npm
+
+      - name: 安装构建依赖
+        run: npm ci
+
+      - name: 校验产物与源码同步（模板 + content/ 重装后应逐字一致）
+        run: node tools/build-userscript.js --check
 
       - name: 发版前自检（BOM / 元数据 / 版本一致 / 更新地址 / 语法）
         env:

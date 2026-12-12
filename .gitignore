@@ -3,5 +3,7 @@
 /.qagent/
 /.cache/
 /AGENTS.md
+node_modules/
+/build/
 debug.log
 *.log

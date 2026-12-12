@@ -363,17 +363,6 @@
    "activitySaveApiCancelled": {
       "message": "用户取消了保存接口授权"
    },
-   "activitySaveApiConnectFailed": {
-      "message": "保存接口连接失败：$1",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         }
-      }
-   },
-   "activitySaveApiConnected": {
-      "message": "保存接口连接成功"
-   },
    "activitySaveApiUnauthorized": {
       "message": "保存接口未授权：$1",
       "placeholders": {
@@ -546,12 +535,6 @@
    "aiUserPromptLabel": {
       "message": "输出要求"
    },
-   "allItems": {
-      "message": "全部珍藏"
-   },
-   "allSites": {
-      "message": "全部站点"
-   },
    "allSitesAccessHelp": {
       "message": "开启后 Chrome 会请求访问所有 http/https 网站，新网页可直接提取；默认关闭，可随时取消。"
    },
@@ -593,34 +576,6 @@
    },
    "autoExtractUrlReason": {
       "message": "页面地址变化后自动提取"
-   },
-   "backupReleaseDone": {
-      "message": "已释放 $1 个文件到本地目录：$2。",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         },
-         "2": {
-            "content": "$2"
-         }
-      }
-   },
-   "backupReleaseNoDirectory": {
-      "message": "当前没有已授权的本地保存目录。请先在侧边栏设置中选择本地保存目录。"
-   },
-   "backupReleasePending": {
-      "message": "完整备份包内有 $1 个 Markdown/assets 文件。需要释放到本地目录时，请点击下方按钮；点击时浏览器会请求目录写入授权。",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         }
-      }
-   },
-   "backupReleasePermissionDenied": {
-      "message": "未获得本地目录写入授权，已跳过释放备份文件。"
-   },
-   "backupReleaseTitle": {
-      "message": "待释放文件"
    },
    "bestSelector": {
       "message": "最佳选择器 $1",
@@ -713,14 +668,8 @@
    "cancelPickBlockButton": {
       "message": "取消点选"
    },
-   "cardView": {
-      "message": "卡片"
-   },
    "clearActivity": {
       "message": "清空记录"
-   },
-   "clearButton": {
-      "message": "清空"
    },
    "clearRules": {
       "message": "清空规则"
@@ -737,9 +686,6 @@
    "closeRuleSave": {
       "message": "关闭保存规则"
    },
-   "compactView": {
-      "message": "紧凑"
-   },
    "confidenceEmpty": {
       "message": "置信度 -"
    },
@@ -754,17 +700,11 @@
    "confirmClearActivity": {
       "message": "确定清空状态记录？此操作不可恢复。"
    },
-   "confirmClearLibrary": {
-      "message": "确认清空本地珍藏库？此操作不会删除已保存到思源或已下载的 Markdown 文件。"
-   },
    "confirmClearRules": {
       "message": "确定清空所有用户提取规则？清空后不会影响已保存的笔记。"
    },
    "confirmDeleteRule": {
       "message": "确定删除这条提取规则？删除后不会影响已保存的笔记。"
-   },
-   "confirmImportLibrary": {
-      "message": "导入会按 URL 合并到当前珍藏库，不会先清空现有记录；API Key、Token 和浏览器授权状态不会被导入。确定导入？"
    },
    "confirmOverwriteDuplicateRule": {
       "message": "已存在同名规则“$1”。是否覆盖它？",
@@ -869,9 +809,6 @@
    "contentExtractUserRuleNameFallback": {
       "message": "用户规则"
    },
-   "contentPreviewTitle": {
-      "message": "内容预览"
-   },
    "contextMenuSave": {
       "message": "保存到思源笔记"
    },
@@ -891,9 +828,6 @@
    },
    "currentPageRulesTitle": {
       "message": "当前页面规则"
-   },
-   "currentPageTitle": {
-      "message": "当前页面"
    },
    "currentRuleFallback": {
       "message": "当前规则"
@@ -964,9 +898,6 @@
    "disableButton": {
       "message": "停用"
    },
-   "dismissButton": {
-      "message": "稍后"
-   },
    "downloadsUnsupportedShort": {
       "message": "当前环境不支持浏览器下载。"
    },
@@ -975,12 +906,6 @@
    },
    "editMode": {
       "message": "编辑"
-   },
-   "emptyLibraryBody": {
-      "message": "在侧边栏完成保存后，网页会自动出现在这里。"
-   },
-   "emptyLibraryTitle": {
-      "message": "还没有珍藏内容"
    },
    "emptyRules": {
       "message": "暂无规则。使用“点选区块”提取页面后，可以保存为站点规则。"
@@ -1038,12 +963,6 @@
    },
    "errTls": {
       "message": "HTTPS 证书校验失败：本机思源请用 http://"
-   },
-   "exportBackup": {
-      "message": "导出轻量备份"
-   },
-   "exportMarkdown": {
-      "message": "导出 Markdown"
    },
    "exportRules": {
       "message": "导出规则"
@@ -1151,12 +1070,6 @@
             "content": "$1"
          }
       }
-   },
-   "fullBackupButton": {
-      "message": "完整备份"
-   },
-   "fullBackupReady": {
-      "message": "完整备份会生成 zip：包含索引、Markdown 文件和已内嵌图片资源；导入时只恢复珍藏库索引和正文，不把图片写入浏览器缓存。"
    },
    "helpAiBody": {
       "message": "在设置 → AI 里填好接口地址、模型名和密钥，回主界面点「AI」即可生成摘要与提炼。不配置也能正常提取和保存。"
@@ -1535,20 +1448,11 @@
    "imghostSettingsTitle": {
       "message": "图床设置"
    },
-   "importBackup": {
-      "message": "导入备份"
-   },
    "importRules": {
       "message": "导入规则"
    },
-   "invalidBackupFile": {
-      "message": "备份文件格式不正确。"
-   },
    "invalidRuleFile": {
       "message": "规则文件格式不正确。"
-   },
-   "itemCountUnit": {
-      "message": "条"
    },
    "labelColon": {
       "message": "$1：",
@@ -1570,65 +1474,11 @@
    "languageZhCn": {
       "message": "简体中文"
    },
-   "libraryImportDoneDetailed": {
-      "message": "导入完成：$1 条珍藏记录，$2 条提取规则，$3 项安全设置。",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         },
-         "2": {
-            "content": "$2"
-         },
-         "3": {
-            "content": "$3"
-         }
-      }
-   },
-   "libraryImportFailed": {
-      "message": "导入失败：$1",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         }
-      }
-   },
-   "librarySubtitle": {
-      "message": "把保存过的网页沉淀成可搜索、可预览、可备份恢复的本地资料库。"
-   },
-   "libraryTitle": {
-      "message": "网页珍藏库"
-   },
-   "lightBackupHelp": {
-      "message": "包含珍藏库、Markdown 正文、提取规则和非敏感设置；不包含本地文件、图片 assets、API Key 或 Token。"
-   },
-   "lightBackupTitle": {
-      "message": "轻量备份"
-   },
-   "loadMore": {
-      "message": "加载更多"
-   },
-   "loadMoreWithCount": {
-      "message": "加载更多（$1/$2）",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         },
-         "2": {
-            "content": "$2"
-         }
-      }
-   },
-   "localExtractStatus": {
-      "message": "本地提取"
-   },
    "localFirstBody": {
       "message": "插件只在你操作时提取当前页面；只有点击 AI 整理才会发送正文到你配置的 AI 服务。"
    },
    "localFirstTitle": {
       "message": "本地优先"
-   },
-   "localLibraryTarget": {
-      "message": "本地库"
    },
    "localizeImagesHelp": {
       "message": "开启后会尽量把正文图片写入本地资源或内嵌到 Markdown，减少防盗链导致的图片失效。"
@@ -1684,9 +1534,6 @@
    "noActiveTab": {
       "message": "没有找到当前标签页。"
    },
-   "noImportableLibraryItems": {
-      "message": "没有找到可导入的珍藏记录。"
-   },
    "noImportableRules": {
       "message": "文件中没有可导入的提取规则。"
    },
@@ -1701,9 +1548,6 @@
    },
    "noSaveableContent": {
       "message": "当前页面没有可保存的正文。"
-   },
-   "noSummary": {
-      "message": "暂无摘要"
    },
    "noSwitchableFrames": {
       "message": "当前页面没有可切换的框架。"
@@ -1720,14 +1564,8 @@
    "notebookPlaceholder": {
       "message": "请先连接保存接口"
    },
-   "openOriginal": {
-      "message": "打开原网页"
-   },
    "organizeAiButton": {
       "message": "AI"
-   },
-   "originalPageButton": {
-      "message": "原网页"
    },
    "originalTab": {
       "message": "原文"
@@ -1764,9 +1602,6 @@
    },
    "pickingBlockNote": {
       "message": "正在点选页面区块，点击高亮区域后会更新为点选内容。"
-   },
-   "previewButton": {
-      "message": "预览"
    },
    "previewExtractHint": {
       "message": "这里展示插件界面。通过扩展图标打开后，插件会注入本地脚本到当前 http/https 标签页，并从 DOM 提取正文。"
@@ -1845,14 +1680,8 @@
    "refreshRules": {
       "message": "刷新"
    },
-   "releaseBackupFilesButton": {
-      "message": "释放到本地目录"
-   },
    "requestHostAccessButton": {
       "message": "尝试请求授权"
-   },
-   "resultSuffix": {
-      "message": "条结果"
    },
    "ruleCount": {
       "message": "$1 条",
@@ -2164,14 +1993,6 @@
          }
       }
    },
-   "saveApiConnectSuccessDetail": {
-      "message": "保存接口连接成功，已读取 $1 个目标空间。",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         }
-      }
-   },
    "saveApiConnecting": {
       "message": "正在连接保存接口..."
    },
@@ -2236,12 +2057,6 @@
    "saveTemplateLabel": {
       "message": "保存模板"
    },
-   "searchLibrary": {
-      "message": "搜索珍藏"
-   },
-   "searchPlaceholder": {
-      "message": "标题、站点、摘要、标签、正文"
-   },
    "selectorMatchedBlocks": {
       "message": "selector 命中 $1 个区块",
       "placeholders": {
@@ -2262,12 +2077,6 @@
    "sidepanelTitle": {
       "message": "思源收藏插件"
    },
-   "siteFilter": {
-      "message": "站点筛选"
-   },
-   "siteMarkFallback": {
-      "message": "网"
-   },
    "siteRuleSavedToast": {
       "message": "已保存本站提取规则，下次会自动优先使用"
    },
@@ -2276,9 +2085,6 @@
    },
    "siyuanErrorAddress": {
       "message": "思源接口地址不对：请检查设置里填写的地址"
-   },
-   "siyuanErrorNotRunning": {
-      "message": "思源连接不上：请确认思源客户端正在运行，且设置里的地址正确"
    },
    "siyuanErrorNotebook": {
       "message": "还没选择笔记本：请先点「连接保存接口」选择笔记本"

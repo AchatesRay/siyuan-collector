@@ -363,17 +363,6 @@
    "activitySaveApiCancelled": {
       "message": "Save API authorization cancelled by user"
    },
-   "activitySaveApiConnectFailed": {
-      "message": "Save API connection failed: $1",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         }
-      }
-   },
-   "activitySaveApiConnected": {
-      "message": "Save API connected"
-   },
    "activitySaveApiUnauthorized": {
       "message": "Save API unauthorized: $1",
       "placeholders": {
@@ -546,12 +535,6 @@
    "aiUserPromptLabel": {
       "message": "Output instructions"
    },
-   "allItems": {
-      "message": "All items"
-   },
-   "allSites": {
-      "message": "All sites"
-   },
    "allSitesAccessHelp": {
       "message": "When enabled, Chrome asks for access to all http/https sites so new pages can be extracted directly. Off by default and removable anytime."
    },
@@ -593,34 +576,6 @@
    },
    "autoExtractUrlReason": {
       "message": "Auto extracted after URL change"
-   },
-   "backupReleaseDone": {
-      "message": "Released $1 files to local folder: $2.",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         },
-         "2": {
-            "content": "$2"
-         }
-      }
-   },
-   "backupReleaseNoDirectory": {
-      "message": "No authorized local save folder was found. Choose a local save folder in the side panel settings first."
-   },
-   "backupReleasePending": {
-      "message": "This full backup contains $1 Markdown/assets files. Click the button below if you want to release them into the local folder; the browser will request write permission on click.",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         }
-      }
-   },
-   "backupReleasePermissionDenied": {
-      "message": "Local folder write permission was not granted, so backup files were not released."
-   },
-   "backupReleaseTitle": {
-      "message": "Files pending release"
    },
    "bestSelector": {
       "message": "Best selector $1",
@@ -713,14 +668,8 @@
    "cancelPickBlockButton": {
       "message": "Cancel pick"
    },
-   "cardView": {
-      "message": "Cards"
-   },
    "clearActivity": {
       "message": "Clear log"
-   },
-   "clearButton": {
-      "message": "Clear"
    },
    "clearRules": {
       "message": "Clear rules"
@@ -737,9 +686,6 @@
    "closeRuleSave": {
       "message": "Close rule dialog"
    },
-   "compactView": {
-      "message": "Compact"
-   },
    "confidenceEmpty": {
       "message": "Confidence -"
    },
@@ -754,17 +700,11 @@
    "confirmClearActivity": {
       "message": "Clear the status log? This cannot be undone."
    },
-   "confirmClearLibrary": {
-      "message": "Clear the local library? This will not delete notes already saved to SiYuan or downloaded Markdown files."
-   },
    "confirmClearRules": {
       "message": "Clear all user extraction rules? Saved notes will not be affected."
    },
    "confirmDeleteRule": {
       "message": "Delete this extraction rule? Saved notes will not be affected."
-   },
-   "confirmImportLibrary": {
-      "message": "Import will merge by URL into the current library and will not clear existing records. API keys, tokens, and browser permissions are not imported. Continue?"
    },
    "confirmOverwriteDuplicateRule": {
       "message": "A rule named \"$1\" already exists. Overwrite it?",
@@ -869,9 +809,6 @@
    "contentExtractUserRuleNameFallback": {
       "message": "User rule"
    },
-   "contentPreviewTitle": {
-      "message": "Content preview"
-   },
    "contextMenuSave": {
       "message": "Save to SiYuan Notes"
    },
@@ -891,9 +828,6 @@
    },
    "currentPageRulesTitle": {
       "message": "Current page rules"
-   },
-   "currentPageTitle": {
-      "message": "Current page"
    },
    "currentRuleFallback": {
       "message": "Current rule"
@@ -964,9 +898,6 @@
    "disableButton": {
       "message": "Disable"
    },
-   "dismissButton": {
-      "message": "Later"
-   },
    "downloadsUnsupportedShort": {
       "message": "Browser downloads are unavailable here."
    },
@@ -975,12 +906,6 @@
    },
    "editMode": {
       "message": "Edit"
-   },
-   "emptyLibraryBody": {
-      "message": "Saved pages will appear here after you save from the side panel."
-   },
-   "emptyLibraryTitle": {
-      "message": "No saved pages yet"
    },
    "emptyRules": {
       "message": "No rules yet. Pick a block after extraction to save a site rule."
@@ -1038,12 +963,6 @@
    },
    "errTls": {
       "message": "HTTPS certificate check failed: use http:// for local SiYuan"
-   },
-   "exportBackup": {
-      "message": "Export light backup"
-   },
-   "exportMarkdown": {
-      "message": "Export Markdown"
    },
    "exportRules": {
       "message": "Export rules"
@@ -1151,12 +1070,6 @@
             "content": "$1"
          }
       }
-   },
-   "fullBackupButton": {
-      "message": "Full backup"
-   },
-   "fullBackupReady": {
-      "message": "Full backup creates a zip with the index, Markdown files, and already embedded image assets. Import restores the library index and content without writing images into browser storage."
    },
    "helpAiBody": {
       "message": "Fill in the endpoint, model name and API key under Settings -> AI, then click AI in the panel to generate summaries. Everything else works without AI."
@@ -1535,20 +1448,11 @@
    "imghostSettingsTitle": {
       "message": "Image host settings"
    },
-   "importBackup": {
-      "message": "Import backup"
-   },
    "importRules": {
       "message": "Import rules"
    },
-   "invalidBackupFile": {
-      "message": "Invalid backup file format."
-   },
    "invalidRuleFile": {
       "message": "Rule file format is invalid."
-   },
-   "itemCountUnit": {
-      "message": "items"
    },
    "labelColon": {
       "message": "$1: ",
@@ -1570,65 +1474,11 @@
    "languageZhCn": {
       "message": "Simplified Chinese"
    },
-   "libraryImportDoneDetailed": {
-      "message": "Import completed: $1 saved records, $2 extraction rules, and $3 safe settings.",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         },
-         "2": {
-            "content": "$2"
-         },
-         "3": {
-            "content": "$3"
-         }
-      }
-   },
-   "libraryImportFailed": {
-      "message": "Import failed: $1",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         }
-      }
-   },
-   "librarySubtitle": {
-      "message": "Search, preview, export, and back up saved web pages in a local library."
-   },
-   "libraryTitle": {
-      "message": "SiYuan Collector Library"
-   },
-   "lightBackupHelp": {
-      "message": "Includes library records, Markdown content, extraction rules, and safe settings. Local files, image assets, API keys, and tokens are not included."
-   },
-   "lightBackupTitle": {
-      "message": "Light backup"
-   },
-   "loadMore": {
-      "message": "Load more"
-   },
-   "loadMoreWithCount": {
-      "message": "Load more ($1/$2)",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         },
-         "2": {
-            "content": "$2"
-         }
-      }
-   },
-   "localExtractStatus": {
-      "message": "Local extraction"
-   },
    "localFirstBody": {
       "message": "SiYuan Collector extracts the current page only after your action. Page content is sent to AI only when you click AI Summary."
    },
    "localFirstTitle": {
       "message": "Local first"
-   },
-   "localLibraryTarget": {
-      "message": "Local library"
    },
    "localizeImagesHelp": {
       "message": "When enabled, SiYuan Collector tries to save article images as local assets or embedded Markdown images to reduce hotlink failures."
@@ -1684,9 +1534,6 @@
    "noActiveTab": {
       "message": "Current tab was not found."
    },
-   "noImportableLibraryItems": {
-      "message": "No importable saved records were found."
-   },
    "noImportableRules": {
       "message": "No importable extraction rules found in the file."
    },
@@ -1701,9 +1548,6 @@
    },
    "noSaveableContent": {
       "message": "No saveable content was found on the current page."
-   },
-   "noSummary": {
-      "message": "No summary"
    },
    "noSwitchableFrames": {
       "message": "No switchable frames on the current page."
@@ -1720,14 +1564,8 @@
    "notebookPlaceholder": {
       "message": "Connect the save API first"
    },
-   "openOriginal": {
-      "message": "Open original"
-   },
    "organizeAiButton": {
       "message": "AI"
-   },
-   "originalPageButton": {
-      "message": "Original page"
    },
    "originalTab": {
       "message": "Original"
@@ -1764,9 +1602,6 @@
    },
    "pickingBlockNote": {
       "message": "Picking a page block. Click the highlighted area to use it as the extracted content."
-   },
-   "previewButton": {
-      "message": "Preview"
    },
    "previewExtractHint": {
       "message": "This is a UI preview. When opened from the extension icon, SiYuan Collector injects local scripts into the current http/https tab and extracts content from the DOM."
@@ -1845,14 +1680,8 @@
    "refreshRules": {
       "message": "Refresh"
    },
-   "releaseBackupFilesButton": {
-      "message": "Release to local folder"
-   },
    "requestHostAccessButton": {
       "message": "Request access"
-   },
-   "resultSuffix": {
-      "message": "results"
    },
    "ruleCount": {
       "message": "$1 rules",
@@ -2164,14 +1993,6 @@
          }
       }
    },
-   "saveApiConnectSuccessDetail": {
-      "message": "Save API connected. Loaded $1 target spaces.",
-      "placeholders": {
-         "1": {
-            "content": "$1"
-         }
-      }
-   },
    "saveApiConnecting": {
       "message": "Connecting to the save API..."
    },
@@ -2236,12 +2057,6 @@
    "saveTemplateLabel": {
       "message": "Save template"
    },
-   "searchLibrary": {
-      "message": "Search library"
-   },
-   "searchPlaceholder": {
-      "message": "Title, site, summary, tags, content"
-   },
    "selectorMatchedBlocks": {
       "message": "Selector matched $1 blocks",
       "placeholders": {
@@ -2262,12 +2077,6 @@
    "sidepanelTitle": {
       "message": "SiYuan Collector"
    },
-   "siteFilter": {
-      "message": "Site filter"
-   },
-   "siteMarkFallback": {
-      "message": "W"
-   },
    "siteRuleSavedToast": {
       "message": "Site rule saved. It will be preferred next time."
    },
@@ -2276,9 +2085,6 @@
    },
    "siyuanErrorAddress": {
       "message": "Wrong SiYuan API address: check the address in settings"
-   },
-   "siyuanErrorNotRunning": {
-      "message": "Cannot reach SiYuan: make sure the SiYuan app is running and the address in settings is correct"
    },
    "siyuanErrorNotebook": {
       "message": "No notebook selected: click Connect Save API first"

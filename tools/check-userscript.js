@@ -2,8 +2,8 @@
 /**
  * 思源收藏油猴版 · 发版前自检
  *
- * 用途：改完 tampermonkey/siyuan-collector.user.js、打 tag 之前先跑一遍，
- *       确认元数据块合法、@version 与脚本内 SY_VERSION 一致、
+ * 用途：node tools/build-userscript.js 生成产物后、打 tag 之前先跑一遍，
+ *       确认元数据块合法、build-version 与 @version 一致、
  *       更新地址是 GitHub Releases 固定链接、文件没有 BOM、语法没问题。
  *
  * 用法：
@@ -95,13 +95,13 @@ if (!ver) {
   bad('@version 不是点分数字：' + ver + '（油猴按点分数字比较，别带后缀）');
 } else {
   ok('@version = ' + ver);
-  const m = text.match(/const\s+SY_VERSION\s*=\s*["']([^"']+)["']/);
+  const m = text.match(/^\/\/ build-version:\s*(\S+)\s*$/m);
   if (!m) {
-    warn('脚本里没找到 SY_VERSION 常量，跳过程序内版本核对');
+    bad('脚本里没找到 build-version 标记，请用 node tools/build-userscript.js 重新构建');
   } else if (m[1] === ver) {
-    ok('脚本内 SY_VERSION 与 @version 一致（' + m[1] + '）');
+    ok('脚本内 build-version 与 @version 一致（' + m[1] + '）');
   } else {
-    bad('脚本内 SY_VERSION=' + m[1] + ' 与 @version=' + ver + ' 不一致，界面上会显示错版本');
+    bad('脚本内 build-version=' + m[1] + ' 与 @version=' + ver + ' 不一致，界面上会显示错版本');
   }
   if (EXPECT_TAG) {
     const want = EXPECT_TAG.replace(/^v/i, '');

@@ -283,11 +283,22 @@ function renderPlainPreview(text) {
   elements.previewText.textContent = text;
 }
 
+let markdownPreviewCache = { key: "", html: "" };
+
 function renderMarkdownPreview(markdown) {
   elements.previewText.classList.add("markdown-preview");
-  elements.previewText.innerHTML = WebCollectorMarkdownRenderer.render(markdown, {
-    baseUrl: state.page?.url || location.href
-  });
+  const baseUrl = state.page?.url || location.href;
+  const key = `${baseUrl}\n${markdown}`;
+  if (markdownPreviewCache.key !== key) {
+    markdownPreviewCache = {
+      key,
+      html: WebCollectorMarkdownRenderer.render(markdown, { baseUrl })
+    };
+  }
+  // 同一段正文切来切去时不重复解析与重建 DOM。
+  if (elements.previewText.innerHTML !== markdownPreviewCache.html) {
+    elements.previewText.innerHTML = markdownPreviewCache.html;
+  }
 }
 
 function updateAiDestination() {

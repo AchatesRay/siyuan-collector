@@ -17,11 +17,11 @@ async function init() {
     renderPreviewMode();
     return;
   }
-  await refreshAiPermissionState();
-  await refreshAllSitesAccessState();
+  // 两件互不依赖的权限检查并行；思源探测不再挡在首次提取前面。
   syncAutoExtractListeners();
+  await Promise.all([refreshAiPermissionState(), refreshAllSitesAccessState()]);
   if (getEnabledSaveProviders().includes("siyuan")) {
-    connectSiyuan({ silent: true });
+    connectSiyuan({ silent: true }).catch(() => {});
   }
   if (!(await triggerContextMenuSave())) {
     await extractCurrentPage();
@@ -326,26 +326,34 @@ async function extractCurrentPage(options = {}) {
     const frameId = getSelectedFrameId();
     const selectedFrame = getSelectedFrame();
     const target = { tabId: tab.id, frameIds: [frameId] };
-    await chrome.scripting.executeScript({
-      target,
-      files: ["content/vendor/Readability.js"]
-    });
 
-    await injectUserRules(tab.id, selectedFrame?.url || tab.url || tab.pendingUrl, options.forcedRule, frameId);
+    // 用户规则与文案合并成一次注入：规则命中页不必再为 Readability 付一次注入与解析。
+    const uniqueRules = await injectUserRules(
+      tab.id,
+      selectedFrame?.url || tab.url || tab.pendingUrl,
+      options.forcedRule,
+      frameId,
+      getContentExtractMessages()
+    );
 
-    await chrome.scripting.executeScript({
-      target,
-      args: [getContentExtractMessages()],
-      func: (messages) => {
-        window.__web_collector_i18n__ = window.__web_collector_i18n__ || {};
-        window.__web_collector_i18n__.contentExtract = messages;
-      }
-    });
+    let readabilityInjected = false;
+    if (!uniqueRules.length) {
+      await chrome.scripting.executeScript({ target, files: ["content/vendor/Readability.js"] });
+      readabilityInjected = true;
+    }
 
-    const [result] = await chrome.scripting.executeScript({
+    const runExtract = () => chrome.scripting.executeScript({
       target,
       files: ["content/clean-rules.js", "content/content-extract.js"]
     });
+
+    let [result] = await runExtract();
+
+    // 有用户规则但没取到正文时才回退到 Readability，避免每次提取都白装一遍。
+    if (!result?.result?.ok && !readabilityInjected) {
+      await chrome.scripting.executeScript({ target, files: ["content/vendor/Readability.js"] });
+      [result] = await runExtract();
+    }
 
     if (!result?.result?.ok) {
       throw new Error(result?.result?.error || tr("noSaveableContent"));
@@ -361,7 +369,8 @@ async function extractCurrentPage(options = {}) {
       : tr("pageAccessExtracted");
     applyExtractedPage(result.result, appendFrameNote(note, frameId));
     if (result.result.ruleId) {
-      await WebCollectorRuleStore.incrementUsage(result.result.ruleId);
+      // 使用次数只影响排序，不阻塞提取结果上屏。
+      WebCollectorRuleStore.incrementUsage(result.result.ruleId).catch(() => {});
     }
     if (!options.silent) {
       await addActivity(tr("activityExtractedPage"), "success");
@@ -499,8 +508,8 @@ async function adjustBlockPick(delta) {
   }
 }
 
-async function injectUserRules(tabId, url, forcedRule = null, frameId = 0) {
-  if (!window.WebCollectorRuleStore || !tabId || !url) return;
+async function injectUserRules(tabId, url, forcedRule = null, frameId = 0, messages = null) {
+  if (!window.WebCollectorRuleStore || !tabId || !url) return [];
   const matchedRules = await WebCollectorRuleStore.listRulesForUrl(url);
   const rules = forcedRule
     ? [forcedRule, ...matchedRules.filter((rule) => rule.id !== forcedRule.id)]
@@ -510,12 +519,16 @@ async function injectUserRules(tabId, url, forcedRule = null, frameId = 0) {
   mergeUserRules(uniqueRules);
   await chrome.scripting.executeScript({
     target: { tabId, frameIds: [frameId] },
-    args: [uniqueRules, forcedRule?.id || ""],
-    func: (userRules, forcedRuleId) => {
+    args: [uniqueRules, forcedRule?.id || "", messages],
+    func: (userRules, forcedRuleId, contentMessages) => {
       window.__web_collector_user_rules__ = userRules;
       window.__web_collector_forced_rule_id__ = forcedRuleId;
       globalThis.__web_collector_user_rules__ = userRules;
       globalThis.__web_collector_forced_rule_id__ = forcedRuleId;
+      if (contentMessages) {
+        window.__web_collector_i18n__ = window.__web_collector_i18n__ || {};
+        window.__web_collector_i18n__.contentExtract = contentMessages;
+      }
     }
   });
   if (uniqueRules.length) {
@@ -526,6 +539,7 @@ async function injectUserRules(tabId, url, forcedRule = null, frameId = 0) {
       "success"
     );
   }
+  return uniqueRules;
 }
 
 async function maybeSaveRuleFromSelection(page) {
@@ -976,13 +990,6 @@ function formatDateTime(value) {
     hour: "2-digit",
     minute: "2-digit"
   });
-}
-
-function escapeMarkdownTable(value) {
-  return String(value || "")
-    .replace(/\|/g, "\\|")
-    .replace(/\r?\n/g, " ")
-    .trim();
 }
 
 function getOriginPattern(value) {

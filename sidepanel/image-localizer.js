@@ -283,7 +283,7 @@ const WebCollectorImageLocalizer = (() => {
       return urls.map((url) => ({ url, error: tr(options, "imageOriginUnauthorized"), reason: "origin" }));
     }
 
-    return Promise.all(urls.map(async (url) => {
+    return WebCollectorAsync.mapLimit(urls, 6, async (url) => {
       let response;
       try {
         response = await fetch(url, {
@@ -312,7 +312,7 @@ const WebCollectorImageLocalizer = (() => {
           reason: "unknown"
         };
       }
-    }));
+    });
   }
 
   async function ensureOptionalOrigins(origins, options) {
@@ -354,14 +354,13 @@ const WebCollectorImageLocalizer = (() => {
       throw new Error(tr(options, "createAssetsDirectoryFailed", error.message));
     }
     const replacementMap = new Map();
-    let index = 1;
-    for (const [url, image] of fetchedMap.entries()) {
-      const fileName = buildImageAssetFileName(url, image.type, index, options.buildTimestamp);
-      const blob = dataUrlToBlob(image.dataUrl);
-      await options.writeBlobToDirectory(assetDirectory, fileName, blob);
-      replacementMap.set(url, `assets/${fileName}`);
-      index += 1;
-    }
+    const entries = [...fetchedMap.entries()];
+    const results = await WebCollectorAsync.mapLimit(entries, 4, async ([url, image], index) => {
+      const fileName = buildImageAssetFileName(url, image.type, index + 1, options.buildTimestamp);
+      await options.writeBlobToDirectory(assetDirectory, fileName, dataUrlToBlob(image.dataUrl));
+      return [url, `assets/${fileName}`];
+    });
+    for (const [url, assetPath] of results) replacementMap.set(url, assetPath);
     return replacementMap;
   }
 
@@ -370,14 +369,13 @@ const WebCollectorImageLocalizer = (() => {
       throw new Error(tr(options, "downloadsUnsupportedShort"));
     }
     const replacementMap = new Map();
-    let index = 1;
-    for (const [url, image] of fetchedMap.entries()) {
-      const fileName = buildImageAssetFileName(url, image.type, index, options.buildTimestamp);
-      const blob = dataUrlToBlob(image.dataUrl);
-      await options.downloadBlob(blob, `${options.appName || "思源收藏插件"}/assets/${fileName}`);
-      replacementMap.set(url, `assets/${fileName}`);
-      index += 1;
-    }
+    const entries = [...fetchedMap.entries()];
+    const results = await WebCollectorAsync.mapLimit(entries, 4, async ([url, image], index) => {
+      const fileName = buildImageAssetFileName(url, image.type, index + 1, options.buildTimestamp);
+      await options.downloadBlob(dataUrlToBlob(image.dataUrl), `${options.appName || "思源收藏插件"}/assets/${fileName}`);
+      return [url, `assets/${fileName}`];
+    });
+    for (const [url, assetPath] of results) replacementMap.set(url, assetPath);
     return replacementMap;
   }
 

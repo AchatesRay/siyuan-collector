@@ -266,7 +266,7 @@ const WebCollectorImageHost = (() => {
       return failAll(tr("imgHostNeedDomain", null, "Qiniu requires a custom domain"));
     }
 
-    for (const file of files) {
+    const results = await WebCollectorAsync.mapLimit(files, 4, async (file) => {
       try {
         if (!file.blob || !file.blob.size) {
           const error = new Error("empty file");
@@ -278,10 +278,14 @@ const WebCollectorImageHost = (() => {
           error.reason = "tooLarge";
           throw error;
         }
-        uploaded[file.fileName] = await uploadSingle(file, config);
+        return { file, value: await uploadSingle(file, config) };
       } catch (error) {
-        failed.push({ file, text: describeError(error, options) });
+        return { file, text: describeError(error, options) };
       }
+    });
+    for (const item of results) {
+      if (item.text) failed.push({ file: item.file, text: item.text });
+      else uploaded[item.file.fileName] = item.value;
     }
     return { uploaded, failed, fatal: "" };
   }

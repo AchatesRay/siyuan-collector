@@ -112,7 +112,7 @@ console.log('[3/5] 脚本语法（node --check）');
 const jsFiles = [];
 (function walk(dir) {
   for (const ent of fs.readdirSync(abs(dir), { withFileTypes: true })) {
-    if (ent.name === 'node_modules' || ent.name.startsWith('.')) continue;
+    if (ent.name === 'node_modules' || ent.name === 'Output' || ent.name === 'build' || ent.name.startsWith('.')) continue;
     const r = path.posix.join(dir.replace(/\\/g, '/'), ent.name);
     if (ent.isDirectory()) walk(r);
     else if (ent.name.endsWith('.js') && !r.startsWith('tampermonkey/') && !r.startsWith('legacy/')) jsFiles.push(r);

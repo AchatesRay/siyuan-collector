@@ -101,5 +101,5 @@
 
 - **自动更新**：0.9.8 起脚本头带 `@updateURL`，油猴默认每天检查一次；想立即生效可在管理面板点该脚本的「检查更新」。
 - **手动更新**：用新的 `siyuan-collector.user.js` 再导入一次覆盖即可；设置与规则会保留。
-- **维护者发版**：改 `@version` 与脚本内 `SY_VERSION` → `node tools/check-userscript.js --tag vX.Y.Z` → `git tag vX.Y.Z && git push origin main --tags`，Actions 会自动建 Release（自检不通过则拒绝发布）。
+- **维护者发版**：改 `../tampermonkey/src/panel.js` 头部的 `@version` → `node tools/build-userscript.js` 重新生成单文件 → `node tools/check-userscript.js --tag vX.Y.Z` → `git tag vX.Y.Z && git push origin main --tags`，Actions 会先校验产物与源码同步，再建 Release（自检不通过则拒绝发布）。`siyuan-collector.user.js` 是压缩产物，不要手改。
 - **卸载**：Tampermonkey 管理面板里删除该脚本；若想连设置一起清掉，删除脚本前先在管理面板里清空该脚本的存储。
