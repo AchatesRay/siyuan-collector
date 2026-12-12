@@ -16,6 +16,7 @@ function renderIdleDiagnostics() {
 }
 
 function renderPreviewMode() {
+  setPageDomain("");
   elements.pageTitle.value = tr("pagePreviewTitle");
   elements.pageAccessNote.textContent = tr("filePreviewAccessNote");
   elements.pageUrl.textContent = location.href;
@@ -76,9 +77,23 @@ function formatFrameLabel(frame) {
   return count ? tr("frameLabelWithWordCount", [title, count.toLocaleString()]) : title;
 }
 
+function setPageDomain(url) {
+  if (!elements.pageDomain) return;
+  if (!url) {
+    elements.pageDomain.textContent = "—";
+    return;
+  }
+  try {
+    elements.pageDomain.textContent = new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    elements.pageDomain.textContent = "—";
+  }
+}
+
 function renderPage() {
   const page = state.page;
   hideHostAccessHelp();
+  setPageDomain(page.url);
   elements.pageTitle.value = page.title || tr("untitledPage");
   elements.pageUrl.href = page.url;
   elements.pageUrl.textContent = page.url;
@@ -95,6 +110,7 @@ function renderPage() {
 
 function renderPageError(message) {
   state.currentMatchedRules = [];
+  setPageDomain("");
   elements.pageTitle.value = tr("unsupportedPageTitle");
   elements.pageAccessNote.textContent = tr("pageErrorAccessNote");
   elements.pageUrl.textContent = "";
@@ -282,8 +298,11 @@ function updateAiDestination() {
 }
 
 function updateSaveButtonText() {
-  setButtonLabel(elements.saveToSiyuan, tr("saveButton"));
-  elements.saveToSiyuan.dataset.originalText = tr("saveButton");
+  const option = elements.notebookSelect?.selectedOptions?.[0];
+  const name = option && option.value ? option.textContent.trim() : "";
+  const label = name ? tr("saveToNotebook", name) : tr("saveButton");
+  setButtonLabel(elements.saveToSiyuan, label);
+  elements.saveToSiyuan.dataset.originalText = label;
 }
 
 function updateSaveProviderVisibility() {

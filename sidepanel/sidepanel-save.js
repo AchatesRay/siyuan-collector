@@ -58,6 +58,7 @@ function renderNotebookOptions() {
     option.value = "";
     option.textContent = tr("noNotebookOption");
     elements.notebookSelect.append(option);
+    updateSaveButtonText();
     return;
   }
 
@@ -78,6 +79,7 @@ function renderNotebookOptions() {
     state.settings.notebookId = elements.notebookSelect.value;
     saveSettings();
   }
+  updateSaveButtonText();
 }
 
 async function saveToSiyuan() {

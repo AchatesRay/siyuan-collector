@@ -56,6 +56,7 @@ var elements = {
   refreshPage: document.querySelector("#refreshPage"),
   pickBlock: document.querySelector("#pickBlock"),
   pageTitle: document.querySelector("#pageTitle"),
+  pageDomain: document.querySelector("#pageDomain"),
   pageAccessNote: document.querySelector("#pageAccessNote"),
   pageUrl: document.querySelector("#pageUrl"),
   frameSwitcher: document.querySelector("#frameSwitcher"),

@@ -88,6 +88,7 @@ function bindEvents() {
   bindSettingsInputs();
   elements.notebookSelect.addEventListener("change", async () => {
     state.settings.notebookId = elements.notebookSelect.value;
+    updateSaveButtonText();
     await saveSettings();
   });
   elements.allSitesAccess.addEventListener("change", toggleAllSitesAccess);

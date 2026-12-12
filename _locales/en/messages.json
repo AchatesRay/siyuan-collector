@@ -404,6 +404,12 @@
          }
       }
    },
+   "activityEmpty": {
+      "message": "No activity yet. Extraction, AI, and save results will appear here."
+   },
+   "activityTitle": {
+      "message": "Activity"
+   },
    "activityTab": {
       "message": "Status"
    },
@@ -2177,6 +2183,9 @@
    },
    "saveButton": {
       "message": "Save"
+   },
+   "saveToNotebook": {
+      "message": "Save to $1"
    },
    "saveFailedWithReason": {
       "message": "Save failed: $1",

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-i18n="sidepanelTitle">思源收藏插件</title>
     <link rel="stylesheet" href="sidepanel.css">
+    <link rel="stylesheet" href="sidepanel-a.css">
   </head>
   <body>
     <svg class="icon-sprite" aria-hidden="true">
@@ -79,15 +80,11 @@
 
     <header class="app-header">
       <div class="brand-row">
-        <span class="brand-mark" aria-hidden="true">
-          <svg class="icon"><use href="#icon-archive"></use></svg>
-        </span>
-        <div>
-          <div class="brand-title-row">
-            <h1>SiYuan Collector</h1>
-            <span class="brand-badge" data-i18n="brandBadge">思源收藏</span>
-            <span class="version-badge" id="versionBadge">v1.0.0</span>
-          </div>
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div class="brand-title-row">
+          <h1 data-i18n="sidepanelTitle">思源收藏插件</h1>
+          <span class="brand-badge" data-i18n="brandBadge" hidden>思源收藏</span>
+          <span class="version-badge" id="versionBadge" hidden>v1.0.0</span>
         </div>
       </div>
       <div class="header-actions">
@@ -109,115 +106,113 @@
     </section>
 
     <main>
-      <section class="quickbar">
-        <div class="quick-actions">
-          <button class="secondary-button with-icon" id="refreshPage" type="button">
-            <svg class="icon"><use href="#icon-refresh"></use></svg>
-            <span data-i18n="extractButton">提取</span>
-          </button>
-          <button class="secondary-button with-icon" id="pickBlock" type="button">
-            <svg class="icon"><use href="#icon-pointer"></use></svg>
-            <span data-i18n="pickBlockButton">选取</span>
-          </button>
-          <button class="secondary-button with-icon" id="organizeAi" type="button">
-            <svg class="icon"><use href="#icon-spark"></use></svg>
-            <span data-i18n="organizeAiButton">AI</span>
-          </button>
-          <button class="primary-button with-icon" id="saveToSiyuan" type="button">
-            <svg class="icon"><use href="#icon-save"></use></svg>
-            <span data-i18n="saveButton">保存</span>
-          </button>
+      <section class="page-panel" id="pagePanel">
+        <div class="page-head">
+          <div class="meta-line">
+            <span class="meta-domain" id="pageDomain">—</span>
+            <i aria-hidden="true">·</i>
+            <span id="wordCount">0 字</span>
+            <i aria-hidden="true">·</i>
+            <span id="confidenceText" data-i18n="confidenceEmpty">置信度 -</span>
+          </div>
+          <input type="text" id="pageTitle" class="page-title-input" value="等待提取当前页面" placeholder="页面标题" spellcheck="false" data-i18n-value="pageTitleWaiting" data-i18n-placeholder="pageTitlePlaceholder">
         </div>
-        <p class="workflow-status">
-          <span data-i18n="localExtractStatus">本地提取</span>
-          <span aria-hidden="true">·</span>
-          <span id="aiStatus" data-i18n="aiIdleStatus">未发送 AI</span>
-          <span aria-hidden="true">·</span>
-          <span id="saveTargetsHint" class="ok">当前将保存到：思源 API</span>
-        </p>
+
+        <div class="tabs" role="tablist" aria-label="预览模式" data-i18n-aria-label="previewModeAria">
+          <button class="tab active" type="button" data-tab="raw" data-i18n="originalTab">原文</button>
+          <button class="tab" type="button" data-tab="summary" data-i18n="summaryTab">摘要</button>
+          <button class="tab" type="button" data-tab="points" data-i18n="aiExtractTab">AI 提炼</button>
+          <div class="raw-mode" id="rawModeControls">
+            <button class="raw-mode-button active" id="rawPreviewMode" type="button" data-i18n="previewMode">预览</button>
+            <button class="raw-mode-button" id="rawEditMode" type="button" data-i18n="editMode">编辑</button>
+            <button class="raw-mode-button" id="convertToImageHost" type="button" hidden data-i18n="imgHostConvertButton">转到图床</button>
+          </div>
+        </div>
+
+        <div class="article-body">
+          <textarea class="raw-editor" id="rawEditor" spellcheck="false" hidden></textarea>
+          <article class="preview" id="previewText" data-i18n="previewInitialText">打开普通网页后点击“提取”，插件会在本地提取正文。</article>
+        </div>
+
+        <details class="tech-details" id="techDetails">
+          <summary data-i18n="techDetailsSummary">提取详情</summary>
+          <div class="tech-body">
+            <p class="permission-note" id="pageAccessNote" data-i18n="pageAccessNote">DOM 提取需要从扩展图标打开侧边栏，并在需要时授权当前网站。</p>
+            <a id="pageUrl" class="page-url" href="#" target="_blank" rel="noreferrer"></a>
+            <div class="frame-switcher" id="frameSwitcher" hidden>
+              <button class="ghost-button frame-button" id="previousFrame" type="button" title="上一个框架" data-i18n="previousFrame" data-i18n-title="previousFrame">上一个</button>
+              <span id="frameLabel" data-i18n="mainFrame">主框架</span>
+              <button class="ghost-button frame-button" id="nextFrame" type="button" title="下一个框架" data-i18n="nextFrame" data-i18n-title="nextFrame">下一个</button>
+              <button class="ghost-button frame-button icon-only" id="refreshFrames" type="button" title="刷新框架列表" data-i18n-title="refreshFrames">
+                <svg class="icon"><use href="#icon-refresh"></use></svg>
+              </button>
+            </div>
+            <div class="page-diagnostics">
+              <p class="rule-debug" id="ruleDebug" data-i18n="ruleDebugEmpty">匹配规则：-</p>
+              <div class="metric-row">
+                <span id="extractSource">正文提取：-</span>
+              </div>
+            </div>
+            <div class="rule-switcher" id="ruleSwitcher" hidden>
+              <label for="currentRuleSelect" data-i18n="currentRuleLabel">当前规则</label>
+              <select id="currentRuleSelect"></select>
+              <button class="secondary-button compact-button" id="currentRulesButton" type="button" data-i18n="manageButton">管理</button>
+            </div>
+            <div class="confidence" id="confidenceBox">
+              <div class="confidence-label">
+                <span id="extractHint" data-i18n="extractHintIdle">未开始</span>
+              </div>
+              <div class="bar"><span id="confidenceBar"></span></div>
+            </div>
+            <details class="inline-help" id="hostAccessHelp" hidden>
+              <summary data-i18n="hostAccessSummary">打开授权方式</summary>
+              <div class="inline-help-body">
+                <p id="hostAccessText" data-i18n="hostAccessDefault">当前网站需要授权后才能提取。</p>
+                <ol>
+                  <li data-i18n="hostAccessStep1">点击浏览器地址栏右侧的扩展图标。</li>
+                  <li data-i18n="hostAccessStep2">找到思源收藏插件。</li>
+                  <li data-i18n="hostAccessStep3">允许此扩展访问当前网站。</li>
+                  <li data-i18n="hostAccessStep4">回到侧边栏点击“提取”。</li>
+                </ol>
+                <button class="secondary-button full-button" id="requestHostAccess" type="button" data-i18n="requestHostAccessButton">尝试请求授权</button>
+              </div>
+            </details>
+            <p class="tech-status">
+              <span id="aiStatus" data-i18n="aiIdleStatus">未发送 AI</span>
+              <span id="saveTargetsHint" class="ok">当前将保存到：思源 API</span>
+            </p>
+          </div>
+        </details>
       </section>
 
-      <section class="panel save-result-panel" id="saveResultPanel" hidden>
-        <div class="panel-title">
-          <span class="title-icon"><svg class="icon"><use href="#icon-save"></use></svg></span>
-          <h2 data-i18n="saveResultTitle">保存结果</h2>
-          <button class="ghost-button icon-only save-result-close" id="closeSaveResult" type="button" title="关闭保存结果" aria-label="关闭保存结果" data-i18n-title="closeButton" data-i18n-aria-label="closeButton">×</button>
+      <section class="save-result-panel" id="saveResultPanel" hidden>
+        <div class="save-result-head">
+          <span class="save-result-title" data-i18n="saveResultTitle">保存结果</span>
+          <button class="icon-button" id="closeSaveResult" type="button" title="关闭保存结果" aria-label="关闭保存结果" data-i18n-title="closeButton" data-i18n-aria-label="closeButton">×</button>
         </div>
         <p class="save-result-summary" id="saveResultSummary"></p>
         <div class="save-result-details" id="saveResultDetails"></div>
       </section>
 
-      <section class="panel page-panel">
-        <div class="panel-title">
-          <span class="title-icon"><svg class="icon"><use href="#icon-page"></use></svg></span>
-          <h2 data-i18n="currentPageTitle">当前页面</h2>
-        </div>
-        <p class="permission-note" id="pageAccessNote" data-i18n="pageAccessNote">
-          DOM 提取需要从扩展图标打开侧边栏，并在需要时授权当前网站。
-        </p>
-        <input type="text" id="pageTitle" class="page-title-input" value="等待提取当前页面" placeholder="页面标题" spellcheck="false" data-i18n-value="pageTitleWaiting" data-i18n-placeholder="pageTitlePlaceholder">
-        <a id="pageUrl" class="page-url" href="#" target="_blank" rel="noreferrer"></a>
-        <div class="frame-switcher" id="frameSwitcher" hidden>
-          <button class="ghost-button frame-button" id="previousFrame" type="button" title="上一个框架" data-i18n="previousFrame" data-i18n-title="previousFrame">上一个</button>
-          <span id="frameLabel" data-i18n="mainFrame">主框架</span>
-          <button class="ghost-button frame-button" id="nextFrame" type="button" title="下一个框架" data-i18n="nextFrame" data-i18n-title="nextFrame">下一个</button>
-          <button class="ghost-button frame-button icon-only" id="refreshFrames" type="button" title="刷新框架列表" data-i18n-title="refreshFrames">
-            <svg class="icon"><use href="#icon-refresh"></use></svg>
-          </button>
-        </div>
-        <div class="page-diagnostics">
-          <p class="rule-debug" id="ruleDebug" data-i18n="ruleDebugEmpty">匹配规则：-</p>
-          <div class="metric-row">
-            <span id="extractSource">正文提取：-</span>
-            <span id="wordCount">0 字</span>
-          </div>
-        </div>
-        <div class="rule-switcher" id="ruleSwitcher" hidden>
-          <label for="currentRuleSelect" data-i18n="currentRuleLabel">当前规则</label>
-          <select id="currentRuleSelect"></select>
-          <button class="secondary-button compact-button" id="currentRulesButton" type="button" data-i18n="manageButton">管理</button>
-        </div>
-        <div class="confidence" id="confidenceBox">
-          <div class="confidence-label">
-            <span id="confidenceText" data-i18n="confidenceEmpty">置信度 -</span>
-            <span id="extractHint" data-i18n="extractHintIdle">未开始</span>
-          </div>
-          <div class="bar"><span id="confidenceBar"></span></div>
-        </div>
-        <details class="inline-help" id="hostAccessHelp" hidden>
-          <summary data-i18n="hostAccessSummary">打开授权方式</summary>
-          <div class="inline-help-body">
-            <p id="hostAccessText" data-i18n="hostAccessDefault">当前网站需要授权后才能提取。</p>
-            <ol>
-              <li data-i18n="hostAccessStep1">点击浏览器地址栏右侧的扩展图标。</li>
-              <li data-i18n="hostAccessStep2">找到思源收藏插件。</li>
-              <li data-i18n="hostAccessStep3">允许此扩展访问当前网站。</li>
-              <li data-i18n="hostAccessStep4">回到侧边栏点击“提取”。</li>
-            </ol>
-            <button class="secondary-button full-button" id="requestHostAccess" type="button" data-i18n="requestHostAccessButton">尝试请求授权</button>
-          </div>
-        </details>
-      </section>
-
-      <section class="panel preview-panel">
-        <div class="panel-title preview-title">
-          <span class="title-icon"><svg class="icon"><use href="#icon-eye"></use></svg></span>
-          <h2 data-i18n="contentPreviewTitle">内容预览</h2>
-        </div>
-        <div class="tabs" role="tablist" aria-label="预览模式" data-i18n-aria-label="previewModeAria">
-          <button class="tab" type="button" data-tab="summary" data-i18n="summaryTab">摘要</button>
-          <button class="tab" type="button" data-tab="points" data-i18n="aiExtractTab">AI 提炼</button>
-          <button class="tab active" type="button" data-tab="raw" data-i18n="originalTab">原文</button>
-        </div>
-        <div class="raw-mode" id="rawModeControls">
-          <button class="raw-mode-button active" id="rawPreviewMode" type="button" data-i18n="previewMode">预览</button>
-          <button class="raw-mode-button" id="rawEditMode" type="button" data-i18n="editMode">编辑</button>
-          <button class="raw-mode-button" id="convertToImageHost" type="button" hidden data-i18n="imgHostConvertButton">转到图床</button>
-        </div>
-        <textarea class="raw-editor" id="rawEditor" spellcheck="false" hidden></textarea>
-        <article class="preview" id="previewText" data-i18n="previewInitialText">打开普通网页后点击“提取”，插件会在本地提取正文。</article>
-      </section>
-
+      <footer class="actionbar">
+        <button class="action-button" id="refreshPage" type="button" title="提取" data-i18n-title="extractButton" aria-label="提取">
+          <svg class="icon"><use href="#icon-refresh"></use></svg>
+          <span class="sr-only" data-i18n="extractButton">提取</span>
+        </button>
+        <button class="action-button" id="pickBlock" type="button" title="选取" data-i18n-title="pickBlockButton" aria-label="选取">
+          <svg class="icon"><use href="#icon-pointer"></use></svg>
+          <span class="sr-only" data-i18n="pickBlockButton">选取</span>
+        </button>
+        <button class="action-button" id="organizeAi" type="button" title="AI 整理" data-i18n-title="organizeAiButton" aria-label="AI 整理">
+          <svg class="icon"><use href="#icon-spark"></use></svg>
+          <span class="sr-only" data-i18n="organizeAiButton">AI</span>
+        </button>
+        <span class="spacer"></span>
+        <button class="primary-button" id="saveToSiyuan" type="button">
+          <svg class="icon"><use href="#icon-save"></use></svg>
+          <span data-i18n="saveButton">保存</span>
+        </button>
+      </footer>
     </main>
 
     <div class="current-rule-popover" id="currentRulePopover" role="dialog" aria-modal="true" aria-label="当前页面规则" data-i18n-aria-label="currentPageRulesTitle" hidden>
@@ -519,10 +514,14 @@
         </section>
 
         <section class="settings-pane activity" data-settings-pane="activity">
-          <div class="button-row">
-            <button class="secondary-button danger-button" id="clearActivity" type="button" data-i18n="clearActivity">清空记录</button>
+          <div class="section-heading compact">
+            <div>
+              <h2 data-i18n="activityTitle">使用记录</h2>
+            </div>
+            <button class="text-button danger-text" id="clearActivity" type="button" data-i18n="clearActivity">清空记录</button>
           </div>
           <ul id="activityList"></ul>
+          <p class="empty-hint" id="activityEmpty" data-i18n="activityEmpty">暂无记录。提取、整理与保存的结果会显示在这里。</p>
         </section>
       </aside>
     </div>

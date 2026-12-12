@@ -2,7 +2,7 @@
 // @name         思源收藏（油猴版）
 // @name:en      SiYuan Collector (Userscript)
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.12
+// @version      0.9.13
 // @updateURL    https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @downloadURL  https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @description  抓取网页正文与图片，一键存入本机思源笔记
@@ -26,12 +26,12 @@
  * content/content-extract.js、content/block-picker.js
  * ========================================================================== */
 (function () {
-  const SY_BUILD_STAMP = "2026-12-07T15:20:00.000Z";
+  const SY_BUILD_STAMP = "2026-12-12T00:00:00.000Z";
 
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.12";
+  const SY_VERSION = "0.9.13";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
@@ -197,6 +197,9 @@
   const SY_MESSAGES = {
     zh_CN: {
       panelTitle: "思源收藏",
+      moreActions: "更多操作",
+      backToClip: "返回剪藏",
+      btnSavePrefix: "存入",
       panelSubtitle: "油猴版 · 剪藏到思源笔记",
       launcherTitle: "思源收藏：点击打开面板，长按拖动换位置",
       statusUnconfigured: "未配置",
@@ -234,6 +237,7 @@
       labelLanguage: "界面语言",
       labelSiYuanUrl: "思源地址",
       labelSiYuanToken: "访问令牌（Token）",
+      tokenOptionalPlaceholder: "留空表示无需令牌",
       labelMetaSection: "写入正文前的出处信息",
       labelMetaSource: "来源站点",
       labelMetaAuthor: "作者",
@@ -350,6 +354,9 @@
     },
     en: {
       panelTitle: "SiYuan Collector",
+      moreActions: "More actions",
+      backToClip: "Back to clip",
+      btnSavePrefix: "Save to",
       panelSubtitle: "Userscript · clip into SiYuan",
       launcherTitle: "SiYuan Collector: click to open, long-press to drag",
       statusUnconfigured: "Not configured",
@@ -387,6 +394,7 @@
       labelLanguage: "Language",
       labelSiYuanUrl: "SiYuan URL",
       labelSiYuanToken: "Access token",
+      tokenOptionalPlaceholder: "Leave empty if no token",
       labelMetaSection: "Source info above the content",
       labelMetaSource: "Site",
       labelMetaAuthor: "Author",
@@ -1610,135 +1618,223 @@
   const SY_PANEL_CSS = `
   :host { all: initial; }
   * { box-sizing: border-box; }
-  .wrap { font: 13px/1.55 -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif; color: #3B3E43; }
-  .panel { position: fixed; top: 12px; right: 12px; width: 384px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); display: flex;
-    flex-direction: column; pointer-events: auto; background: #F7F6F6; border: 1px solid #E2DFDE; border-radius: 12px;
-    overflow: hidden; box-shadow: 0 12px 40px rgba(30, 20, 20, .22); }
-  .panel.collapsed .tabs, .panel.collapsed .body { display: none; }
-  .head { display: flex; align-items: center; gap: 8px; padding: 9px 10px; background: #3B3E43; color: #F7F6F6; }
-  .head .logo { width: 22px; height: 22px; border-radius: 6px; background: #DA3939; color: #fff;
-    display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
-  .head .title { font-weight: 600; font-size: 13px; }
-  .head .badge { margin-left: auto; font-size: 11px; padding: 2px 7px; border-radius: 999px;
-    background: rgba(255,255,255,.14); color: #F7F6F6; white-space: nowrap; }
-  .head .badge.ok { background: #DA3939; }
-  .head button { border: 0; background: transparent; color: #F7F6F6; cursor: pointer; font-size: 15px;
-    line-height: 1; padding: 3px 6px; border-radius: 6px; }
-  .head button:hover { background: rgba(255,255,255,.14); }
-  .tabs { display: flex; background: #EFEDEC; border-bottom: 1px solid #E2DFDE; }
-  .tabs button { flex: 1; border: 0; background: transparent; padding: 8px 4px; cursor: pointer;
-    font: inherit; color: #6B6F76; border-bottom: 2px solid transparent; }
-  .tabs button.active { color: #DA3939; border-bottom-color: #DA3939; font-weight: 600; background: #F7F6F6; }
-  .body { overflow: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
-  .pane { display: none; flex-direction: column; gap: 10px; }
+  [hidden] { display: none !important; }
+  .wrap {
+    --bg: #faf9f7;
+    --soft: #f4f1ec;
+    --soft-strong: #efeae2;
+    --ink: #1e1d1b;
+    --muted: #8b8680;
+    --line: #e7e2db;
+    --line-soft: #efebe5;
+    --accent: #c0392b;
+    --green: #2f6b4f;
+    --danger: #b42318;
+    --font: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font: 13px/1.55 var(--font);
+    color: var(--ink);
+  }
+  .panel { position: fixed; top: 12px; right: 12px; width: 360px; max-width: calc(100vw - 24px);
+    height: min(720px, calc(100vh - 24px)); display: flex; flex-direction: column; pointer-events: auto;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 18px 44px rgba(30, 29, 27, .16); }
+  .panel.collapsed { height: auto; }
+  .panel.collapsed .body, .panel.collapsed .foot, .panel.collapsed .menu, .panel.collapsed .more { display: none; }
+  .panel:not([data-pane="clip"]) .foot { display: none; }
+
+  .head { display: flex; align-items: center; gap: 7px; flex: none; height: 44px; padding: 0 8px 0 14px;
+    background: var(--bg); border-bottom: 1px solid var(--line); }
+  .brand-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+  .head .title { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 500; letter-spacing: .04em; color: #6f6a63;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .head .badge { flex: none; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+  .head .badge.ok { color: var(--green); }
+  .head button { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent;
+    color: var(--muted); display: grid; place-items: center; cursor: pointer; font: 15px/1 var(--font); }
+  .head button:hover { background: var(--soft-strong); color: var(--ink); }
+  .head .back { font-size: 16px; }
+  .head .more { font-size: 17px; letter-spacing: 1px; }
+
+  .menu { position: absolute; top: 46px; right: 10px; z-index: 6; min-width: 138px; padding: 4px;
+    display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    box-shadow: 0 10px 26px rgba(30, 29, 27, .14); }
+  .menu button { padding: 8px 10px; border: 0; border-radius: 7px; background: transparent; color: var(--ink);
+    text-align: left; font: 12.5px/1.4 var(--font); cursor: pointer; }
+  .menu button:hover { background: var(--soft); }
+
+  .body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .pane { display: none; flex: 1; min-height: 0; flex-direction: column; overflow-y: auto; }
   .pane.active { display: flex; }
-  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6B6F76; }
-  input[type=text], input[type=password], select, textarea { width: 100%; padding: 6px 8px; border: 1px solid #DCD8D7;
-    border-radius: 7px; background: #fff; color: #3B3E43; font: inherit; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid rgba(218,57,57,.3); border-color: #DA3939; }
-  textarea { min-height: 190px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 12px; line-height: 1.6; }
-  .row { display: flex; gap: 8px; align-items: center; }
+  .pane::-webkit-scrollbar { width: 6px; }
+  .pane::-webkit-scrollbar-thumb { background: #ddd7ce; border-radius: 3px; }
+
+  .pane[data-pane="clip"] { padding: 18px 20px 8px; gap: 6px; overflow: hidden; }
+  .title-input { width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink);
+    font: 500 18px/1.45 var(--font); text-wrap: balance; resize: none; overflow: hidden; min-height: 29px; }
+  .title-input:focus { outline: none; }
+  .title-input::placeholder { color: #b6b0a8; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 2px 0 9px;
+    border-bottom: 1px solid var(--line-soft); font-size: 11px; color: var(--muted); }
+  .meta span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta .sep { color: #b0a89f; }
+  .hint.clip-info { flex: none; margin: 2px 0 0; padding: 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .paper-body { flex: 1; min-height: 0; display: flex; }
+  textarea.content { width: 100%; flex: 1; min-height: 110px; padding: 12px 0; border: 0; background: transparent;
+    color: var(--ink); font: 13.5px/1.8 var(--font); resize: none; }
+  textarea.content:focus { outline: none; }
+
+  .notebook-row { flex: none; display: flex; align-items: center; gap: 8px; padding: 9px 0 8px;
+    border-top: 1px solid var(--line-soft); font-size: 11px; color: var(--muted); }
+  .notebook-row > span { flex: none; }
+  .notebook-row select { flex: 1; min-width: 0; padding: 2px 0; border: 0; background: transparent;
+    color: var(--ink); font: 11.5px/1.4 var(--font); text-align: right; }
+  .notebook-row select:focus { outline: none; }
+  .notebook-row button { flex: none; padding: 2px 0; border: 0; background: transparent; color: var(--muted);
+    font: 11px/1.4 var(--font); cursor: pointer; }
+  .notebook-row button:hover { color: var(--ink); }
+
+  .foot { flex: none; display: flex; align-items: center; gap: 2px; padding: 10px 14px 12px;
+    border-top: 1px solid var(--line); background: var(--bg); }
+  .foot .ghost { padding: 0 10px; height: 32px; border: 0; border-radius: 8px; background: transparent;
+    color: var(--muted); font: 12px/1 var(--font); cursor: pointer; white-space: nowrap; }
+  .foot .ghost:hover { background: var(--soft-strong); color: var(--ink); }
+  .foot .ghost:disabled { opacity: .5; cursor: not-allowed; }
+  .foot .save { margin-left: auto; height: 34px; min-width: 118px; max-width: 190px; padding: 0 16px;
+    border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff;
+    font: 12.5px/1 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .foot .save:hover { background: #000; border-color: #000; }
+  .foot .save:disabled { background: #b8b3ac; border-color: #b8b3ac; opacity: 1; cursor: not-allowed; }
+
+  .pane[data-pane="settings"], .pane[data-pane="rules"], .pane[data-pane="logs"] { padding-bottom: 20px; }
+  .section-title { padding: 16px 20px 8px; font-size: 11px; font-weight: 400; letter-spacing: .12em; color: var(--muted); }
+  .pane[data-pane="settings"] label.field { display: flex; align-items: center; gap: 12px; min-height: 46px;
+    padding: 0 20px; border-bottom: 1px solid var(--line-soft); font-size: 13.5px; color: var(--ink); }
+  .pane[data-pane="settings"] label.field > span:first-child { flex: none; }
+  .pane[data-pane="settings"] label.field input,
+  .pane[data-pane="settings"] label.field select { flex: 1; min-width: 0; padding: 4px 0; border: 0;
+    background: transparent; color: var(--ink); font: 13px/1.4 var(--font); text-align: right; }
+  .pane[data-pane="settings"] label.field input:focus,
+  .pane[data-pane="settings"] label.field select:focus { outline: none; box-shadow: 0 1px 0 var(--accent); }
+  .pane[data-pane="settings"] label.field input::placeholder { color: #b6b0a8; }
+  .pane[data-pane="settings"] .hint:not([data-el]) { display: none; }
+
+  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px;
+    border-bottom: 1px solid var(--line-soft); font-size: 13px; color: var(--ink); }
+  .check > span { flex: 1; min-width: 0; }
+  .check input[type="checkbox"] { order: 2; flex: none; width: 34px; height: 20px; min-height: 20px; margin: 0 0 0 auto;
+    padding: 0; border: 0; border-radius: 10px; background: #ddd7ce; appearance: none; -webkit-appearance: none;
+    position: relative; cursor: pointer; transition: background .16s; }
+  .check input[type="checkbox"]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+    border-radius: 50%; background: #fff; transition: left .16s; }
+  .check input[type="checkbox"]:checked { background: #26241f; }
+  .check input[type="checkbox"]:checked::after { left: 16px; }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding: 2px 20px 10px; }
+  .checks .check { min-height: 34px; padding: 0; border-bottom: 0; font-size: 12.5px; }
+  .rule-card .check { min-height: 0; padding: 0; border: 0; gap: 4px; font-size: 11px; }
+  .rule-card .check input[type="checkbox"] { width: 14px; height: 14px; min-height: 14px; border-radius: 3px; }
+  .rule-card .check input[type="checkbox"]::after { display: none; }
+  .rule-card .check input[type="checkbox"]:checked { background: #26241f; }
+  .checks .check input[type="checkbox"] { order: 0; width: 16px; height: 16px; min-height: 16px; margin: 0 6px 0 0; border-radius: 4px; }
+  .checks .check input[type="checkbox"]::after { display: none; }
+  .checks .check input[type="checkbox"]:checked { background: #26241f; }
+  .checks .check input[type="checkbox"]:checked::before { content: ""; position: absolute; left: 5px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+  .hint { margin: 0; padding: 10px 20px; font-size: 11.5px; line-height: 1.6; color: var(--muted);
+    white-space: pre-wrap; word-break: break-word; }
+  .hint.err { color: var(--danger); }
+  .pane[data-pane="rules"] .hint, .pane[data-pane="logs"] .hint { padding: 8px 20px; }
+
+  .row { display: flex; align-items: center; gap: 8px; }
   .row > * { min-width: 0; }
   .grow { flex: 1; }
-  button.btn { padding: 7px 10px; border: 1px solid #DCD8D7; border-radius: 8px; background: #fff;
-    color: #3B3E43; cursor: pointer; font: inherit; white-space: nowrap; }
-  button.btn:hover { border-color: #DA3939; color: #DA3939; }
-  button.btn.primary { background: #DA3939; border-color: #DA3939; color: #fff; font-weight: 600; }
-  button.btn.primary:hover { background: #C22F2F; color: #fff; }
-  button.btn:disabled { opacity: .55; cursor: not-allowed; }
-  .hint { font-size: 11.5px; color: #85898F; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
-  .hint.err { color: #B02A2A; }
-  .section-title { font-size: 12px; font-weight: 600; color: #3B3E43; padding-top: 2px; }
-  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font-size: 11.5px; color: #6B6F76; }
-  .meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: 12px; color: #3B3E43; }
-  .check { display: flex; gap: 6px; align-items: center; font-size: 12px; }
-  .result { border-radius: 9px; padding: 8px 9px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
-  .result.ok { background: rgba(218,57,57,.07); border: 1px solid rgba(218,57,57,.35); }
-  .result.err { background: #FDF2F2; border: 1px solid #E8B4B4; color: #8A2A2A; }
-  .result .detail { color: #6B6F76; font-size: 11.5px; word-break: break-all; }
-  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #3B3E43;
-    color: #fff; padding: 6px 13px; border-radius: 999px; font-size: 12px; opacity: 0; transition: opacity .18s;
-    pointer-events: none; max-width: 80vw; pointer-events: none; }
-  .toast.show { opacity: .96; }
-  .toast.err { background: #B02A2A; }
-  .rule-card { background: #fff; border: 1px solid #E7E3E2; border-radius: 9px; padding: 8px 9px;
-    display: flex; flex-direction: column; gap: 5px; }
+  button.btn { height: 32px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: #fff; color: var(--ink); font: 12px/1 var(--font); white-space: nowrap; cursor: pointer; }
+  button.btn:hover { border-color: var(--ink); }
+  button.btn.primary { border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 500; }
+  button.btn.primary:hover { background: #000; border-color: #000; }
+  button.btn:disabled { opacity: .5; cursor: not-allowed; }
+  .pane[data-pane="settings"] button.btn.primary { align-self: flex-end; margin: 12px 20px 0; }
+  .pane[data-pane="settings"] .pane-actions { display: flex; justify-content: flex-end; padding: 12px 20px 0; }
+  .pane[data-pane="rules"] .row { padding: 12px 20px 0; }
+  .pane[data-pane="rules"] > button.btn { display: block; margin: 10px 20px 0 auto; }
+
+  .result { margin: 4px 0 2px; padding: 9px 11px; border-radius: 9px; display: flex; flex-direction: column; gap: 4px;
+    font-size: 12px; }
+  .result.ok { background: #f2f7f4; border: 1px solid #cfe2d7; }
+  .result.err { background: #fdf2f2; border: 1px solid #e8b4b4; color: #8a2a2a; }
+  .result .detail { font-size: 11.5px; color: var(--muted); word-break: break-all; white-space: pre-wrap; }
+
+  .rule-card { margin: 0 20px 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;
+    border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .rule-card.current-match { border-color: #e3c9c4; background: #fdf8f7; }
   .rule-card .rule-head { display: flex; align-items: center; gap: 6px; }
-  .rule-card .rule-name { font-weight: 600; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .rule-card .rule-ops { margin-left: auto; display: flex; gap: 8px; align-items: center; font-size: 11.5px; color: #6B6F76; }
-  .rule-card .rule-ops button { border: 0; background: transparent; color: #B02A2A; cursor: pointer; font: inherit; padding: 0; }
-  .rule-card code { font-size: 11px; color: #6B6F76; word-break: break-all; }
-  .log-item { display: flex; gap: 6px; font-size: 11.5px; color: #6B6F76; border-bottom: 1px dashed #E7E3E2; padding: 4px 0; }
-  .log-item .time { flex: none; color: #9A9EA4; }
-  .log-item span:last-child {
-    white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-  .result .detail { white-space: pre-wrap; }
-  .log-item.err { color: #8A2A2A; }
-  .launcher { position: fixed; right: 18px; bottom: 18px; width: 42px; height: 42px; border-radius: 50%;
-    background: #DA3939; color: #fff; display: grid; place-items: center; cursor: pointer;
-    font: 700 16px/1 -apple-system, "PingFang SC", system-ui, sans-serif;
-    box-shadow: 0 6px 18px rgba(218,57,57,.42); border: 2px solid #fff; user-select: none; pointer-events: auto;
-    -webkit-touch-callout: none; }
-  .launcher:hover { background: #C22F2F; }
-  .launcher.dragging { opacity: .8; transform: scale(1.1); transition: transform .15s ease; }
+  .rule-card .rule-name { font-size: 12.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rule-card .rule-ops { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+  .rule-card .rule-ops button { padding: 0; border: 0; background: transparent; color: var(--danger); font: inherit; cursor: pointer; }
+  .rule-card code { font-size: 10.5px; color: var(--muted); word-break: break-all; }
+
+  .log-item { display: flex; gap: 8px; padding: 7px 20px; border-bottom: 1px solid var(--line-soft);
+    font-size: 11.5px; color: var(--muted); }
+  .log-item .time { flex: none; color: #a49e96; }
+  .log-item span:last-child { flex: 1; min-width: 0; white-space: pre-wrap; word-break: break-word;
+    font-family: var(--font); }
+  .log-item.err { color: var(--danger); }
+
+  .pane[data-pane="logs"] .row { padding: 12px 20px 0; }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 7px 14px;
+    border-radius: 999px; background: #1e1d1b; color: #fff; font: 12px/1.4 var(--font); opacity: 0;
+    transition: opacity .18s; pointer-events: none; max-width: 80vw; }
+  .toast.show { opacity: .96; }
+  .toast.err { background: #8a2a2a; }
+
+  .launcher { position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; background: #c0392b; color: #fff; cursor: pointer;
+    font: 600 14px/1 var(--font); border: 0; pointer-events: auto; user-select: none; -webkit-touch-callout: none;
+    box-shadow: 0 8px 22px rgba(192, 57, 43, .28); }
+  .launcher:hover { background: #a93226; }
+  .launcher.dragging { opacity: .85; transform: scale(1.06); transition: transform .15s ease; }
   `;
 
   function syPanelHtml() {
     return `
   <div class="wrap">
-    <div class="panel" data-panel>
+    <div class="panel" data-panel data-pane="clip">
       <div class="head">
-        <span class="logo">思</span>
+        <button type="button" class="back" data-act="back" hidden>←</button>
+        <span class="brand-dot"></span>
         <span class="title" data-el="panel-title"></span>
         <span class="badge" data-el="status"></span>
-        <button type="button" data-act="minimize" title="收起">–</button>
-        <button type="button" data-act="close" title="关闭">×</button>
+        <button type="button" class="more" data-act="menu">⋯</button>
+        <button type="button" data-act="minimize">–</button>
+        <button type="button" data-act="close">×</button>
       </div>
-      <div class="tabs" data-el="tabs">
-        <button type="button" class="active" data-tab="clip"></button>
-        <button type="button" data-tab="rules"></button>
-        <button type="button" data-tab="settings"></button>
-        <button type="button" data-tab="logs"></button>
+      <div class="menu" data-el="menu" hidden>
+        <button type="button" data-menu-tab="rules" data-i18n="tabRules"></button>
+        <button type="button" data-menu-tab="settings" data-i18n="tabSettings"></button>
+        <button type="button" data-menu-tab="logs" data-i18n="tabLogs"></button>
       </div>
       <div class="body">
         <div class="pane active" data-pane="clip">
-          <label class="field"><span data-i18n="labelTitle"></span>
-            <input type="text" data-el="title">
-          </label>
+          <textarea class="title-input" data-el="title" rows="1" spellcheck="false"></textarea>
           <div class="meta" data-el="meta"></div>
-          <div class="row">
-            <button type="button" class="btn grow" data-act="extract"></button>
-            <button type="button" class="btn" data-act="pick"></button>
+          <div class="hint clip-info" data-el="extract-info"></div>
+          <div class="paper-body">
+            <textarea class="content" data-el="markdown" spellcheck="false"></textarea>
           </div>
-          <div class="hint" data-el="extract-info"></div>
-          <label class="field"><span data-i18n="labelContent"></span>
-            <textarea data-el="markdown" spellcheck="false"></textarea>
-          </label>
-          <label class="field"><span data-i18n="labelNotebook"></span>
-            <div class="row">
-              <select class="grow" data-el="notebook"></select>
-              <button type="button" class="btn" data-act="refresh-notebooks"></button>
-            </div>
-          </label>
-          <label class="field"><span data-i18n="labelSavePath"></span>
-            <input type="text" data-el="save-path">
-          </label>
-          <label class="field"><span data-i18n="labelTitleTemplate"></span>
-            <input type="text" data-el="title-template">
-          </label>
-          <div class="hint" data-i18n="labelTemplateHint"></div>
-          <label class="check"><input type="checkbox" data-el="localize-images"><span data-i18n="labelLocalizeImages"></span></label>
-          <button type="button" class="btn primary" data-act="save"></button>
           <div class="result" data-el="result" hidden></div>
+          <div class="notebook-row">
+            <span data-i18n="labelNotebook"></span>
+            <select data-el="notebook"></select>
+            <button type="button" data-act="refresh-notebooks"></button>
+          </div>
         </div>
 
         <div class="pane" data-pane="rules">
           <div class="section-title" data-i18n="rulesForSite"></div>
-          <div data-el="site-rules" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div data-el="site-rules" style="display:flex;flex-direction:column;"></div>
           <div class="section-title" data-i18n="rulesAll"></div>
-          <div data-el="all-rules" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div data-el="all-rules" style="display:flex;flex-direction:column;"></div>
           <div class="row">
             <button type="button" class="btn grow" data-act="export-rules"></button>
             <button type="button" class="btn grow" data-act="import-rules"></button>
@@ -1752,7 +1848,7 @@
             <input type="text" data-el="siyuan-url" placeholder="http://127.0.0.1:6806">
           </label>
           <label class="field"><span data-i18n="labelSiYuanToken"></span>
-            <input type="password" data-el="siyuan-token" autocomplete="off">
+            <input type="password" data-el="siyuan-token" autocomplete="off" placeholder="留空表示无需令牌" data-i18n-placeholder="tokenOptionalPlaceholder">
           </label>
           <button type="button" class="btn primary" data-act="connect"></button>
           <div class="hint" data-el="connect-result"></div>
@@ -1798,13 +1894,18 @@
           </div>
         </div>
       </div>
+      <div class="foot">
+        <button type="button" class="ghost" data-act="extract"></button>
+        <button type="button" class="ghost" data-act="pick"></button>
+        <button type="button" class="save" data-act="save"></button>
+      </div>
     </div>
     <div class="toast" data-el="toast"></div>
     <div class="launcher" data-el="launcher">思</div>
   </div>`;
   }
 
-  const syState = {
+    const syState = {
     settings: { ...SY_DEFAULT_SETTINGS },
     page: null,
     editedMarkdown: "",
@@ -1951,8 +2052,9 @@
     for (const element of container.querySelectorAll("[data-act]")) refs.actions[element.dataset.act] = element;
     refs.panel = container.querySelector("[data-panel]");
     refs.tabs = [...container.querySelectorAll("[data-tab]")];
-    refs.panes = [...container.querySelectorAll("[data-pane]")];
+    refs.panes = [...container.querySelectorAll(".pane[data-pane]")];
     refs.i18nNodes = [...container.querySelectorAll("[data-i18n]")];
+    refs.placeholderNodes = [...container.querySelectorAll("[data-i18n-placeholder]")];
 
     syPanel = refs;
     // 只读状态快照：供排查问题与自动化验证使用，不影响任何逻辑
@@ -1967,25 +2069,47 @@
       locale: syLocale
     });
     syBindPanelEvents(refs);
+    document.addEventListener("click", (event) => {
+      if (!syPanel || syPanel.elements.menu.hidden) return;
+      if (event.target !== syPanel.host) syPanel.elements.menu.hidden = true;
+    }, true);
     syApplyPanelI18n();
     syRenderAll();
     syApplyLauncherPos(refs.elements.launcher, syState.launcherPos);
     return refs;
   }
 
+  function sySaveLabel() {
+    const notebook = syState.notebooks.find((item) => item.id === syState.settings.notebookId);
+    return notebook && notebook.name ? `${syT("btnSavePrefix")} ${notebook.name}` : syT("btnSave");
+  }
+
+  function syUpdateSaveLabel() {
+    if (syPanel && syPanel.actions.save && !syState.saving) {
+      syPanel.actions.save.textContent = sySaveLabel();
+    }
+  }
+
+  function syApplyHeaderForPane(name) {
+    if (!syPanel) return;
+    const keyMap = { clip: "panelTitle", rules: "tabRules", settings: "tabSettings", logs: "tabLogs" };
+    const pane = keyMap[name] ? name : "clip";
+    syPanel.panel.dataset.pane = pane;
+    if (syPanel.elements["panel-title"]) syPanel.elements["panel-title"].textContent = syT(keyMap[pane]);
+    if (syPanel.actions.back) syPanel.actions.back.hidden = pane === "clip";
+    if (syPanel.actions.menu) syPanel.actions.menu.hidden = pane !== "clip";
+    if (syPanel.elements.menu) syPanel.elements.menu.hidden = true;
+  }
+
   function syApplyPanelI18n() {
     if (!syPanel) return;
-    const { elements, tabs, actions } = syPanel;
+    const { elements, actions } = syPanel;
     for (const node of syPanel.i18nNodes) node.textContent = syT(node.dataset.i18n);
-    elements["panel-title"].textContent = syT("panelTitle");
+    for (const node of syPanel.placeholderNodes || []) node.placeholder = syT(node.dataset.i18nPlaceholder);
     elements.launcher.title = syT("launcherTitle");
-    const tabLabels = ["tabClip", "tabRules", "tabSettings", "tabLogs"];
-    tabs.forEach((tab, index) => {
-      tab.textContent = syT(tabLabels[index]);
-    });
     actions.extract.textContent = syState.extracting ? syT("btnExtractBusy") : syT("btnExtract");
     actions.pick.textContent = syT("btnPick");
-    actions.save.textContent = syState.saving ? syT("btnSaveBusy") : syT("btnSave");
+    actions.save.textContent = syState.saving ? syT("btnSaveBusy") : sySaveLabel();
     actions["refresh-notebooks"].textContent = syT("btnRefreshNotebooks");
     actions.connect.textContent = syT("btnTestConnection");
     actions["export-rules"].textContent = syT("btnRulesExport");
@@ -1996,15 +2120,18 @@
     actions["save-settings"].textContent = syT("btnSaveSettings");
     actions.minimize.title = syT("btnMinimize");
     actions.close.title = syT("btnClose");
+    if (actions.menu) actions.menu.title = syT("moreActions");
+    if (actions.back) actions.back.title = syT("backToClip");
     elements.language.options[0].textContent = syT("langAuto");
+    syApplyHeaderForPane(syPanel.currentPane || "clip");
   }
-
   function sySwitchTab(name) {
     if (!syPanel) return;
-    for (const tab of syPanel.tabs) tab.classList.toggle("active", tab.dataset.tab === name);
-    for (const pane of syPanel.panes) pane.classList.toggle("active", pane.dataset.pane === name);
+    const paneName = syPanel.panes.some((pane) => pane.dataset.pane === name) ? name : "clip";
+    syPanel.currentPane = paneName;
+    for (const pane of syPanel.panes) pane.classList.toggle("active", pane.dataset.pane === paneName);
+    syApplyHeaderForPane(paneName);
   }
-
   function syShowToast(text, isError) {
     if (!syPanel) return;
     const toast = syPanel.elements.toast;
@@ -2062,19 +2189,23 @@
     elements.status.classList.toggle("ok", configured);
   }
 
+  function syResizeTitle() {
+    if (!syPanel || !syPanel.elements.title) return;
+    const el = syPanel.elements.title;
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 58) + "px";
+  }
+
   function syRenderFields() {
     if (!syPanel) return;
     const { elements } = syPanel;
     const settings = syState.settings;
-    if (document.activeElement !== elements.title) {
+    if (syPanel.shadow.activeElement !== elements.title) {
       elements.title.value = (syState.page && syState.page.title) || document.title || "";
     }
-    if (document.activeElement !== elements.markdown) {
+    if (syPanel.shadow.activeElement !== elements.markdown) {
       elements.markdown.value = syState.editedMarkdown || "";
     }
-    elements["save-path"].value = settings.savePath;
-    elements["title-template"].value = settings.titleTemplate;
-    elements["localize-images"].checked = Boolean(settings.localizeImages);
     elements["siyuan-url"].value = settings.siyuanBaseUrl;
     elements["siyuan-token"].value = settings.siyuanToken;
     elements["settings-save-path"].value = settings.savePath;
@@ -2090,8 +2221,8 @@
     elements["notebook-id-field"].style.display = settings.manualNotebook ? "" : "none";
     elements["notebook-select-field"].style.display = settings.manualNotebook ? "none" : "";
     elements.language.value = settings.uiLanguage;
+    syResizeTitle();
   }
-
   function syNotebookOptionsHtml(selectedId) {
     if (!syState.notebooks.length) {
       return `<option value="">${syEscapeHtml(syT("notebookPlaceholder"))}</option>`;
@@ -2115,12 +2246,13 @@
       const html = `<option value="${syEscapeHtml(selected)}">${syEscapeHtml(label)}</option>`;
       elements.notebook.innerHTML = html;
       elements["settings-notebook"].innerHTML = html;
+      syUpdateSaveLabel();
       return;
     }
     elements.notebook.innerHTML = syNotebookOptionsHtml(selected);
     elements["settings-notebook"].innerHTML = syNotebookOptionsHtml(selected);
+    syUpdateSaveLabel();
   }
-
   function syRenderMeta() {
     if (!syPanel) return;
     const { elements } = syPanel;
@@ -2129,15 +2261,15 @@
       elements.meta.innerHTML = "";
       return;
     }
-    const items = [
-      `${syT("labelMetaSource")}: ${page.siteName || syT("unknownSite")}`,
-      `${syT("labelMetaAuthor")}: ${page.byline || "-"}`,
-      `${syT("labelMetaDate")}: ${syFormatDate()}`,
-      `${syT("labelMetaUrl")}: ${page.url || location.href}`
-    ];
-    elements.meta.innerHTML = items.map((text) => `<span title="${syEscapeHtml(text)}">${syEscapeHtml(text)}</span>`).join("");
+    let host = page.siteName || "";
+    if (!host) {
+      try { host = new URL(page.url || location.href).hostname.replace(/^www\./, ""); } catch (error) { host = ""; }
+    }
+    const items = [host, page.byline, syFormatDate()].filter(Boolean);
+    elements.meta.innerHTML = items
+      .map((text, index) => `${index ? '<span class="sep">·</span>' : ""}<span title="${syEscapeHtml(text)}">${syEscapeHtml(text)}</span>`)
+      .join("");
   }
-
   function syRenderExtractInfo() {
     if (!syPanel) return;
     const info = syState.extractInfo || syT("extractIdle");
@@ -2229,6 +2361,14 @@
     container.addEventListener("click", (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
+      if (refs.elements.menu && !refs.elements.menu.hidden && !target.closest(".menu") && !target.closest('[data-act="menu"]')) {
+        refs.elements.menu.hidden = true;
+      }
+      const menuTab = target.closest("[data-menu-tab]");
+      if (menuTab) {
+        sySwitchTab(menuTab.dataset.menuTab);
+        return;
+      }
       const tab = target.closest("[data-tab]");
       if (tab) {
         sySwitchTab(tab.dataset.tab);
@@ -2273,7 +2413,6 @@
         return;
       }
       const checkboxMap = {
-        "localize-images": "localizeImages",
         "settings-localize-images": "localizeImages",
         "show-launcher": "showLauncher",
         "manual-notebook": "manualNotebook",
@@ -2294,7 +2433,10 @@
       const target = event.target;
       if (!(target instanceof Element)) return;
       if (target.dataset.el === "markdown") syState.editedMarkdown = target.value;
-      if (target.dataset.el === "title" && syState.page) syState.page.title = target.value;
+      if (target.dataset.el === "title") {
+        if (syState.page) syState.page.title = target.value;
+        syResizeTitle();
+      }
     });
 
     syBindLauncher(refs.elements.launcher);
@@ -2304,6 +2446,8 @@
     const handlers = {
       minimize: () => syPanel && syPanel.panel.classList.toggle("collapsed"),
       close: () => syClosePanel(),
+      menu: () => { if (syPanel) syPanel.elements.menu.hidden = !syPanel.elements.menu.hidden; },
+      back: () => sySwitchTab("clip"),
       extract: () => syHandleExtract(),
       pick: () => syHandlePick(),
       save: () => syHandleSave(),
@@ -2325,12 +2469,11 @@
   function syReadClipForm() {
     if (!syPanel) return;
     const els = syPanel.elements;
-    syState.settings.savePath = syNormalizeSaveFolder(els["save-path"].value);
-    syState.settings.titleTemplate = els["title-template"].value.trim() || SY_DEFAULT_SETTINGS.titleTemplate;
-    syState.settings.localizeImages = els["localize-images"].checked;
+    syState.settings.savePath = syNormalizeSaveFolder(els["settings-save-path"].value);
+    syState.settings.titleTemplate = els["settings-title-template"].value.trim() || SY_DEFAULT_SETTINGS.titleTemplate;
+    syState.settings.localizeImages = els["settings-localize-images"].checked;
     if (syState.page) syState.page.title = els.title.value.trim() || syState.page.title;
   }
-
   function syReadSettingsForm() {
     if (!syPanel) return;
     const els = syPanel.elements;
@@ -2570,7 +2713,7 @@
       syShowToast(syT("saveFail", message), true);
     } finally {
       syState.saving = false;
-      sySetBusy(syPanel.actions.save, false, syT("btnSave"));
+      sySetBusy(syPanel.actions.save, false, sySaveLabel());
     }
   }
 

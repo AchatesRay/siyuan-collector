@@ -68,6 +68,10 @@ function setButtonLabel(button, text) {
 }
 
 function resetButtonLabel(button) {
+  if (button.dataset.originalText) {
+    setButtonLabel(button, button.dataset.originalText);
+    return;
+  }
   const label = button.querySelector("span");
   const key = label?.dataset.i18n || button.dataset.i18n;
   if (key) {

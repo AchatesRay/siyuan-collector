@@ -1,6 +1,7 @@
 init();
 
 async function init() {
+  if (window.SiYuanI18n?.ready) await SiYuanI18n.ready;
   await loadSettings();
   bindEvents();
   fillForm();

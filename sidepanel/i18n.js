@@ -11,6 +11,8 @@
     locale: "",
     messages: {}
   };
+  let resolveReady;
+  const ready = new Promise((resolve) => { resolveReady = resolve; });
 
   function t(key, substitutions) {
     if (!key) return "";
@@ -25,8 +27,12 @@
   }
 
   async function init() {
-    await loadMessages(await resolveLocale());
-    apply();
+    try {
+      await loadMessages(await resolveLocale());
+      apply();
+    } finally {
+      resolveReady?.();
+    }
   }
 
   function apply(root = document) {
@@ -132,6 +138,7 @@
   globalThis.SiYuanI18n = {
     apply,
     getLanguageSetting,
+    ready,
     setLanguage,
     t
   };

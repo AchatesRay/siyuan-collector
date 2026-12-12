@@ -404,6 +404,12 @@
          }
       }
    },
+   "activityEmpty": {
+      "message": "暂无记录。提取、整理与保存的结果会显示在这里。"
+   },
+   "activityTitle": {
+      "message": "使用记录"
+   },
    "activityTab": {
       "message": "状态"
    },
@@ -2177,6 +2183,9 @@
    },
    "saveButton": {
       "message": "保存"
+   },
+   "saveToNotebook": {
+      "message": "存入 $1"
    },
    "saveFailedWithReason": {
       "message": "保存失败：$1",
