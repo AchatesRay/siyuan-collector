@@ -1462,18 +1462,6 @@
          }
       }
    },
-   "languageAuto": {
-      "message": "跟随浏览器"
-   },
-   "languageEn": {
-      "message": "English"
-   },
-   "languageLabel": {
-      "message": "界面语言"
-   },
-   "languageZhCn": {
-      "message": "简体中文"
-   },
    "localFirstBody": {
       "message": "插件只在你操作时提取当前页面；只有点击 AI 整理才会发送正文到你配置的 AI 服务。"
    },

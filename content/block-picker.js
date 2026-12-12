@@ -34,7 +34,7 @@
   function truncate(value, maxLength) {
     const text = normalizeText(value);
     if (text.length <= maxLength) return text;
-    return `${text.slice(0, maxLength)}\n\n${t("truncationNotice", `[Content longer than ${Math.floor(maxLength / 1000)}k characters was truncated as a protective limit]`, Math.floor(maxLength / 1000))}`;
+    return `${text.slice(0, maxLength)}\n\n${t("truncationNotice", `[正文超过 ${Math.floor(maxLength / 1000)} 千字，已按保护上限截断]`, Math.floor(maxLength / 1000))}`;
   }
 
   function truncateMarkdown(value, maxLength) {
@@ -145,7 +145,7 @@
       if (emojiText) return emojiText;
       if (isNoiseImage(node)) return "";
       const src = normalizeImageUrl(absolutizeUrl(resolveLazyImageSrc(node)));
-      const alt = cleanImageAlt(node.alt || node.getAttribute("title") || t("imageAltFallback", "Image"));
+      const alt = cleanImageAlt(node.alt || node.getAttribute("title") || t("imageAltFallback", "图片"));
       return src ? `\n\n![${escapeMarkdown(alt)}](${src})\n\n` : "";
     }
     if (tag === "ul" || tag === "ol") {
@@ -496,7 +496,7 @@
       nodes,
       rect,
       text,
-      label: t("contentBlockLabel", "Content block")
+      label: t("contentBlockLabel", "正文区块")
     };
   }
 
@@ -558,8 +558,8 @@
     const areaRatio = (candidate.rect.width * candidate.rect.height) / Math.max(1, viewportArea);
     return t(
       "candidateSummary",
-      `${tag} · ${index + 1}/${total} · ${textLength}${t("wordUnit", " words")} · ${Math.round(areaRatio * 100)}%${t("screenUnit", " screen")}`,
-      [tag, index + 1, total, textLength, Math.round(areaRatio * 100), t("wordUnit", " words"), t("screenUnit", " screen")]
+      `${tag} · ${index + 1}/${total} · ${textLength}${t("wordUnit", " 字")} · ${Math.round(areaRatio * 100)}%${t("screenUnit", " 屏")}`,
+      [tag, index + 1, total, textLength, Math.round(areaRatio * 100), t("wordUnit", " 字"), t("screenUnit", " 屏")]
     );
   }
 
@@ -739,10 +739,10 @@
   const tip = document.createElement("div");
   tip.dataset.webCollectorPicker = "tip";
   tip.innerHTML = [
-    `<span data-web-collector-label>${t("selectArea", "Click to select this area")}</span>`,
-    `<button type="button" data-web-collector-smaller>${t("shrink", "Shrink")} [</button>`,
-    `<button type="button" data-web-collector-larger>${t("expand", "Expand")} ]</button>`,
-    `<button type="button" data-web-collector-cancel>${t("cancel", "Cancel")}</button>`,
+    `<span data-web-collector-label>${t("selectArea", "点击选中该区域")}</span>`,
+    `<button type="button" data-web-collector-smaller>${t("shrink", "缩小")} [</button>`,
+    `<button type="button" data-web-collector-larger>${t("expand", "放大")} ]</button>`,
+    `<button type="button" data-web-collector-cancel>${t("cancel", "取消")}</button>`,
     '<span>Esc</span>'
   ].join("");
   Object.assign(tip.style, {
@@ -840,7 +840,7 @@
         overlay.style.display = "none";
         tip.style.display = "flex";
         tip.querySelector("[data-web-collector-label]").textContent =
-          `${describeCandidate(candidate, candidateIndex, candidates.length)} · ${t("outOfViewport", "Current block is outside the viewport")}`;
+          `${describeCandidate(candidate, candidateIndex, candidates.length)} · ${t("outOfViewport", "当前区块不在可视区域内")}`;
         tip.style.left = "8px";
         tip.style.top = "8px";
         return;
@@ -930,7 +930,7 @@
         return;
       }
       if (!current) {
-        finish({ ok: false, error: t("noPickedBlock", "No saveable block was selected.") });
+        finish({ ok: false, error: t("noPickedBlock", "没有选中可保存的区块。") });
         return;
       }
       finish(buildResult(current));

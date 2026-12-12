@@ -2,7 +2,7 @@
 
 > 一个 Chrome / Edge 侧边栏剪藏扩展：**打开网页 → 提取干净正文 → 直接存进你自己的思源笔记**。
 > 标题自动带日期前缀，正文前有出处引用块，图片可一并上传为思源本地资源。
-> 当前版本 **1.0.8**（2026-12-12，设置项下拉改为行内展开）；由开源扩展 ZaoNest v1.5.0 改造而来，**只保留「存思源」这一条通路**。
+> 当前版本 **1.0.10**（2026-12-12，移除英文界面，固定中文）；由开源扩展 ZaoNest v1.5.0 改造而来，**只保留「存思源」这一条通路**。
 > 界面为**纸页式留白 + 细线分组**：暖白底、微软雅黑、墨黑主按钮，砖红只用于品牌点与选中态（2026-12-12 起；此前为思源官方配色 #DA3939 + #3B3E43）。
 > **扩展 ID 已重置**（移除了上游 `key`，2026-09-29）：本插件现为独立扩展，与商店版无任何关联。
 
@@ -39,7 +39,7 @@
 **其他**
 - 右键菜单「保存到思源笔记」：网页空白处一键提取 + 保存
 - 内置「使用说明」帮助页（插件内弹出，离线可看）
-- 中英文界面，状态记录可一键清空；可选「自动授权所有网站」「页面变化自动提取」
+- 中文界面，状态记录可一键清空；可选「自动授权所有网站」「页面变化自动提取」
 
 ### 已移除的原版功能（不要按原版教程找）
 
@@ -68,7 +68,7 @@
 
 - **还能在 `chrome://extensions` 里看到**：点该插件卡片上的**「重新加载」**即可，设置不会丢。
 - **已经找不到了**：点**「加载未打包的扩展程序」**，仍然选择**同一个目录**。扩展 ID 由目录路径决定，路径不变则 ID 不变。
-- **以后更新版本**：先把代码改完并保存，再跑 `node tools/check-extension.js`（清单 / 引用文件 / 脚本语法 / 中英文案四道自检），通过后到 `chrome://extensions` 点「重新加载」。不要在写文件写到一半时点重载——Chrome 会读到半截文件。
+- **以后更新版本**：先把代码改完并保存，再跑 `node tools/check-extension.js`（清单 / 引用文件 / 脚本语法 / 中文文案四道自检），通过后到 `chrome://extensions` 点「重新加载」。不要在写文件写到一半时点重载——Chrome 会读到半截文件。
 - 不要移动或重命名这个目录；不要用清理软件清理它。
 
 > 1.0.5 起已从清单中移除错误的 `update_url`（本插件不在应用商店，保留它会让 Chrome 误判插件“已从商店下架”）。
@@ -94,14 +94,14 @@
 ## 目录结构
 
 ```
-manifest.json      Chrome MV3 配置（版本 1.0.5）
+manifest.json      Chrome MV3 配置（版本 1.0.10）
 background.js      后台 service worker：打开侧边栏 + 右键菜单（须与 manifest 同级）
 sidepanel/         侧边栏应用 —— sidepanel.html / sidepanel.css + 16 个脚本（装载顺序即依赖）
 content/           注入网页的提取层 —— content-extract.js、block-picker.js、
                    clean-rules.js（唯一权威清洗清单）、vendor/Readability.js
 tampermonkey/      油猴版 —— src/panel.js 是可维护源码，siyuan-collector.user.js 是构建产物
 icons/             扩展图标（思源官方 logo）
-_locales/          中英文文案（Chrome 强制位于根目录，zh_CN 与 en 结构须一致）
+_locales/          中文文案（Chrome 强制位于根目录，只保留 zh_CN）
 tools/             构建与自检 —— build-userscript.js、check-extension.js、check-userscript.js
 .github/workflows/ 打 v* tag 自动发布油猴脚本到 Releases（供自动更新拉取）
 ```
@@ -110,11 +110,11 @@ tools/             构建与自检 —— build-userscript.js、check-extension.
 
 - **扩展版无构建步骤**：纯原生 JS，改完在 `chrome://extensions` 点扩展「刷新」即可生效
 - `sidepanel/sidepanel.html` 底部的 `<script>` 顺序 = 依赖顺序，改错会白屏
-- 改文案需中英同步（`_locales/zh_CN` 与 `_locales/en` 键数必须一致）
+- 改文案只改 `_locales/zh_CN`；英文界面已移除，英文系统会自动回退到默认中文
 - 语法自检（如本机有 Node）：`node --check sidepanel/sidepanel.js`（其余 .js 逐个执行）
 - **油猴版是构建产物**：改 `tampermonkey/src/panel.js`（界面层）或 `content/`（提取层）后，先 `npm install`，再 `node tools/build-userscript.js` 生成压缩单文件；不要手改 `siyuan-collector.user.js`
 - 油猴版发版：改 `tampermonkey/src/panel.js` 头部的 `@version` → `node tools/build-userscript.js` → `node tools/check-userscript.js --tag vX.Y.Z` → 打 tag 推送，Actions 会自动校验产物是否与源码同步并建 Release；用户在装 0.9.8+ 后可从 `releases/latest/download/siyuan-collector.user.js` 自动更新
-- 一键自检：`node tools/check-extension.js --open` —— 校验清单合法（含"不该有 update_url"）、引用文件齐全、全部脚本语法、中英文案键对齐，全部通过后自动打开 `chrome://extensions`，点「重新加载」即可；有任何 FAIL 会以退出码 1 结束，先修再重载
+- 一键自检：`node tools/check-extension.js --open` —— 校验清单合法（含"不该有 update_url"）、引用文件齐全、全部脚本语法、中文文案键完整，全部通过后自动打开 `chrome://extensions`，点「重新加载」即可；有任何 FAIL 会以退出码 1 结束，先修再重载
 
 ## 隐私
 
@@ -126,6 +126,7 @@ tools/             构建与自检 —— build-userscript.js、check-extension.
 
 | 版本 | 日期 | 说明 |
 |---|---|---|
+| 1.0.10 | 2026-12-12 | 移除英文界面：删除英文文案、语言切换下拉、英文 AI 提示与英文错误文案；界面固定中文，英文系统回退默认中文 |
 | 1.0.9 | 2026-12-12 | 代码瘦身与性能优化：删除无入口的珍藏库残留与旧快照；侧栏两份样式合并为一份（关键页面像素级复核一致）；用户规则页跳过 Readability 注入并合并注入往返；图片抓取/上传/写盘改为固定并发；预览渲染加缓存；油猴版改为「源码 + 构建产物」，发布文件从 293KB 压到 150KB |
 | 1.0.8 | 2026-12-12 | 设置页下拉框改为行内展开：原生下拉浮层会盖住下方设置项，改为点击后当前行展开完整选项列表、下方内容顺次下移，选完、按 Esc 或点外部自动收起 |
 | 1.0.7 | 2026-12-12 | 修复点击「存入 / 选取」后提示条被拉成整屏黑色大块：toast 同时继承旧样式的 `top:12px` 与新样式的 `bottom:76px`，固定定位上下同时拉伸；补 `top:auto` 后恢复为底部居中胶囊 |

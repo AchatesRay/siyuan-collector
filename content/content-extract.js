@@ -33,7 +33,7 @@
   function truncate(value, maxLength) {
     const text = normalizeText(value);
     if (text.length <= maxLength) return text;
-    return `${text.slice(0, maxLength)}\n\n${t("truncationNotice", `[Content longer than ${Math.floor(maxLength / 1000)}k characters was truncated as a protective limit]`, Math.floor(maxLength / 1000))}`;
+    return `${text.slice(0, maxLength)}\n\n${t("truncationNotice", `[正文超过 ${Math.floor(maxLength / 1000)} 千字，已按保护上限截断]`, Math.floor(maxLength / 1000))}`;
   }
 
   function normalizeMarkdown(value) {
@@ -178,7 +178,7 @@
       if (emojiText) return emojiText;
       if (isNoiseImage(node)) return "";
       const src = normalizeImageUrl(absolutizeUrl(resolveLazyImageSrc(node)));
-      const alt = cleanImageAlt(node.alt || node.getAttribute("title") || t("imageAltFallback", "Image"));
+      const alt = cleanImageAlt(node.alt || node.getAttribute("title") || t("imageAltFallback", "图片"));
       return src ? `\n\n![${escapeMarkdown(alt)}](${src})\n\n` : "";
     }
     if (tag === "ul" || tag === "ol") {
@@ -618,12 +618,12 @@
 
     if (postTexts.length) {
       const text = postTexts
-        .map((post, index) => (index === 0 ? post : `${t("forumReplyPrefix", "Reply")} ${index}\n${post}`))
+        .map((post, index) => (index === 0 ? post : `${t("forumReplyPrefix", "回复")} ${index}\n${post}`))
         .join("\n\n---\n\n");
       const markdown = cookedPosts
         .map((node, index) => {
           const postMarkdown = nodeToCleanMarkdown(node);
-          return index === 0 ? postMarkdown : `### ${t("forumReplyPrefix", "Reply")} ${index}\n\n${postMarkdown}`;
+          return index === 0 ? postMarkdown : `### ${t("forumReplyPrefix", "回复")} ${index}\n\n${postMarkdown}`;
         })
         .filter(Boolean)
         .join("\n\n---\n\n");
@@ -698,14 +698,14 @@
       const selectors = Array.isArray(rule.selectors) ? rule.selectors : [];
       const diagnostic = {
         id: rule.id || "",
-        name: rule.name || rule.host || t("userRuleNameFallback", "User rule"),
+        name: rule.name || rule.host || t("userRuleNameFallback", "自定义规则"),
         forced: isForcedRule,
         selectorCount: selectors.length,
         matchCount: 0,
         usableCount: 0,
         bestSelector: "",
         bestScore: -Infinity,
-        reason: selectors.length ? t("selectorNoMatch", "Selector did not match page content") : t("ruleNoSelector", "Rule has no selector")
+        reason: selectors.length ? t("selectorNoMatch", "选择器没有匹配到页面内容") : t("ruleNoSelector", "规则没有选择器")
       };
       for (const selector of selectors) {
         let nodes = [];
@@ -722,11 +722,11 @@
           if (quality.score > diagnostic.bestScore) {
             diagnostic.bestScore = quality.score;
             diagnostic.bestSelector = selector;
-            diagnostic.reason = quality.reason || t("qualityInsufficient", "Matched content quality is insufficient");
+            diagnostic.reason = quality.reason || t("qualityInsufficient", "匹配到的内容质量不足");
           }
           if (!quality.usable) continue;
           diagnostic.usableCount += 1;
-          diagnostic.reason = t("usableContent", "Matched usable content");
+          diagnostic.reason = t("usableContent", "已匹配到可用正文");
           const markdown = nodeToCleanMarkdown(node);
           const candidate = {
             rule,
@@ -766,7 +766,7 @@
 
   function scoreUserRuleNode(rule, selector, node, text, matchCount, options = {}) {
     if (!node || !text) {
-      return { pass: false, usable: false, score: 0, reason: t("noVisibleText", "Matched block has no visible content") };
+      return { pass: false, usable: false, score: 0, reason: t("noVisibleText", "匹配到的区块没有可见内容") };
     }
     const scored = scoreContentNode(node, text, { baseScore: 66 });
     const metrics = scored.metrics;
@@ -777,7 +777,7 @@
         usable: false,
         score: scored.score - 24,
         metrics,
-        reason: t("tooShort", "Content is too short: $1 words", metrics.textLength)
+        reason: t("tooShort", "内容过短：$1 字", metrics.textLength)
       };
     }
     if (metrics.riskyTag) {
@@ -786,7 +786,7 @@
         usable: false,
         score: scored.score - 28,
         metrics,
-        reason: t("riskyArea", "Matched navigation, header, footer, sidebar, or form area")
+        reason: t("riskyArea", "匹配到的是导航／页头／页脚／侧栏／表单区域")
       };
     }
     if (metrics.formControlCount > 3) {
@@ -795,7 +795,7 @@
         usable: false,
         score: scored.score - 24,
         metrics,
-        reason: t("tooManyControls", "Matched block contains too many form controls or buttons")
+        reason: t("tooManyControls", "匹配到的区块包含过多表单控件或按钮")
       };
     }
 
@@ -817,11 +817,11 @@
       metrics,
       reason: usable
         ? hasLinkWarning
-          ? t("highLinkDensityUsed", "High link density: $1%, still used because of the user rule", Math.round(metrics.linkDensity * 100))
-          : t("usableContent", "Matched usable content")
-        : t("highLinkDensity", "Link density is too high: $1%", Math.round(metrics.linkDensity * 100)),
+          ? t("highLinkDensityUsed", "链接密度偏高：$1%，因命中自定义规则仍然使用", Math.round(metrics.linkDensity * 100))
+          : t("usableContent", "已匹配到可用正文")
+        : t("highLinkDensity", "链接密度过高：$1%", Math.round(metrics.linkDensity * 100)),
       warning: hasLinkWarning
-        ? t("highLinkDensityWarning", "High link density $1%. Check whether the rule matched a recommendation list.", Math.round(metrics.linkDensity * 100))
+        ? t("highLinkDensityWarning", "链接密度偏高 $1%，请确认规则是否匹配到了推荐列表", Math.round(metrics.linkDensity * 100))
         : ""
     };
   }
@@ -979,7 +979,7 @@
         : [],
       wordCount: 0,
       extractedAt: new Date().toISOString(),
-      error: t("noContentInFrame", "No saveable content was found in the current frame. Switch to a frame containing the main content and try again.")
+      error: t("noContentInFrame", "这个框架里没有找到可保存的正文。请切换到包含正文的框架后重试。")
     };
   }
   const article = picked.article || {};

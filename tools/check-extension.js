@@ -3,7 +3,7 @@
  * 思源收藏插件 · 改动后自检（Chrome 扩展版）
  *
  * 用途：改完插件代码、要在 chrome://extensions 里点「重新加载」之前先跑一遍，
- *       确认清单合法、引用文件齐全、脚本没有语法错误、中英文案键对齐，
+ *       确认清单合法、引用文件齐全、脚本没有语法错误、中文文案键完整，
  *       避免 Chrome 读到半截文件或用坏清单把扩展标记为「损坏」。
  *
  * 用法：
@@ -130,47 +130,27 @@ if (!jsBad) ok(jsFiles.length + ' 个脚本语法正常');
 
 /* ---------- 4. 文案键 ---------- */
 console.log('');
-console.log('[4/5] 中英文案（_locales）');
-const localesDir = abs('_locales');
-if (!fs.existsSync(localesDir)) {
-  warn('没有 _locales 目录，跳过');
+console.log('[4/5] 中文文案（_locales）');
+const localeFile = abs('_locales/zh_CN/messages.json');
+if (!fs.existsSync(localeFile)) {
+  bad('缺少 _locales/zh_CN/messages.json');
 } else {
-  const locales = fs.readdirSync(localesDir).filter(d => fs.existsSync(path.join(localesDir, d, 'messages.json')));
-  const maps = {};
-  for (const loc of locales) {
-    try {
-      const raw = JSON.parse(fs.readFileSync(path.join(localesDir, loc, 'messages.json'), 'utf8'));
-      const keys = new Set();
-      for (const k of Object.keys(raw)) {
-        if (raw[k] && typeof raw[k].message === 'string') keys.add(k);
-        else { bad(loc + ' 的键 ' + k + ' 缺少 message 字段'); }
-      }
-      maps[loc] = keys;
-      ok(loc + '：' + keys.size + ' 个键，JSON 合法');
-    } catch (e) {
-      bad(loc + '/messages.json 解析失败：' + e.message);
+  try {
+    const raw = JSON.parse(fs.readFileSync(localeFile, 'utf8'));
+    const keys = new Set();
+    for (const k of Object.keys(raw)) {
+      if (raw[k] && typeof raw[k].message === 'string') keys.add(k);
+      else bad('zh_CN 的键 ' + k + ' 缺少 message 字段');
     }
-  }
-  const base = manifest && manifest.default_locale && maps[manifest.default_locale] ? manifest.default_locale : Object.keys(maps)[0];
-  if (base) {
-    for (const loc of Object.keys(maps)) {
-      if (loc === base) continue;
-      const a = maps[base], b = maps[loc];
-      const onlyA = [...a].filter(k => !b.has(k));
-      const onlyB = [...b].filter(k => !a.has(k));
-      if (onlyA.length || onlyB.length) {
-        bad(loc + ' 与 ' + base + ' 键不一致：缺 ' + onlyA.length + '，多 ' + onlyB.length +
-          (onlyA.length ? '（如 ' + onlyA.slice(0, 3).join(', ') + '）' : ''));
-      } else {
-        ok(loc + ' 与 ' + base + ' 键一致（' + a.size + '）');
-      }
-    }
-    // 清单里的 __MSG_x__ 必须能在默认语言里找到
+    ok('zh_CN：' + keys.size + ' 个键，JSON 合法');
+
     const text = fs.readFileSync(abs('manifest.json'), 'utf8');
     const used = [...text.matchAll(/__MSG_([A-Za-z0-9_]+)__/g)].map(m => m[1]);
-    const missKeys = [...new Set(used)].filter(k => !maps[base].has(k));
+    const missKeys = [...new Set(used)].filter(k => !keys.has(k));
     if (missKeys.length) bad('清单引用了不存在的文案键：' + missKeys.join(', '));
     else ok('清单引用的 ' + new Set(used).size + ' 个文案键都存在');
+  } catch (e) {
+    bad('zh_CN/messages.json 解析失败：' + e.message);
   }
 }
 

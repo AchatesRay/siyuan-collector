@@ -166,7 +166,6 @@ function bindSettingsInputs() {
     "aiApiKey",
     "aiSystemPrompt",
     "aiUserPrompt",
-    "uiLanguage",
     "siyuanBaseUrl",
     "siyuanToken",
     "savePath",
@@ -194,7 +193,6 @@ function bindSettingsInputs() {
     elements[key].addEventListener("change", async () => {
       readForm();
       await saveSettings();
-      if (key === "uiLanguage") await applyUiLanguage();
       if (key === "aiBaseUrl") await refreshAiPermissionState();
       if (key === "autoExtractOnPageChange") {
         syncAutoExtractListeners();

@@ -1,12 +1,10 @@
 // ==UserScript==
 // @name         思源收藏（油猴版）
-// @name:en      SiYuan Collector (Userscript)
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.13
+// @version      0.9.14
 // @updateURL    https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @downloadURL  https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @description  抓取网页正文与图片，一键存入本机思源笔记
-// @description:en  Clip web page content and images into your local SiYuan notebook
 // @author       AchatesRay
 // @match        *://*/*
 // @grant        GM_xmlhttpRequest
@@ -32,7 +30,7 @@
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.13";
+  const SY_VERSION = "0.9.14";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
@@ -194,7 +192,7 @@
   }
 
   /* ===== src/20-i18n.js ===== */
-  // ===== 界面文案（中英双语，随脚本内嵌） =====
+  // ===== 界面文案（随脚本内嵌） =====
   const SY_MESSAGES = {
     zh_CN: {
       panelTitle: "思源收藏",
@@ -235,7 +233,6 @@
       labelTitleTemplate: "标题模板",
       labelLocalizeImages: "下载远程图片并存进思源（否则只保留原图链接）",
       labelShowLauncher: "在页面右下角显示悬浮按钮",
-      labelLanguage: "界面语言",
       labelSiYuanUrl: "思源地址",
       labelSiYuanToken: "访问令牌（Token）",
       tokenOptionalPlaceholder: "留空表示无需令牌",
@@ -245,9 +242,6 @@
       labelMetaDate: "日期",
       labelMetaUrl: "原文链接",
       labelTemplateHint: "可用变量：{{date}} 日期、{{title}} 标题、{{site}} 站点名、{{url}} 原文地址",
-      langAuto: "跟随浏览器",
-      langZh: "简体中文",
-      langEn: "English",
       notebookNone: "尚未读取笔记本，请先点「连接并读取笔记本」",
       notebookPlaceholder: "— 请选择笔记本 —",
       extractIdle: "尚未提取，点击「重新提取」开始",
@@ -352,189 +346,11 @@
       noRemoteImages: "正文中没有远程图片",
       ruleSavedToast: "规则已保存",
       docCreated: "文档已创建"
-    },
-    en: {
-      panelTitle: "SiYuan Collector",
-      moreActions: "More actions",
-      backToClip: "Back to clip",
-      btnSavePrefix: "Save to",
-      panelSubtitle: "Userscript · clip into SiYuan",
-      launcherTitle: "SiYuan Collector: click to open, long-press to drag",
-      statusUnconfigured: "Not configured",
-      statusReady: "Configured",
-      statusConnected: "Connected",
-      tabClip: "Clip",
-      tabRules: "Rules",
-      tabSettings: "Settings",
-      tabLogs: "Log",
-      btnExtract: "Extract again",
-      btnPick: "Pick block",
-      btnSave: "Save to SiYuan",
-      btnSaveBusy: "Saving…",
-      btnExtractBusy: "Extracting…",
-      btnRefreshNotebooks: "Refresh",
-      btnTestConnection: "Connect and list notebooks",
-      btnMinimize: "Collapse",
-      btnClose: "Close",
-      labelTitle: "Title",
-      labelContent: "Content (Markdown, editable)",
-      labelDefaultNotebook: "Default notebook",
-      labelManualNotebook: "Manual notebook ID (skip listing)",
-      hintManualNotebook: "When enabled, Connect only checks the SiYuan version and does not list notebooks; saving writes straight into the notebook ID below. Right-click a notebook in SiYuan to copy its ID, e.g. 20231201123456-abc1234.",
-      labelNotebookId: "Notebook ID",
-      rulesEmptyHint: "Tip: pick a content block once to create a rule for similar pages.",
-      btnSaveSettings: "Save settings",
-      menuOpen: "Open panel",
-      menuClip: "Clip current page to SiYuan",
-      menuPick: "Pick a block and save",
-      labelNotebook: "Notebook",
-      labelSavePath: "Folder",
-      labelTitleTemplate: "Title template",
-      labelLocalizeImages: "Download remote images into SiYuan",
-      labelShowLauncher: "Show floating button at bottom-right",
-      labelLanguage: "Language",
-      labelSiYuanUrl: "SiYuan URL",
-      labelSiYuanToken: "Access token",
-      tokenOptionalPlaceholder: "Leave empty if no token",
-      labelMetaSection: "Source info above the content",
-      labelMetaSource: "Site",
-      labelMetaAuthor: "Author",
-      labelMetaDate: "Date",
-      labelMetaUrl: "Original URL",
-      labelTemplateHint: "Variables: {{date}}, {{title}}, {{site}}, {{url}}",
-      langAuto: "Follow browser",
-      langZh: "简体中文",
-      langEn: "English",
-      notebookNone: "No notebooks yet — click “Connect and list notebooks”",
-      notebookPlaceholder: "— select a notebook —",
-      extractIdle: "Nothing extracted yet — click “Extract again”",
-      extracting: "Extracting…",
-      extractOk: "Extracted · source: $1 · ~$2 chars",
-      extractOkFrame: "Extracted (content from a sub-frame) · source: $1 · ~$2 chars",
-      extractFail: "Extraction failed: $1",
-      extractNoContent: "No saveable content found on this page; try “Pick block”",
-      pickRunning: "Picking: click the target area ([ shrink / ] expand / Esc cancel)",
-      pickCanceled: "Picking canceled",
-      pickHintToast: "Click the area you want to save",
-      saving: "Saving…",
-      saveOk: "Saved to SiYuan",
-      saveFail: "Save failed: $1",
-      savedPath: "SiYuan path",
-      imagesSummary: "Images: $1 / $2 uploaded",
-      imagesSkippedTooLarge: " ($1 over 10MB skipped)",
-      imagesFailedCount: "$1 image(s) failed",
-      imagesDetail: "Images",
-      notConfigured: "Fill in the SiYuan URL and pick a notebook in Settings first",
-      needNotebook: "Select a notebook first",
-      siyuanNotRunning: "Cannot reach SiYuan — check the SiYuan address and network (run the SiYuan app first for local setups)",
-      errCspBlocked: "Cannot reach SiYuan: the network may be down, or this site blocks in-page cross-origin requests",
-      siyuanTokenError: "SiYuan access token is incorrect; update it in Settings",
-      siyuanAddressError: "SiYuan address looks wrong; check it in Settings",
-      siyuanNotebookError: "Notebook operation failed; check the notebook state in SiYuan",
-      requestFailed: "Request failed",
-      diagTitle: "Diagnostics",
-      diagRequest: "Request URL",
-      diagResult: "Result",
-      diagChannel: "Channel",
-      diagElapsed: "Elapsed",
-      diagRaw: "Underlying error",
-      diagServerSays: "Server response",
-      diagHint: "What to do",
-      diagNoResponse: "no response received",
-      diagEmptyBody: "(empty response)",
-      diagAdviceToken: "Open SiYuan Settings > About, copy the API Token again and paste it into the Token field.",
-      diagAdviceUrl: "Check the SiYuan address: it should end at the port, e.g. http://127.0.0.1:6806, with no /api path.",
-      diagAdviceStart: "Start the SiYuan app and confirm the port (default 6806), then click Connect.",
-      diagAdviceCsp: "Open the SiYuan address directly in the browser to confirm connectivity. If it opens but requests still fail, this browser does not allow the userscript to reach that address — use a browser with real GM request support (desktop, or Kiwi / Lemur).",
-      probeStep1: "1) Address & network",
-      probeStep2: "2) Access token",
-      probeOk: "OK",
-      probeVersion: "SiYuan $1",
-      probeSummary: "Connected · SiYuan $1 · $2 notebook(s)",
-      probeStep2Manual: "2) Notebook: manual $1",
-      probeSummaryManual: "Connected · SiYuan $1 · manual notebook",
-      copyLogs: "Copy diagnostics",
-      copyLogsOk: "Diagnostics copied",
-      copyLogsFail: "Copy failed; select the log text manually",
-      urlMissingScheme: "The address had no http://; completed it as $1",
-      urlHasPath: "The address contained a path ($1); it was removed — use scheme://host:port only",
-      urlLocalHttps: "Local SiYuan does not support https; trying http — please set http://127.0.0.1:6806",
-      urlInvalid: "Unrecognized address; use http://host:port",
-      errDns: "DNS lookup failed: the hostname in the address is wrong",
-      errRefused: "Connection refused: SiYuan is probably not running, or the port is wrong (default 6806)",
-      errTimeout: "Request timed out: address unreachable, or blocked by a firewall/proxy",
-      errTls: "HTTPS certificate check failed: use http:// for local SiYuan",
-      errCors: "Cross-origin request blocked: allow this address in the userscript manager",
-      errNotSiyuan: "The response is not SiYuan (HTTP $1: $2)",
-      errHttp: "HTTP $1: $2",
-      errApi: "SiYuan returned an error (code $1): $2",
-      settingsSaved: "Settings saved",
-      connectOk: "Connected · $1 notebook(s)",
-      connectFail: "Connection failed: $1",
-      rulesForSite: "Rules matching this site",
-      rulesAll: "All rules",
-      rulesEmpty: "No rules yet — create one with “Pick block”",
-      rulesNoneForSite: "No rule matches this site",
-      ruleEnable: "Enabled",
-      ruleDelete: "Delete",
-      ruleSite: "Site",
-      rulePath: "Path",
-      ruleSelectors: "Selectors",
-      ruleHideCount: "$1 hidden element(s)",
-      btnRulesExport: "Export rules",
-      btnRulesImport: "Import rules",
-      btnRulesClear: "Clear rules",
-      rulesImported: "Imported $1 rule(s)",
-      rulesExported: "Exported $1 rule(s)",
-      rulesImportEmpty: "No usable rule in the selected file",
-      rulesImportFail: "Import failed: $1",
-      confirmClearRules: "Clear all rules? This cannot be undone.",
-      confirmClearActivity: "Clear all log entries?",
-      rulesCleared: "Rules cleared",
-      activityClear: "Clear log",
-      activityEmpty: "No entries yet",
-      savedRuleFromPick: "Rule saved from this pick: $1",
-      footerHint: "Tip: use the Tampermonkey menu “Clip current page to SiYuan”",
-      unknownSite: "Unknown site",
-      untitledPage: "Untitled page",
-      markdownFieldSource: "Source",
-      markdownFieldAuthor: "Author",
-      markdownFieldDate: "Date",
-      markdownFieldUrl: "URL",
-      imageAltFallback: "Image",
-      imageReadFailed: "Failed to read image",
-      imageTooLarge: "Image over 10MB, skipped",
-      imageUploadFailed: "Failed to upload image to SiYuan",
-      imageHostUploadFailed: "Image upload failed",
-      noRemoteImages: "No remote image in the content",
-      ruleSavedToast: "Rule saved",
-      docCreated: "Document created"
     }
   };
 
-  let syLocale = "zh_CN";
-
-  function syNormalizeLocale(value) {
-    const normalized = String(value == null ? "" : value).replace(/-/g, "_");
-    if (normalized.startsWith("zh")) return "zh_CN";
-    if (normalized.startsWith("en")) return "en";
-    return "";
-  }
-
-  function syResolveLocale(setting) {
-    const explicit = syNormalizeLocale(setting);
-    if (explicit) return explicit;
-    return syNormalizeLocale(navigator.language) || "zh_CN";
-  }
-
-  function syUseLocale(setting) {
-    syLocale = syResolveLocale(setting);
-    return syLocale;
-  }
-
   function syT(key, substitutions) {
-    const table = SY_MESSAGES[syLocale] || SY_MESSAGES.zh_CN;
-    const template = table[key] != null ? table[key] : SY_MESSAGES.zh_CN[key];
+    const template = SY_MESSAGES.zh_CN[key];
     if (template == null) return key;
     const values = Array.isArray(substitutions)
       ? substitutions
@@ -550,48 +366,35 @@
   // 提取层（插件正本）用的文案表：键名与 content-extract.js / block-picker.js 一致
   function syContentExtractMessages() {
     return {
-      truncationNotice: syLocale === "en"
-        ? "[Content longer than $1k characters was truncated]"
-        : "[正文超过 $1 千字，已按保护上限截断]",
-      truncationQuoteNotice: syLocale === "en"
-        ? "Content longer than $1k characters was truncated"
-        : "正文超过 $1 千字，已按保护上限截断",
+      truncationNotice: "[正文超过 $1 千字，已按保护上限截断]",
+      truncationQuoteNotice: "正文超过 $1 千字，已按保护上限截断",
       imageAltFallback: syT("imageAltFallback"),
-      forumReplyPrefix: syLocale === "en" ? "Reply" : "回复",
-      userRuleNameFallback: syLocale === "en" ? "User rule" : "自定义规则",
-      selectorNoMatch: syLocale === "en" ? "Selector did not match page content" : "选择器没有匹配到页面内容",
-      ruleNoSelector: syLocale === "en" ? "Rule has no selector" : "规则没有选择器",
-      qualityInsufficient: syLocale === "en" ? "Matched content quality is insufficient" : "匹配到的内容质量不足",
-      usableContent: syLocale === "en" ? "Matched usable content" : "已匹配到可用正文",
-      noVisibleText: syLocale === "en" ? "Matched block has no visible content" : "匹配到的区块没有可见内容",
-      tooShort: syLocale === "en" ? "Content is too short: $1 words" : "内容过短：$1 字",
-      riskyArea: syLocale === "en"
-        ? "Matched navigation, header, footer, sidebar, or form area"
-        : "匹配到的是导航／页头／页脚／侧栏／表单区域",
-      tooManyControls: syLocale === "en"
-        ? "Matched block contains too many form controls or buttons"
-        : "匹配到的区块包含过多表单控件或按钮",
-      highLinkDensityUsed: syLocale === "en"
-        ? "High link density: $1%, still used because of the user rule"
-        : "链接密度偏高：$1%，因命中自定义规则仍然使用",
-      highLinkDensity: syLocale === "en" ? "Link density is too high: $1%" : "链接密度过高：$1%",
-      highLinkDensityWarning: syLocale === "en"
-        ? "High link density $1%. Check whether the rule matched a recommendation list."
-        : "链接密度偏高 $1%，请确认规则是否匹配到了推荐列表",
-      noContentInFrame: syLocale === "en"
-        ? "No saveable content was found in this frame"
-        : "这个框架里没有找到可保存的正文"
+      forumReplyPrefix: "回复",
+      userRuleNameFallback: "自定义规则",
+      selectorNoMatch: "选择器没有匹配到页面内容",
+      ruleNoSelector: "规则没有选择器",
+      qualityInsufficient: "匹配到的内容质量不足",
+      usableContent: "已匹配到可用正文",
+      noVisibleText: "匹配到的区块没有可见内容",
+      tooShort: "内容过短：$1 字",
+      riskyArea: "匹配到的是导航／页头／页脚／侧栏／表单区域",
+      tooManyControls: "匹配到的区块包含过多表单控件或按钮",
+      highLinkDensityUsed: "链接密度偏高：$1%，因命中自定义规则仍然使用",
+      highLinkDensity: "链接密度过高：$1%",
+      highLinkDensityWarning: "链接密度偏高 $1%，请确认规则是否匹配到了推荐列表",
+      noContentInFrame: "这个框架里没有找到可保存的正文"
     };
   }
 
   function syBlockPickerMessages() {
     return {
-      selectArea: syLocale === "en" ? "Click to select this area" : "点击选中该区域",
-      shrink: syLocale === "en" ? "Shrink" : "缩小",
-      expand: syLocale === "en" ? "Expand" : "放大",
-      cancel: syLocale === "en" ? "Cancel" : "取消"
+      selectArea: "点击选中该区域",
+      shrink: "缩小",
+      expand: "放大",
+      cancel: "取消"
     };
   }
+
 
   /* ===== src/30-store.js ===== */
   // ===== 存储层：脚本设置 / 规则 / 记录（油猴存储） =====
@@ -608,7 +411,6 @@
     metaShowDate: true,
     metaShowUrl: true,
     localizeImages: true,
-    uiLanguage: "auto",
     showLauncher: true,
     // 手动指定笔记本：跳过读取笔记本列表，直接用填写的笔记本 ID 保存
     manualNotebook: false
@@ -658,7 +460,6 @@
       }
     }
     merged.savePath = syNormalizeSaveFolder(merged.savePath);
-    if (!["auto", "zh_CN", "en"].includes(merged.uiLanguage)) merged.uiLanguage = "auto";
     return merged;
   }
 
@@ -1876,13 +1677,6 @@
           </div>
           <label class="check"><input type="checkbox" data-el="settings-localize-images"><span data-i18n="labelLocalizeImages"></span></label>
           <label class="check"><input type="checkbox" data-el="show-launcher"><span data-i18n="labelShowLauncher"></span></label>
-          <label class="field"><span data-i18n="labelLanguage"></span>
-            <select data-el="language">
-              <option value="auto"></option>
-              <option value="zh_CN">简体中文</option>
-              <option value="en">English</option>
-            </select>
-          </label>
           <button type="button" class="btn primary" data-act="save-settings"></button>
           <div class="hint" data-i18n="footerHint"></div>
         </div>
@@ -2067,7 +1861,7 @@
       extracting: syState.extracting,
       saving: syState.saving,
       ruleCount: syState.allRules.length,
-      locale: syLocale
+      locale: "zh_CN"
     });
     syBindPanelEvents(refs);
     document.addEventListener("click", (event) => {
@@ -2123,7 +1917,6 @@
     actions.close.title = syT("btnClose");
     if (actions.menu) actions.menu.title = syT("moreActions");
     if (actions.back) actions.back.title = syT("backToClip");
-    elements.language.options[0].textContent = syT("langAuto");
     syApplyHeaderForPane(syPanel.currentPane || "clip");
   }
   function sySwitchTab(name) {
@@ -2221,7 +2014,6 @@
     elements["notebook-id"].value = settings.notebookId || "";
     elements["notebook-id-field"].style.display = settings.manualNotebook ? "" : "none";
     elements["notebook-select-field"].style.display = settings.manualNotebook ? "none" : "";
-    elements.language.value = settings.uiLanguage;
     syResizeTitle();
   }
   function syNotebookOptionsHtml(selectedId) {
@@ -2404,13 +2196,6 @@
         syState.settings.notebookId = target.value;
         syPersistSettings({ silent: true });
         syRenderStatus();
-        return;
-      }
-      if (target.dataset.el === "language") {
-        syState.settings.uiLanguage = target.value;
-        syUseLocale(target.value);
-        syApplyPanelI18n();
-        syPersistSettings({ silent: true }).then(() => syRenderAll());
         return;
       }
       const checkboxMap = {
@@ -2916,7 +2701,6 @@
     syInstallFrameBridge();
 
     syState.settings = await syLoadSettings();
-    syUseLocale(syState.settings.uiLanguage);
     syState.activity = await syLoadActivity();
     syState.allRules = await syListRules();
     syState.launcherPos = await syLoadLauncherPos();

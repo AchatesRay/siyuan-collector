@@ -102,7 +102,6 @@ var elements = {
   aiSystemPrompt: document.querySelector("#aiSystemPrompt"),
   aiUserPrompt: document.querySelector("#aiUserPrompt"),
   aiDestination: document.querySelector("#aiDestination"),
-  uiLanguage: document.querySelector("#uiLanguage"),
   authorizeAi: document.querySelector("#authorizeAi"),
   testAi: document.querySelector("#testAi"),
   aiTestResult: document.querySelector("#aiTestResult"),

@@ -97,7 +97,6 @@ function fillForm() {
   elements.aiApiKey.value = state.settings.aiApiKey;
   elements.aiSystemPrompt.value = state.settings.aiSystemPrompt;
   elements.aiUserPrompt.value = state.settings.aiUserPrompt;
-  elements.uiLanguage.value = WebCollectorSettings.normalizeUiLanguage(state.settings.uiLanguage);
   elements.siyuanBaseUrl.value = state.settings.siyuanBaseUrl;
   elements.siyuanToken.value = state.settings.siyuanToken;
   elements.savePath.value = state.settings.savePath;
@@ -135,7 +134,6 @@ function readForm() {
     elements.aiSystemPrompt.value.trim() || DEFAULTS.aiSystemPrompt;
   state.settings.aiUserPrompt =
     elements.aiUserPrompt.value.trim() || DEFAULTS.aiUserPrompt;
-  state.settings.uiLanguage = WebCollectorSettings.normalizeUiLanguage(elements.uiLanguage.value);
   const normalizedBaseUrl = WebCollectorSiyuanClient.normalizeBaseUrl(elements.siyuanBaseUrl.value);
   state.urlIssues = normalizedBaseUrl.issues;
   if (normalizedBaseUrl.url && normalizedBaseUrl.url !== elements.siyuanBaseUrl.value.trim()) {
@@ -184,20 +182,6 @@ function updateImageHostControls() {
 function invalidateImageHostMarkdown() {
   state.imgHostMarkdown = "";
   state.imgHostStats = null;
-}
-
-async function applyUiLanguage() {
-  if (window.SiYuanI18n?.setLanguage) {
-    await SiYuanI18n.setLanguage(state.settings.uiLanguage);
-  }
-  updateSaveButtonText();
-  if (state.page) renderPage();
-  else renderIdleDiagnostics();
-  renderActivity();
-  renderRulesIfOpen();
-  renderTabs();
-  syncRawModeButtons();
-  updateAiDestination();
 }
 
 function localizeActivityMessage(message) {
