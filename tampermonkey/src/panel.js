@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源收藏（油猴版）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.14
+// @version      0.9.15
 // @updateURL    https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @downloadURL  https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @description  抓取网页正文与图片，一键存入本机思源笔记
@@ -30,7 +30,7 @@
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.14";
+  const SY_VERSION = "0.9.15";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
@@ -2727,7 +2727,7 @@ return /* @embed:content-extract */;
 
   /* ===== 嵌入：点选区块（插件正本） ===== */
   function __syRunBlockPicker__() {
-/* @embed:block-picker */
+return /* @embed:block-picker */;
   }
 
   syBootstrap({ runExtract: __syRunExtract__, runBlockPicker: __syRunBlockPicker__, installCleanRules: __syInstallCleanRules__ });

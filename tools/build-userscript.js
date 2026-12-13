@@ -47,8 +47,10 @@ function assemble() {
   let out = read(TEMPLATE);
   for (const [name, file] of Object.entries(SOURCES)) {
     const content = read(file).trim();
-    if (name === 'content-extract') {
-      out = out.split('return /* @embed:content-extract */;').join(`return ${content};`);
+    if (name === 'content-extract' || name === 'block-picker') {
+      const marker = `return /* @embed:${name} */;`;
+      if (!out.includes(marker)) throw new Error(`模板缺少返回标记：${marker}`);
+      out = out.split(marker).join(`return ${content};`);
     } else {
       out = embed(out, name, content);
     }
