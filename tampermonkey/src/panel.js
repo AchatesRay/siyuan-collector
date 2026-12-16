@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源收藏（油猴版）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.15
+// @version      0.9.16
 // @updateURL    https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @downloadURL  https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @description  抓取网页正文与图片，一键存入本机思源笔记
@@ -30,11 +30,13 @@
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.15";
+  const SY_VERSION = "0.9.16";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
   const SY_KEY_LAUNCHER_POS = "siyuanCollector.launcherPos";
+  // 笔记本列表缓存：只存 id + 名称，避免每次打开面板都要重新联网读取
+  const SY_KEY_NOTEBOOKS = "siyuanCollector.notebooks";
   const SY_FRAME_MSG = "__siyuan_collector_frame__";
   const SY_MAX_IMAGE_BYTES = 10 * 1024 * 1024;
   const SY_MAX_IMAGES = 200;
@@ -244,6 +246,9 @@
       labelTemplateHint: "可用变量：{{date}} 日期、{{title}} 标题、{{site}} 站点名、{{url}} 原文地址",
       notebookNone: "尚未读取笔记本，请先点「连接并读取笔记本」",
       notebookPlaceholder: "— 请选择笔记本 —",
+      notebookUnlisted: "$1（已保存，列表未刷新）",
+      notebookCacheHint: "列表来自 $1 的读取结果，点「连接并读取笔记本」可更新",
+      notebookCacheHintEmpty: "尚无缓存列表，点「连接并读取笔记本」读取一次",
       extractIdle: "尚未提取，点击「重新提取」开始",
       extracting: "正在提取正文…",
       extractOk: "已提取 · 来源：$1 · 约 $2 字",
@@ -306,6 +311,9 @@
       errHttp: "HTTP $1：$2",
       errApi: "思源返回错误（code $1）：$2",
       settingsSaved: "设置已保存",
+      settingsSaveFail: "设置没能写进脚本存储（可能浏览器未授权油猴存储），请在脚本管理器里允许后重试",
+      storageUnavailable: "当前环境没有可用的油猴存储，设置与规则都无法保存；请用支持 GM_setValue 的脚本管理器",
+      notebookCacheSaved: "笔记本列表已缓存 $1 个，下次打开面板无需重新读取",
       connectOk: "已连接，共 $1 个笔记本",
       connectFail: "连接失败：$1",
       rulesForSite: "本站点命中的规则",
@@ -436,19 +444,52 @@
     return Promise.resolve(fallback);
   }
 
+  // 是否有可用的油猴存储通道：没有时写入不可能成功，必须让用户看得见
+  function syHasGmStorage() {
+    try {
+      return (
+        typeof GM_setValue === "function" ||
+        (typeof GM !== "undefined" && GM && typeof GM.setValue === "function")
+      );
+    } catch (error) {
+      return false;
+    }
+  }
+
+  // 返回值表示是否真的写进去了：调用方据此提示用户，不再默默失败
   function syGmSet(key, value) {
+    const failed = () => {
+      syStorageWarning = true;
+      return false;
+    };
     try {
       if (typeof GM_setValue === "function") {
         const result = GM_setValue(key, value);
-        return result && typeof result.then === "function" ? result : Promise.resolve();
+        if (result && typeof result.then === "function") {
+          return Promise.resolve(result).then(
+            () => true,
+            (error) => {
+              console.warn(`[${SY_APP_NAME}] 写入存储失败：`, error);
+              return failed();
+            }
+          );
+        }
+        return Promise.resolve(true);
       }
       if (typeof GM !== "undefined" && GM && typeof GM.setValue === "function") {
-        return Promise.resolve(GM.setValue(key, value));
+        return Promise.resolve(GM.setValue(key, value)).then(
+          () => true,
+          (error) => {
+            console.warn(`[${SY_APP_NAME}] 写入存储失败：`, error);
+            return failed();
+          }
+        );
       }
+      console.warn(`[${SY_APP_NAME}] 当前环境没有可用的油猴存储接口，设置无法保存`);
     } catch (error) {
       console.warn(`[${SY_APP_NAME}] 写入存储失败：`, error);
     }
-    return Promise.resolve();
+    return Promise.resolve(failed());
   }
 
   async function syLoadSettings() {
@@ -464,8 +505,31 @@
   }
 
   async function sySaveSettings(settings) {
-    await syGmSet(SY_KEY_SETTINGS, settings);
+    return syGmSet(SY_KEY_SETTINGS, settings);
   }
+
+  // ---- 笔记本列表缓存（只存 id + 名称，供下次打开面板直接回显） ----
+  async function syLoadNotebookCache() {
+    const stored = await syGmGet(SY_KEY_NOTEBOOKS, null);
+    const list = stored && Array.isArray(stored.notebooks) ? stored.notebooks : [];
+    const notebooks = list
+      .filter((item) => item && typeof item.id === "string" && item.id)
+      .map((item) => ({ id: item.id, name: String(item.name || item.id) }))
+      .slice(0, 200);
+    return { notebooks, updatedAt: stored && typeof stored.updatedAt === "string" ? stored.updatedAt : "" };
+  }
+
+  async function sySaveNotebookCache(notebooks) {
+    const list = (Array.isArray(notebooks) ? notebooks : [])
+      .filter((item) => item && item.id)
+      .map((item) => ({ id: String(item.id), name: String(item.name || item.id) }))
+      .slice(0, 200);
+    const updatedAt = new Date().toISOString();
+    const ok = await syGmSet(SY_KEY_NOTEBOOKS, { updatedAt, notebooks: list });
+    return ok ? updatedAt : "";
+  }
+
+  let syStorageWarning = false;
 
   async function syLoadActivity() {
     const stored = await syGmGet(SY_KEY_ACTIVITY, []);
@@ -1662,6 +1726,7 @@
           <label class="field" data-el="notebook-select-field"><span data-i18n="labelDefaultNotebook"></span>
             <select data-el="settings-notebook"></select>
           </label>
+          <div class="hint" data-el="notebook-cache-hint"></div>
           <label class="field"><span data-i18n="labelSavePath"></span>
             <input type="text" data-el="settings-save-path">
           </label>
@@ -1705,6 +1770,7 @@
     page: null,
     editedMarkdown: "",
     notebooks: [],
+    notebookCacheAt: "",
     activity: [],
     extracting: false,
     saving: false,
@@ -2016,11 +2082,22 @@
     elements["notebook-select-field"].style.display = settings.manualNotebook ? "none" : "";
     syResizeTitle();
   }
+  // 已保存的笔记本哪怕不在缓存列表里也要显示出来，否则看着像「丢了」
+  function syNotebookChoices() {
+    const list = syState.notebooks.slice();
+    const selectedId = String(syState.settings.notebookId || "");
+    if (selectedId && !list.some((item) => item.id === selectedId)) {
+      list.unshift({ id: selectedId, name: syT("notebookUnlisted", [selectedId]), unlisted: true });
+    }
+    return list;
+  }
+
   function syNotebookOptionsHtml(selectedId) {
-    if (!syState.notebooks.length) {
+    const list = syNotebookChoices();
+    if (!list.length) {
       return `<option value="">${syEscapeHtml(syT("notebookPlaceholder"))}</option>`;
     }
-    return syState.notebooks
+    return list
       .map(
         (notebook) =>
           `<option value="${syEscapeHtml(notebook.id)}"${
@@ -2028,6 +2105,25 @@
           }>${syEscapeHtml(notebook.name)}</option>`
       )
       .join("");
+  }
+
+  function syFormatCacheTime(iso) {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return "";
+    return `${syPad2(date.getMonth() + 1)}-${syPad2(date.getDate())} ${syPad2(date.getHours())}:${syPad2(
+      date.getMinutes()
+    )}`;
+  }
+
+  function syRenderNotebookCacheHint() {
+    const node = syPanel && syPanel.elements["notebook-cache-hint"];
+    if (!node) return;
+    if (syState.settings.manualNotebook) {
+      node.textContent = "";
+      return;
+    }
+    const when = syState.notebookCacheAt ? syFormatCacheTime(syState.notebookCacheAt) : "";
+    node.textContent = when ? syT("notebookCacheHint", [when]) : syT("notebookCacheHintEmpty");
   }
 
   function syRenderNotebooks() {
@@ -2039,11 +2135,13 @@
       const html = `<option value="${syEscapeHtml(selected)}">${syEscapeHtml(label)}</option>`;
       elements.notebook.innerHTML = html;
       elements["settings-notebook"].innerHTML = html;
+      syRenderNotebookCacheHint();
       syUpdateSaveLabel();
       return;
     }
     elements.notebook.innerHTML = syNotebookOptionsHtml(selected);
     elements["settings-notebook"].innerHTML = syNotebookOptionsHtml(selected);
+    syRenderNotebookCacheHint();
     syUpdateSaveLabel();
   }
   function syRenderMeta() {
@@ -2198,6 +2296,12 @@
         syRenderStatus();
         return;
       }
+      // 地址 / 令牌 / 保存目录 / 标题模板：改完即存，不用记着点「保存设置」
+      if (["siyuan-url", "siyuan-token", "settings-save-path", "settings-title-template"].includes(target.dataset.el)) {
+        syReadSettingsForm();
+        syPersistSettings({ silent: true });
+        return;
+      }
       const checkboxMap = {
         "settings-localize-images": "localizeImages",
         "show-launcher": "showLauncher",
@@ -2277,9 +2381,15 @@
   }
 
   async function syPersistSettings(options = {}) {
-    await sySaveSettings(syState.settings);
+    const ok = await sySaveSettings(syState.settings);
+    if (!ok) {
+      syShowToast(syT("settingsSaveFail"), true);
+      if (!options.silent) await syLog(syT("settingsSaveFail"), "error");
+      return false;
+    }
     if (!options.silent) syShowToast(syT("settingsSaved"));
     syRenderStatus();
+    return true;
   }
 
   async function syRefreshActivity() {
@@ -2524,6 +2634,9 @@
           if (!syState.settings.notebookId || !syState.notebooks.some((item) => item.id === syState.settings.notebookId)) {
             syState.settings.notebookId = syState.notebooks.length ? syState.notebooks[0].id : "";
           }
+          // 把刚读到的列表落盘：下次打开面板、换标签页都不用再联网读取
+          const cachedAt = await sySaveNotebookCache(syState.notebooks);
+          syState.notebookCacheAt = cachedAt || syState.notebookCacheAt;
         }
         await syPersistSettings({ silent: true });
         syRenderAll();
@@ -2701,6 +2814,9 @@
     syInstallFrameBridge();
 
     syState.settings = await syLoadSettings();
+    const notebookCache = await syLoadNotebookCache();
+    syState.notebooks = notebookCache.notebooks;
+    syState.notebookCacheAt = notebookCache.updatedAt;
     syState.activity = await syLoadActivity();
     syState.allRules = await syListRules();
     syState.launcherPos = await syLoadLauncherPos();
@@ -2710,6 +2826,11 @@
     syMountPanel();
     syClosePanel();
     syRegisterMenuCommands();
+    if (!syHasGmStorage()) {
+      syStorageWarning = true;
+      console.warn(`[${SY_APP_NAME}] ${syT("storageUnavailable")}`);
+      await syLog(syT("storageUnavailable"), "error");
+    }
     console.log(`[${SY_APP_NAME}] 已加载（v${SY_VERSION}）`);
   }
 
