@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源收藏（油猴版）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.16
+// @version      0.9.17
 // @updateURL    https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @downloadURL  https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @description  抓取网页正文与图片，一键存入本机思源笔记
@@ -30,7 +30,7 @@
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.16";
+  const SY_VERSION = "0.9.17";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
@@ -1896,6 +1896,80 @@
     });
   }
 
+  // 部分站点（如 X）会在首屏水合时整批清理 html/body 下的额外节点。
+  // 面板挂载后盯住宿主：一旦被页面移除就自动挂回，避免“脚本已运行但按钮消失”。
+  function syKeepPanelHostAttached(host) {
+    if (!host || typeof MutationObserver !== "function") return;
+    let rootObserver = null;
+    let documentObserver = null;
+    let attachTimer = 0;
+    let attemptResetTimer = 0;
+    let attempts = 0;
+    let observedRoot = null;
+
+    function resetAttemptsSoon() {
+      if (attemptResetTimer) return;
+      attemptResetTimer = setTimeout(() => {
+        attemptResetTimer = 0;
+        attempts = 0;
+      }, 3000);
+    }
+
+    function attachNow() {
+      if (!host || host.isConnected) {
+        resetAttemptsSoon();
+        return;
+      }
+      if (attempts >= 20) return;
+      const root = document.documentElement;
+      if (!root) return;
+      attempts += 1;
+      try {
+        root.appendChild(host);
+      } catch (error) {
+        return;
+      }
+      resetAttemptsSoon();
+    }
+
+    function scheduleAttach() {
+      if (attachTimer || !host || host.isConnected) return;
+      attachTimer = setTimeout(() => {
+        attachTimer = 0;
+        attachNow();
+      }, 80);
+    }
+
+    function observeDocumentRoot() {
+      const root = document.documentElement;
+      if (!root || root === observedRoot) return;
+      observedRoot = root;
+      if (rootObserver) rootObserver.disconnect();
+      try {
+        rootObserver = new MutationObserver(() => {
+          if (!host.isConnected) scheduleAttach();
+        });
+        rootObserver.observe(root, { childList: true });
+      } catch (error) {
+        rootObserver = null;
+      }
+    }
+
+    observeDocumentRoot();
+    try {
+      documentObserver = new MutationObserver(() => {
+        observeDocumentRoot();
+        if (!host.isConnected) scheduleAttach();
+      });
+      documentObserver.observe(document, { childList: true });
+    } catch (error) {
+      documentObserver = null;
+    }
+    window.addEventListener("pageshow", () => {
+      if (!host.isConnected) scheduleAttach();
+    });
+  }
+
   function syMountPanel() {
     const host = document.createElement("div");
     host.id = "siyuan-collector-panel-host";
@@ -1937,6 +2011,7 @@
     syApplyPanelI18n();
     syRenderAll();
     syApplyLauncherPos(refs.elements.launcher, syState.launcherPos);
+    syKeepPanelHostAttached(host);
     return refs;
   }
 
