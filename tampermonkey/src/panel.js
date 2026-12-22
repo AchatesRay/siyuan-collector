@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源收藏（油猴版）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.19
+// @version      0.9.20
 // @updateURL    https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @downloadURL  https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @description  抓取网页正文与图片，一键存入本机思源笔记
@@ -30,7 +30,7 @@
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.19";
+  const SY_VERSION = "0.9.20";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
@@ -1321,52 +1321,12 @@
     }
   }
 
-  // 提取期间临时把"噪声元素"移出真实页面，提取完成后立刻放回。
-  // 原因：Readability 会把非正文的 div 拆成 <p>，class 名随之丢失，之后按 class 的清洗清单就再也匹配不上；
-  // 只有让这些元素在提取前就不在文档里，清洗清单才真正生效。
-  // 整个过程是同步的（不 await），浏览器不会在这中间重绘，页面外观不受影响。
-  function syWithCleanDom(run) {
-    const selector = globalThis.__SIYUAN_COLLECTOR_CLEAN_RULES__ && globalThis.__SIYUAN_COLLECTOR_CLEAN_RULES__.noisy;
-    if (!selector) return run();
-    let nodes = [];
-    try {
-      nodes = [...document.querySelectorAll(selector)].filter((node) => !node.closest("#siyuan-collector-panel-host"));
-    } catch (error) {
-      nodes = [];
-    }
-    const records = [];
-    for (const node of nodes) {
-      const parent = node.parentNode;
-      if (!parent) continue;
-      records.push({ node, parent, next: node.nextSibling });
-      try {
-        parent.removeChild(node);
-      } catch (error) {
-        // 忽略个别节点移除失败
-      }
-    }
-    try {
-      return run();
-    } finally {
-      for (let index = records.length - 1; index >= 0; index -= 1) {
-        const record = records[index];
-        try {
-          record.parent.insertBefore(record.node, record.next);
-        } catch (error) {
-          try {
-            record.parent.appendChild(record.node);
-          } catch (nested) {
-            // 页面结构已变化，放弃还原这一个节点
-          }
-        }
-      }
-    }
-  }
-
   function syExtractLocal() {
     if (typeof syVendorRunners.runExtract !== "function") return null;
     try {
-      const result = syWithCleanDom(() => syVendorRunners.runExtract());
+      // 提取必须对原页面只读：所有清洗都在 content-extract 的克隆副本上完成，
+      // 绝不从真实 DOM 摘除/插回节点（会破坏 React 状态与 CSSOM 动态样式）。
+      const result = syVendorRunners.runExtract();
       return result && typeof result === "object" ? result : null;
     } catch (error) {
       console.warn(`[${SY_APP_NAME}] 提取异常：`, error);
@@ -2924,7 +2884,7 @@
 
   async function syBootstrap(runners) {
     syVendorRunners = runners;
-    // 清洗清单必须在任何提取之前装好：提取前要按它把噪声元素临时移出文档
+    // 清洗清单必须在任何提取之前装好：提取时在克隆副本上按它剔除噪声
     if (typeof runners.installCleanRules === "function") {
       try {
         runners.installCleanRules();

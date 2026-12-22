@@ -87,6 +87,22 @@
     }
   }
 
+  function removeNoisyElements(root) {
+    // 只允许在克隆副本上调用：清洗清单里的 style 一旦从真实 DOM 移除再插回，
+    // 浏览器会丢失 CSSOM insertRule() 动态写入的规则（X/React Native Web 会因此排版错乱）。
+    if (!root?.querySelectorAll) return false;
+    const noisySelector = globalThis.__SIYUAN_COLLECTOR_CLEAN_RULES__?.noisy || "";
+    if (!noisySelector) return false;
+    try {
+      for (const noisy of root.querySelectorAll(noisySelector)) {
+        noisy.remove();
+      }
+    } catch {
+      // 非法选择器不能拖垮提取
+    }
+    return true;
+  }
+
   function wrapInlineMark(content, mark) {
     // 内容已带同款标记（如嵌套 <b><strong>）时不再重复包裹，避免 **** 坏标记
     return content.startsWith(mark) && content.endsWith(mark) ? content : `${mark}${content}${mark}`;
@@ -265,12 +281,7 @@
     stashNoscriptImageSources(clone);
     markStyledInlineFormats(clone);
     applyRuleHideSelectors(clone);
-    const noisySelector = globalThis.__SIYUAN_COLLECTOR_CLEAN_RULES__?.noisy || "";
-    if (noisySelector) {
-      for (const noisy of clone.querySelectorAll(noisySelector)) {
-        noisy.remove();
-      }
-    } else {
+    if (!removeNoisyElements(clone)) {
       console.warn("[SiYuanCollector] clean-rules.js not injected; content cleanup skipped.");
     }
     for (const image of clone.querySelectorAll("img")) {
@@ -661,10 +672,12 @@
   function getVisibleText(node) {
     if (!node) return "";
     const clone = node.cloneNode(true);
-    for (const noisy of clone.querySelectorAll(
-      "script, style, noscript, svg, canvas, button, textarea, input, select, nav, .actions, .post-menu-area, .topic-map, .timeline-container, .topic-avatar, .names, .user-title, .topic-meta-data, .cooked img"
-    )) {
-      noisy.remove();
+    if (!removeNoisyElements(clone)) {
+      for (const noisy of clone.querySelectorAll(
+        "script, style, noscript, svg, canvas, button, textarea, input, select, nav, .actions, .post-menu-area, .topic-map, .timeline-container, .topic-avatar, .names, .user-title, .topic-meta-data, .cooked img"
+      )) {
+        noisy.remove();
+      }
     }
     applyRuleHideSelectors(clone);
     return normalizeText(clone.innerText || clone.textContent);
@@ -891,6 +904,7 @@
 
     try {
       const documentClone = document.cloneNode(true);
+      removeNoisyElements(documentClone);
       applyRuleHideSelectors(documentClone);
       unwrapModalContainers(documentClone);
       protectHeadingCandidates(documentClone);
