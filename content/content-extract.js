@@ -255,17 +255,24 @@
     return location.hostname.replace(/^www\./i, "").toLowerCase();
   }
 
-  function getCandidateBySelectors(name, selectors, options = {}) {
+  function getCandidateBySelectors(name, selectors, options = {}, extraCandidates = []) {
     let best = null;
+    const candidates = [];
     for (const selector of selectors) {
       for (const node of document.querySelectorAll(selector)) {
-        const text = getVisibleText(node);
-        if (text.length < (options.minLength || 120)) continue;
-        const markdown = nodeToCleanMarkdown(node);
-        const score = scoreContentNode(node, text, options).score;
-        if (!best || score > best.score) {
-          best = { selector, node, text, markdown, score };
-        }
+        candidates.push({ selector, node });
+      }
+    }
+    for (const candidate of extraCandidates) {
+      if (candidate && candidate.node) candidates.push(candidate);
+    }
+    for (const { selector, node } of candidates) {
+      const text = getVisibleText(node);
+      if (text.length < (options.minLength || 120)) continue;
+      const markdown = nodeToCleanMarkdown(node);
+      const score = scoreContentNode(node, text, options).score;
+      if (!best || score > best.score) {
+        best = { selector, node, text, markdown, score };
       }
     }
 
@@ -319,17 +326,35 @@
     const host = getHost();
     const rules = [
       {
-        // X（Twitter）长文章：正文在 [data-article-part="body"] / .x-article-body。
+        // X（Twitter）长文章有两种页面结构：
+        // 1) 未登录/手机网页版：正文带 data-article-part="body"；
+        // 2) 桌面登录态：文章在 articleDetailSheet 弹层里，正文是 Draft.js 编辑区
+        //    （.public-DraftEditor-root，段落为 .longform-paragraph / .longform-header-*），
+        //    没有 data-article-part 标记，不补规则会落回整页兜底并带上页面杂项。
         // 不能依赖 Readability：登录态下文章以全屏弹层（role=dialog）打开会被它整棵删除，
         // SSR 阶段正文又包在带 hidden 属性的容器里同样解析失败。
         name: "site:x",
         test: () => /(^|\.)(x|twitter)\.com$/.test(host),
         selectors: [
           '[data-article-part="body"]',
+          '[data-testid="articleDetailSheet"] .public-DraftEditor-root',
           "div.x-article-body",
           '[data-testid="article"] article',
           '[data-testid="articleDetailPage"] article'
         ],
+        // 桌面直接打开文章页（无弹层）时没有 articleDetailSheet 包裹：
+        // 只接受包含长文小节/段落标记的 Draft.js 编辑区，避免误命中推文回复框等普通编辑器。
+        extraCandidates: () => {
+          const list = [];
+          const seen = new Set();
+          for (const node of document.querySelectorAll(".public-DraftEditor-root, .DraftEditor-root")) {
+            if (seen.has(node)) continue;
+            if (!node.querySelector(".longform-paragraph, .longform-header-one, .longform-header-two")) continue;
+            seen.add(node);
+            list.push({ selector: ".public-DraftEditor-root", node });
+          }
+          return list;
+        },
         options: { baseScore: 62, minConfidence: 76, maxConfidence: 92 }
       },
       {
@@ -385,7 +410,8 @@
 
     for (const rule of rules) {
       if (!rule.test()) continue;
-      const result = getCandidateBySelectors(rule.name, rule.selectors, rule.options);
+      const extraCandidates = typeof rule.extraCandidates === "function" ? rule.extraCandidates() : [];
+      const result = getCandidateBySelectors(rule.name, rule.selectors, rule.options, extraCandidates);
       if (result) return result;
     }
     return null;
@@ -921,18 +947,21 @@
   // 此时用正文中第一个标题行（即文章自带大标题）作为标题。
   function refineXTitle(title, markdown) {
     if (!/(^|\.)(x|twitter)\.com$/.test(getHost())) return title;
-    if (
-      !/^(x|twitter|home|explore|notifications|bookmarks|posts?|主页|探索|通知|书签|帖子)( \/ .*)?$/i.test(
-        normalizeText(title)
-      )
-    ) {
-      return title;
-    }
-    // 优先从页面文章标题元素取（登录态 X 文章的标题不在正文 Markdown 中）
+    const normalizedTitle = normalizeText(title);
+    // 优先从页面文章标题元素取（登录态 X 文章的标题不在正文 Markdown 中）。
+    // 桌面登录态 document.title 常是“X 上的 作者：“…””这种推文式标题，
+    // 此时也改用页面内的文章标题元素，避免桌面与手机标题不一致。
     const titleEl = document.querySelector(
       '[data-testid="twitter-article-title"], [data-testid="articleTitle"]'
     );
     const domTitle = normalizeText((titleEl && titleEl.textContent) || "").trim();
+    const genericTitle = /^(x|twitter|home|explore|notifications|bookmarks|posts?|主页|探索|通知|书签|帖子)( \/ .*)?$/i.test(
+      normalizedTitle
+    );
+    if (domTitle && domTitle.length <= 120 && (genericTitle || /^X\s*上的\s/.test(normalizedTitle))) {
+      return domTitle;
+    }
+    if (!genericTitle) return title;
     if (domTitle && domTitle.length <= 120) return domTitle;
 
     let firstText = "";

@@ -3,6 +3,7 @@ function renderAppVersion() {
     ? chrome.runtime.getManifest().version
     : "1.0.0";
   elements.versionBadge.textContent = `v${version}`;
+  if (elements.aboutVersion) elements.aboutVersion.textContent = `v${version}`;
 }
 
 function renderIdleDiagnostics() {

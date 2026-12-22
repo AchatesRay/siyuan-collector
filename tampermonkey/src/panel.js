@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         思源收藏（油猴版）
 // @namespace    https://github.com/AchatesRay/siyuan-collector
-// @version      0.9.17
+// @version      0.9.18
 // @updateURL    https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @downloadURL  https://github.com/AchatesRay/siyuan-collector/releases/latest/download/siyuan-collector.user.js
 // @description  抓取网页正文与图片，一键存入本机思源笔记
@@ -30,7 +30,7 @@
   /* ===== src/10-util.js ===== */
   // ===== 基础常量与工具函数 =====
   const SY_APP_NAME = "思源收藏（油猴版）";
-  const SY_VERSION = "0.9.17";
+  const SY_VERSION = "0.9.18";
   const SY_KEY_SETTINGS = "siyuanCollector.settings";
   const SY_KEY_RULES = "siyuanCollector.rules";
   const SY_KEY_ACTIVITY = "siyuanCollector.activity";
@@ -210,6 +210,15 @@
       tabRules: "规则",
       tabSettings: "设置",
       tabLogs: "记录",
+      tabAbout: "关于",
+      aboutAppName: "思源收藏（油猴版）",
+      aboutVersion: "版本 $1",
+      aboutIntro: "把当前网页的正文和图片提取出来，一键存入本机思源笔记。支持 X 长文章提取、通用网页正文识别、点选区块、站点规则复用、远程图片本地化，以及手动指定目标笔记本。",
+      aboutFeature1: "X 长文章：自动识别文章正文并转成 Markdown",
+      aboutFeature2: "点选区块：框选页面任意区域，可保存为该站点的提取规则",
+      aboutFeature3: "图片处理：下载远程图片并上传到思源资源库",
+      aboutFeature4: "本地存储：设置、规则与使用记录保存在脚本管理器里",
+      aboutRepoLabel: "项目主页",
       btnExtract: "重新提取",
       btnPick: "点选区块",
       btnSave: "保存到思源",
@@ -1647,6 +1656,14 @@
   .log-item.err { color: var(--danger); }
 
   .pane[data-pane="logs"] .row { padding: 12px 20px 0; }
+  .pane[data-pane="about"] { padding-bottom: 20px; }
+  .about-card { padding: 18px 20px 0; display: flex; flex-direction: column; gap: 10px; }
+  .about-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .about-version { font-size: 11.5px; color: var(--muted); }
+  .about-desc { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--ink); }
+  .about-list { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.75; color: #55504a; }
+  .about-repo { font-size: 11.5px; color: var(--muted); word-break: break-all; }
+  .about-repo a { color: var(--accent); text-decoration: none; }
 
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 7px 14px;
     border-radius: 999px; background: #1e1d1b; color: #fff; font: 12px/1.4 var(--font); opacity: 0;
@@ -1679,6 +1696,7 @@
         <button type="button" data-menu-tab="rules" data-i18n="tabRules"></button>
         <button type="button" data-menu-tab="settings" data-i18n="tabSettings"></button>
         <button type="button" data-menu-tab="logs" data-i18n="tabLogs"></button>
+        <button type="button" data-menu-tab="about" data-i18n="tabAbout"></button>
       </div>
       <div class="body">
         <div class="pane active" data-pane="clip">
@@ -1751,6 +1769,21 @@
           <div class="row">
             <button type="button" class="btn grow" data-act="copy-logs"></button>
             <button type="button" class="btn grow" data-act="clear-logs"></button>
+          </div>
+        </div>
+
+        <div class="pane" data-pane="about">
+          <div class="about-card">
+            <div class="about-name" data-i18n="aboutAppName"></div>
+            <div class="about-version" data-el="about-version"></div>
+            <p class="about-desc" data-i18n="aboutIntro"></p>
+            <ul class="about-list">
+              <li data-i18n="aboutFeature1"></li>
+              <li data-i18n="aboutFeature2"></li>
+              <li data-i18n="aboutFeature3"></li>
+              <li data-i18n="aboutFeature4"></li>
+            </ul>
+            <div class="about-repo"><span data-i18n="aboutRepoLabel"></span>: <a href="https://github.com/AchatesRay/siyuan-collector" target="_blank" rel="noopener noreferrer">github.com/AchatesRay/siyuan-collector</a></div>
           </div>
         </div>
       </div>
@@ -2028,7 +2061,7 @@
 
   function syApplyHeaderForPane(name) {
     if (!syPanel) return;
-    const keyMap = { clip: "panelTitle", rules: "tabRules", settings: "tabSettings", logs: "tabLogs" };
+    const keyMap = { clip: "panelTitle", rules: "tabRules", settings: "tabSettings", logs: "tabLogs", about: "tabAbout" };
     const pane = keyMap[name] ? name : "clip";
     syPanel.panel.dataset.pane = pane;
     if (syPanel.elements["panel-title"]) syPanel.elements["panel-title"].textContent = syT(keyMap[pane]);
@@ -2058,6 +2091,7 @@
     actions.close.title = syT("btnClose");
     if (actions.menu) actions.menu.title = syT("moreActions");
     if (actions.back) actions.back.title = syT("backToClip");
+    if (elements["about-version"]) elements["about-version"].textContent = syT("aboutVersion", `v${SY_VERSION}`);
     syApplyHeaderForPane(syPanel.currentPane || "clip");
   }
   function sySwitchTab(name) {
@@ -2190,6 +2224,18 @@
     )}`;
   }
 
+  // 记录时间以 UTC ISO 存储，显示前必须换算成本机时区；
+  // 历史记录同样经这里转换，修复旧数据显示少 8 小时的问题。
+  function syFormatLogTime(value) {
+    const raw = String(value || "");
+    if (!raw) return "";
+    const date = new Date(raw);
+    if (Number.isNaN(date.getTime())) return raw.replace("T", " ").slice(5, 19);
+    return `${syPad2(date.getMonth() + 1)}-${syPad2(date.getDate())} ${syPad2(date.getHours())}:${syPad2(
+      date.getMinutes()
+    )}:${syPad2(date.getSeconds())}`;
+  }
+
   function syRenderNotebookCacheHint() {
     const node = syPanel && syPanel.elements["notebook-cache-hint"];
     if (!node) return;
@@ -2308,7 +2354,7 @@
     }
     elements.logs.innerHTML = syState.activity
       .map((item) => {
-        const time = String(item.time || "").replace("T", " ").slice(5, 19);
+        const time = syFormatLogTime(item.time);
         return `<div class="log-item ${item.level === "error" ? "err" : ""}"><span class="time">${syEscapeHtml(
           time
         )}</span><span>${syEscapeHtml(item.text)}</span></div>`;

@@ -1,4 +1,34 @@
 {
+   "aboutAppName": {
+      "message": "思源收藏插件"
+   },
+   "aboutFeature1": {
+      "message": "正文提取：自动识别网页正文，支持 X 长文章等特殊页面"
+   },
+   "aboutFeature2": {
+      "message": "点选区块：框选页面任意区域，并保存为该网站的提取规则"
+   },
+   "aboutFeature3": {
+      "message": "图片处理：保存远程图片到思源资源库，或转到自建图床"
+   },
+   "aboutFeature4": {
+      "message": "AI 整理：可选配置 AI 接口，生成摘要与提炼"
+   },
+   "aboutIntro": {
+      "message": "把当前网页的正文、图片和原文链接一键保存到思源笔记。数据只保存在本机和你的思源里，只有点击 AI 整理时才会发送正文到你配置的 AI 服务。"
+   },
+   "aboutRepoLabel": {
+      "message": "项目主页"
+   },
+   "aboutSettingsTab": {
+      "message": "关于"
+   },
+   "aboutTitle": {
+      "message": "关于"
+   },
+   "aboutVersionLabel": {
+      "message": "版本"
+   },
    "actionTitle": {
       "message": "打开思源收藏插件"
    },

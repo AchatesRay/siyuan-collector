@@ -278,6 +278,7 @@
           <button class="settings-tab" type="button" data-settings-tab="ai"><svg class="icon"><use href="#icon-spark"></use></svg><span data-i18n="aiSettingsTab">AI</span></button>
           <button class="settings-tab" type="button" data-settings-tab="rules"><svg class="icon"><use href="#icon-pointer"></use></svg><span data-i18n="rulesTab">规则</span></button>
           <button class="settings-tab" type="button" data-settings-tab="activity"><svg class="icon"><use href="#icon-page"></use></svg><span data-i18n="activityTab">状态</span></button>
+          <button class="settings-tab" type="button" data-settings-tab="about"><svg class="icon"><use href="#icon-help"></use></svg><span data-i18n="aboutSettingsTab">关于</span></button>
         </div>
 
         <section class="settings-pane active" data-settings-pane="save">
@@ -513,6 +514,26 @@
           </div>
           <ul id="activityList"></ul>
           <p class="empty-hint" id="activityEmpty" data-i18n="activityEmpty">暂无记录。提取、整理与保存的结果会显示在这里。</p>
+        </section>
+
+        <section class="settings-pane about" data-settings-pane="about">
+          <div class="section-heading compact">
+            <div>
+              <h2 data-i18n="aboutTitle">关于</h2>
+            </div>
+          </div>
+          <div class="about-card">
+            <div class="about-app-name" data-i18n="aboutAppName">思源收藏插件</div>
+            <div class="about-version-row"><span data-i18n="aboutVersionLabel">版本</span><strong id="aboutVersion">v1.0.11</strong></div>
+            <p class="subtle-text" data-i18n="aboutIntro">把当前网页的正文、图片和原文链接一键保存到思源笔记。数据只保存在本机和你的思源里，只有点击 AI 整理时才会发送正文到你配置的 AI 服务。</p>
+            <ul class="about-list">
+              <li data-i18n="aboutFeature1">正文提取：自动识别网页正文，支持 X 长文章等特殊页面</li>
+              <li data-i18n="aboutFeature2">点选区块：框选页面任意区域，并保存为该网站的提取规则</li>
+              <li data-i18n="aboutFeature3">图片处理：保存远程图片到思源资源库，或转到自建图床</li>
+              <li data-i18n="aboutFeature4">AI 整理：可选配置 AI 接口，生成摘要与提炼</li>
+            </ul>
+            <p class="about-repo"><span data-i18n="aboutRepoLabel">项目主页</span>：<a href="https://github.com/AchatesRay/siyuan-collector" target="_blank" rel="noopener noreferrer">github.com/AchatesRay/siyuan-collector</a></p>
+          </div>
         </section>
       </aside>
     </div>

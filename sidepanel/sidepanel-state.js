@@ -34,6 +34,7 @@ var state = {
 
 var elements = {
   versionBadge: document.querySelector("#versionBadge"),
+  aboutVersion: document.querySelector("#aboutVersion"),
   openSettings: document.querySelector("#openSettings"),
   settingsDrawer: document.querySelector("#settingsDrawer"),
   closeSettings: document.querySelector("#closeSettings"),
