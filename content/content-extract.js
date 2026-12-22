@@ -96,6 +96,19 @@
     return [...node.childNodes].map((child) => nodeToMarkdown(child, context)).join("");
   }
 
+  // X 登录态文章把每个行内文本片段包在 <span> 里（例如「Anthropic 发布了 」+ 链接）。
+  // 行内元素转 Markdown 时不能丢掉首尾空格，否则链接会与前后英文/符号粘连。
+  function withInlineEdgeSpaces(rawContent, rendered) {
+    if (!rendered) return /\s/.test(rawContent) ? " " : "";
+    const leading = /^\s/.test(rawContent) ? " " : "";
+    const trailing = /\s$/.test(rawContent) ? " " : "";
+    return `${leading}${rendered}${trailing}`;
+  }
+
+  function isBlockLevelTag(tag) {
+    return /^(h[1-6]|p|div|section|article|main|header|footer|aside|nav|figure|figcaption|ul|ol|li|pre|blockquote|table|thead|tbody|tr|td|th|hr)$/.test(tag);
+  }
+
   function extractCodeText(node) {
     if (node.nodeType === Node.TEXT_NODE) return node.nodeValue;
     if (node.nodeType !== Node.ELEMENT_NODE) return "";
@@ -125,7 +138,8 @@
     if (node.nodeType !== Node.ELEMENT_NODE) return "";
 
     const tag = node.tagName.toLowerCase();
-    const content = textFromChildren(node, context).trim();
+    const rawContent = textFromChildren(node, context);
+    const content = rawContent.trim();
 
     if (["script", "style", "noscript", "svg", "canvas", "button", "input", "select", "textarea"].includes(tag)) {
       return "";
@@ -142,12 +156,14 @@
 
     if (tag === "br") return "\n";
     if (tag === "strong" || tag === "b") {
-      if (!content) return "";
+      if (!content) return /\s/.test(rawContent) ? " " : "";
       // 部分编辑器（如 X 文章）输出 <b><strong>嵌套加粗</strong></b>：
       // 内容已带加粗标记时不再重复包裹，避免产生 ****text**** 坏标记
-      return wrapInlineMark(content, "**");
+      return withInlineEdgeSpaces(rawContent, wrapInlineMark(content, "**"));
     }
-    if (tag === "em" || tag === "i") return content ? wrapInlineMark(content, "*") : "";
+    if (tag === "em" || tag === "i") {
+      return content ? withInlineEdgeSpaces(rawContent, wrapInlineMark(content, "*")) : (/\s/.test(rawContent) ? " " : "");
+    }
     if (tag === "code") {
       const codeText = extractCodeText(node).replace(/\n{2,}/g, "\n").trim();
       if (context.inPre) return codeText;
@@ -165,13 +181,13 @@
     }
     if (tag === "a") {
       const href = node.href || node.getAttribute("href") || "";
-      if (!href) return content;
+      if (!href) return content || (/\s/.test(rawContent) ? " " : "");
       // 图片外链（如 X 文章里的 <a><img></a>）不保留链接：
       // 思源无法把图片放进链接，会把链接地址单独渲染成一行可见文字，
       // 造成图片下方多出一条媒体 URL。
       const onlyImages = Boolean(node.querySelector("img")) && !normalizeText(node.textContent);
       if (onlyImages) return content;
-      return `[${content || href}](${href})`;
+      return withInlineEdgeSpaces(rawContent, `[${content || href}](${href})`);
     }
     if (tag === "img") {
       const emojiText = imageToInlineText(node);
@@ -194,9 +210,10 @@
     // X 登录态 Draft.js 的行内加粗/斜体是无语义标签 + 内联样式（<span style="font-weight: bold;">），
     // 依据样式标记补齐 ** / *；含段落断行的内容不包裹，避免跨段坏标记。
     if (content && !content.includes("\n\n")) {
-      if (isStyledBold(node)) return wrapInlineMark(content, "**");
-      if (isStyledItalic(node)) return wrapInlineMark(content, "*");
+      if (isStyledBold(node)) return withInlineEdgeSpaces(rawContent, wrapInlineMark(content, "**"));
+      if (isStyledItalic(node)) return withInlineEdgeSpaces(rawContent, wrapInlineMark(content, "*"));
     }
+    if (!isBlockLevelTag(tag)) return withInlineEdgeSpaces(rawContent, content);
     return content;
   }
 
@@ -231,6 +248,17 @@
     return String(value || "").replace(/\|/g, "\\|");
   }
 
+  function unwrapInlineDraftWrappers(root) {
+    // X 登录态文章（Draft.js 阅读视图）会把行内链接包在一层 <div>（React Native Web 布局）里，
+    // 视觉上仍在同一段，但按标签是块级元素；不拆掉会让 nodeToMarkdown 把每个链接
+    // 拆成独立段落，出现链接前后多出空行、句子被截断的排版问题。
+    // 只处理 .public-DraftStyleDefault-block 内部的 div 包装，不影响普通页面段落。
+    const wrappers = [...root.querySelectorAll(".public-DraftStyleDefault-block div")];
+    for (let index = wrappers.length - 1; index >= 0; index -= 1) {
+      wrappers[index].replaceWith(...wrappers[index].childNodes);
+    }
+  }
+
   function nodeToCleanMarkdown(node) {
     if (!node) return "";
     const clone = node.cloneNode(true);
@@ -248,6 +276,7 @@
     for (const image of clone.querySelectorAll("img")) {
       if (isNoiseImage(image) && !imageToInlineText(image)) image.remove();
     }
+    unwrapInlineDraftWrappers(clone);
     return normalizeMarkdown(nodeToMarkdown(clone));
   }
 
@@ -337,7 +366,11 @@
         test: () => /(^|\.)(x|twitter)\.com$/.test(host),
         selectors: [
           '[data-article-part="body"]',
+          // 桌面登录态文章阅读视图（2026-12 实测）：正文在 twitterArticleRichTextView，
+          // 内部是 .DraftEditor-root（不是 .public-DraftEditor-root），段落为 .longform-unstyled。
+          '[data-testid="twitterArticleRichTextView"]',
           '[data-testid="articleDetailSheet"] .public-DraftEditor-root',
+          '[data-testid="articleDetailSheet"] .DraftEditor-root',
           "div.x-article-body",
           '[data-testid="article"] article',
           '[data-testid="articleDetailPage"] article'
@@ -349,9 +382,10 @@
           const seen = new Set();
           for (const node of document.querySelectorAll(".public-DraftEditor-root, .DraftEditor-root")) {
             if (seen.has(node)) continue;
-            if (!node.querySelector(".longform-paragraph, .longform-header-one, .longform-header-two")) continue;
+            if (!node.querySelector(".longform-paragraph, .longform-unstyled, .longform-header-one, .longform-header-two")) continue;
             seen.add(node);
-            list.push({ selector: ".public-DraftEditor-root", node });
+            const selector = node.classList.contains("public-DraftEditor-root") ? ".public-DraftEditor-root" : ".DraftEditor-root";
+            list.push({ selector, node });
           }
           return list;
         },

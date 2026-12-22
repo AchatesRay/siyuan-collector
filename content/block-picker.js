@@ -97,6 +97,18 @@
     return [...node.childNodes].map((child) => nodeToMarkdown(child, context)).join("");
   }
 
+  // 行内元素（尤其是 X 登录态文章包文本的 <span>）不能丢掉首尾空格，否则链接会粘连前后文字。
+  function withInlineEdgeSpaces(rawContent, rendered) {
+    if (!rendered) return /\s/.test(rawContent) ? " " : "";
+    const leading = /^\s/.test(rawContent) ? " " : "";
+    const trailing = /\s$/.test(rawContent) ? " " : "";
+    return `${leading}${rendered}${trailing}`;
+  }
+
+  function isBlockLevelTag(tag) {
+    return /^(h[1-6]|p|div|section|article|main|header|footer|aside|nav|figure|figcaption|ul|ol|li|pre|blockquote|table|thead|tbody|tr|td|th|hr)$/.test(tag);
+  }
+
   function nodeToMarkdown(node, context = {}) {
     if (node.nodeType === Node.TEXT_NODE) {
       return node.nodeValue.replace(/\s+/g, " ");
@@ -107,7 +119,8 @@
     if (node.nodeType !== Node.ELEMENT_NODE) return "";
 
     const tag = node.tagName.toLowerCase();
-    const content = textFromChildren(node, context).trim();
+    const rawContent = textFromChildren(node, context);
+    const content = rawContent.trim();
 
     if (["script", "style", "noscript", "svg", "canvas", "button", "input", "select", "textarea"].includes(tag)) {
       return "";
@@ -121,11 +134,13 @@
     }
     if (tag === "br") return "\n";
     if (tag === "strong" || tag === "b") {
-      if (!content) return "";
+      if (!content) return /\s/.test(rawContent) ? " " : "";
       // 嵌套加粗（如 X 文章的 <b><strong>）只保留一层标记，避免 **** 坏标记
-      return wrapInlineMark(content, "**");
+      return withInlineEdgeSpaces(rawContent, wrapInlineMark(content, "**"));
     }
-    if (tag === "em" || tag === "i") return content ? wrapInlineMark(content, "*") : "";
+    if (tag === "em" || tag === "i") {
+      return content ? withInlineEdgeSpaces(rawContent, wrapInlineMark(content, "*")) : (/\s/.test(rawContent) ? " " : "");
+    }
     if (tag === "code") return context.inPre ? node.textContent : `\`${node.textContent.trim()}\``;
     if (tag === "pre") return `\n\n\`\`\`\n${node.textContent.trim()}\n\`\`\`\n\n`;
     if (tag === "blockquote") {
@@ -133,12 +148,12 @@
     }
     if (tag === "a") {
       const href = node.href || node.getAttribute("href") || "";
-      if (!href) return content;
+      if (!href) return content || (/\s/.test(rawContent) ? " " : "");
       // 图片外链（如 X 文章里的 <a><img></a>）不保留链接，
       // 避免思源把链接地址单独渲染成一行可见文字。
       const onlyImages = Boolean(node.querySelector("img")) && !normalizeText(node.textContent);
       if (onlyImages) return content;
-      return `[${content || href}](${href})`;
+      return withInlineEdgeSpaces(rawContent, `[${content || href}](${href})`);
     }
     if (tag === "img") {
       const emojiText = imageToInlineText(node);
@@ -157,9 +172,10 @@
     // X 登录态 Draft.js 的行内加粗/斜体是无语义标签 + 内联样式，依据样式标记补齐 ** / *；
     // 含段落断行的内容不包裹，避免跨段坏标记。
     if (content && !content.includes("\n\n")) {
-      if (isStyledBold(node)) return wrapInlineMark(content, "**");
-      if (isStyledItalic(node)) return wrapInlineMark(content, "*");
+      if (isStyledBold(node)) return withInlineEdgeSpaces(rawContent, wrapInlineMark(content, "**"));
+      if (isStyledItalic(node)) return withInlineEdgeSpaces(rawContent, wrapInlineMark(content, "*"));
     }
+    if (!isBlockLevelTag(tag)) return withInlineEdgeSpaces(rawContent, content);
     return content;
   }
 
@@ -194,6 +210,15 @@
     return String(value || "").replace(/\|/g, "\\|");
   }
 
+  function unwrapInlineDraftWrappers(root) {
+    // X 登录态文章（Draft.js 阅读视图）会把行内链接包在一层 <div> 里，
+    // 视觉上仍在同一段，但按标签属于块级元素；先拆掉包装，避免 Markdown 把链接拆成独立段落。
+    const wrappers = [...root.querySelectorAll(".public-DraftStyleDefault-block div")];
+    for (let index = wrappers.length - 1; index >= 0; index -= 1) {
+      wrappers[index].replaceWith(...wrappers[index].childNodes);
+    }
+  }
+
   function nodeToCleanMarkdown(node) {
     const clone = node.cloneNode(true);
     stashNoscriptImageSources(clone);
@@ -210,6 +235,7 @@
     for (const image of clone.querySelectorAll("img")) {
       if (isNoiseImage(image) && !imageToInlineText(image)) image.remove();
     }
+    unwrapInlineDraftWrappers(clone);
     return normalizeMarkdown(nodeToMarkdown(clone));
   }
 
